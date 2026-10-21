@@ -76,10 +76,10 @@ dotnet publish D:\Work\Kadr\code\src\Kadr.App\Kadr.App.csproj -c Release -r win-
 `wix extension add -g WixToolset.UI.wixext/5.0.2` и `wix extension add -g WixToolset.Util.wixext/5.0.2`.
 
 ```bash
-powershell -ExecutionPolicy Bypass -File installer\build.ps1 -Version 1.3.0
+powershell -ExecutionPolicy Bypass -File installer\build.ps1 -Version 1.3.1
 ```
 
-Результат: `dist\Kadr-1.3.0-x64.msi`, около 58 МБ. Установщик ставит программу в `Program Files\Kadr`,
+Результат: `dist\Kadr-1.3.1-x64.msi`, около 58 МБ. Установщик ставит программу в `Program Files\Kadr`,
 создаёт ярлык в меню «Пуск», запись в «Программах и компонентах», закрывает работающую программу перед
 обновлением и проверяет версию Windows. Настройки в `%LocalAppData%\Kadr` при удалении сохраняются.
 Рядом с каждым MSI создаётся `<имя>.msi.sha256`. Прикладывать его к релизу не обязательно: контрольную сумму
@@ -88,10 +88,10 @@ powershell -ExecutionPolicy Bypass -File installer\build.ps1 -Version 1.3.0
 Сборка под ARM64 (Windows на Snapdragon) делается на обычном x64-компьютере, ничего дополнительно ставить не нужно:
 
 ```bash
-powershell -ExecutionPolicy Bypass -File installer\build.ps1 -Version 1.3.0 -Arch arm64
+powershell -ExecutionPolicy Bypass -File installer\build.ps1 -Version 1.3.1 -Arch arm64
 ```
 
-Результат: `dist\Kadr-1.3.0-arm64.msi`. Публикация идёт в `publish-arm64`, x64-сборка в `publish` не затрагивается.
+Результат: `dist\Kadr-1.3.1-arm64.msi`. Публикация идёт в `publish-arm64`, x64-сборка в `publish` не затрагивается.
 x64-версия на Windows 11 ARM тоже работает — через эмуляцию; нативная сборка быстрее и экономнее к батарее.
 
 ## Тестовые скрипты (`tests/`)
