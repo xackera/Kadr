@@ -33,4 +33,24 @@ internal static class NativeMethods
     public static void AddExStyle(nint hwnd, int style) => SetWindowLong(hwnd, GWL_EXSTYLE, GetWindowLong(hwnd, GWL_EXSTYLE) | style);
     public static void RemoveExStyle(nint hwnd, int style) => SetWindowLong(hwnd, GWL_EXSTYLE, GetWindowLong(hwnd, GWL_EXSTYLE) & ~style);
     public static bool IsKeyDown(int vk) => (GetAsyncKeyState(vk) & 0x8000) != 0;
+
+    [StructLayout(LayoutKind.Sequential)]
+    private struct MOUSEINPUT { public int Dx, Dy; public uint MouseData, Flags, Time; public nint ExtraInfo; }
+
+    [StructLayout(LayoutKind.Sequential)]
+    private struct INPUT { public uint Type; public MOUSEINPUT Mouse; }
+
+    [DllImport("user32.dll", SetLastError = true)] private static extern uint SendInput(uint count, INPUT[] inputs, int size);
+
+    /// <summary>
+    /// Выводит окно на передний план. Хоткей поглощается низкоуровневым хуком и не доходит ни до какого окна,
+    /// поэтому Windows не считает Kadr получателем последнего ввода и отклоняет SetForegroundWindow.
+    /// Пустое событие мыши от нашего процесса снимает это ограничение.
+    /// </summary>
+    public static bool ForceForeground(nint hwnd)
+    {
+        if (GetForegroundWindow() == hwnd || SetForegroundWindow(hwnd)) return true;
+        SendInput(1, new INPUT[1], Marshal.SizeOf<INPUT>());   // INPUT_MOUSE без движения и кнопок
+        return SetForegroundWindow(hwnd);
+    }
 }

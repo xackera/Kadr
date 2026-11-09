@@ -144,6 +144,9 @@ public partial class OverlayWindow : Window
 
     public void ActivateAndFocus()
     {
+        // Сессию обычно открывает хоткей из хука, а с ним одного Activate() не хватает: Windows оставит фокус
+        // прежнему окну, и Esc, Enter, Ctrl+C уйдут туда, а оверлей останется висеть.
+        NativeMethods.ForceForeground(new WindowInteropHelper(this).Handle);
         Activate();
         Root.Focus();
         Keyboard.Focus(Root);

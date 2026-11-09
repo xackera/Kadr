@@ -57,7 +57,7 @@ public static class Exporter
         int width = bgra.PixelWidth, height = bgra.PixelHeight, stride = width * 4;
         var pixels = new byte[stride * height];
         bgra.CopyPixels(pixels, stride, 0);
-        foreach (ref var px in System.Runtime.InteropServices.MemoryMarshal.Cast<byte, uint>(pixels)) px ^= 0x00FFFFFF;
+        foreach (ref var px in System.Runtime.InteropServices.MemoryMarshal.Cast<byte, uint>(pixels.AsSpan())) px ^= 0x00FFFFFF;
         var inverted = BitmapSource.Create(width, height, source.DpiX, source.DpiY, PixelFormats.Bgra32, null, pixels, stride);
         inverted.Freeze();
         return inverted;
