@@ -1,7 +1,7 @@
 <Window x:Class="Kadr.App.Views.UpdateWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="Обновление Kadr" Width="600" Height="520" MinWidth="560" MinHeight="380"
+        Title="Обновление Kadr" Width="600" Height="520" MinWidth="600" MinHeight="380"
         Background="White" WindowStartupLocation="CenterScreen" ShowInTaskbar="True"
         Icon="pack://application:,,,/Assets/kadr-app.ico">
     <Grid Margin="28,24,28,20">
