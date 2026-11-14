@@ -32,7 +32,7 @@
                 <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
                     <Button Content="Проверить сейчас" Style="{StaticResource FlatButton}" Margin="0,0,12,0"
                             Command="{Binding CheckUpdatesNowCommand}" IsEnabled="{Binding CanCheckUpdates}" />
-                    <TextBlock Text="{Binding LastUpdateCheckText}" Foreground="{StaticResource TextMutedBrush}" VerticalAlignment="Center" Margin="0,0,0,10" />
+                    <TextBlock Text="{Binding LastUpdateCheckText}" Foreground="{StaticResource TextMutedBrush}" VerticalAlignment="Center" />
                 </StackPanel>
             </StackPanel>
         </TabItem>
@@ -214,7 +214,7 @@
                 <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
                     <TextBlock Text="Скриншот активного монитора снимает" Style="{StaticResource Label}" />
                     <ComboBox ItemsSource="{Binding ActiveMonitorSources}" SelectedValuePath="Key" DisplayMemberPath="Value"
-                              SelectedValue="{Binding ActiveMonitorSource}" MinWidth="240" />
+                              SelectedValue="{Binding ActiveMonitorSource}" MinWidth="240" Margin="0" VerticalAlignment="Center" />
                 </StackPanel>
                 <CheckBox Content="Показывать курсор мыши" IsChecked="{Binding CaptureCursor}" />
                 <CheckBox Content="Запоминать выделенную область" IsChecked="{Binding UsePreviouslySelectedRegion}" />
@@ -225,9 +225,9 @@
                                Foreground="{StaticResource TextMutedBrush}" TextTrimming="CharacterEllipsis" MaxWidth="220" />
                     <Button Content="Обзор…" Style="{StaticResource FlatButton}" Margin="10,0,0,0"
                             Command="{Binding BrowseSoundCommand}" CommandParameter="shutter" />
-                    <Button Content="Прослушать" Style="{StaticResource FlatButton}" Margin="0"
+                    <Button Content="Прослушать" Style="{StaticResource FlatButton}" Margin="8,0,0,0"
                             Command="{Binding TestSoundCommand}" CommandParameter="shutter" />
-                    <Button Content="Сброс" Style="{StaticResource FlatButton}" Margin="0"
+                    <Button Content="Сброс" Style="{StaticResource FlatButton}" Margin="8,0,0,0"
                             Command="{Binding ClearSoundCommand}" CommandParameter="shutter" />
                 </StackPanel>
                 <CheckBox Content="Открывать файл после сохранения" IsChecked="{Binding OpenFileAfterSave}" />
@@ -284,16 +284,16 @@
                     <TextBlock Text="{Binding RecordStartSoundDisplay}" VerticalAlignment="Center" MinWidth="140"
                                Foreground="{StaticResource TextMutedBrush}" TextTrimming="CharacterEllipsis" MaxWidth="200" />
                     <Button Content="Обзор…" Style="{StaticResource FlatButton}" Margin="10,0,0,0" Command="{Binding BrowseSoundCommand}" CommandParameter="start" />
-                    <Button Content="Прослушать" Style="{StaticResource FlatButton}" Margin="0" Command="{Binding TestSoundCommand}" CommandParameter="start" />
-                    <Button Content="Сброс" Style="{StaticResource FlatButton}" Margin="0" Command="{Binding ClearSoundCommand}" CommandParameter="start" />
+                    <Button Content="Прослушать" Style="{StaticResource FlatButton}" Margin="8,0,0,0" Command="{Binding TestSoundCommand}" CommandParameter="start" />
+                    <Button Content="Сброс" Style="{StaticResource FlatButton}" Margin="8,0,0,0" Command="{Binding ClearSoundCommand}" CommandParameter="start" />
                 </StackPanel>
                 <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
                     <TextBlock Text="Звук конца записи" Style="{StaticResource Label}" Margin="0,0,12,0" MinWidth="150" />
                     <TextBlock Text="{Binding RecordStopSoundDisplay}" VerticalAlignment="Center" MinWidth="140"
                                Foreground="{StaticResource TextMutedBrush}" TextTrimming="CharacterEllipsis" MaxWidth="200" />
                     <Button Content="Обзор…" Style="{StaticResource FlatButton}" Margin="10,0,0,0" Command="{Binding BrowseSoundCommand}" CommandParameter="stop" />
-                    <Button Content="Прослушать" Style="{StaticResource FlatButton}" Margin="0" Command="{Binding TestSoundCommand}" CommandParameter="stop" />
-                    <Button Content="Сброс" Style="{StaticResource FlatButton}" Margin="0" Command="{Binding ClearSoundCommand}" CommandParameter="stop" />
+                    <Button Content="Прослушать" Style="{StaticResource FlatButton}" Margin="8,0,0,0" Command="{Binding TestSoundCommand}" CommandParameter="stop" />
+                    <Button Content="Сброс" Style="{StaticResource FlatButton}" Margin="8,0,0,0" Command="{Binding ClearSoundCommand}" CommandParameter="stop" />
                 </StackPanel>
                 <CheckBox Content="Начинать запись сразу после выделения области" IsChecked="{Binding StartRecordingImmediately}" />
                 <TextBlock Style="{StaticResource Hint}" Margin="0,8,0,0" Text="Окно камеры можно перетаскивать внутри области, менять размер за правый нижний угол; двойной клик меняет форму." />
@@ -314,7 +314,7 @@
                 <TextBlock Text="Файлы программы" Style="{StaticResource SubHeader}" />
                 <TextBlock Text="{Binding SettingsFile}" Foreground="{StaticResource TextMutedBrush}" Margin="0,0,0,10" TextWrapping="Wrap" />
                 <StackPanel Orientation="Horizontal">
-                    <Button Content="Открыть папку логов" Style="{StaticResource FlatButton}" Command="{Binding OpenLogFolderCommand}" />
+                    <Button Content="Открыть папку логов" Style="{StaticResource FlatButton}" Margin="0,0,8,0" Command="{Binding OpenLogFolderCommand}" />
                     <Button Content="Открыть папку данных" Style="{StaticResource FlatButton}" Command="{Binding OpenDataFolderCommand}" />
                 </StackPanel>
                 <TextBlock Text="Windows 10 (сборка 19041 и новее) и Windows 11, .NET 8." Style="{StaticResource Hint}" Margin="0,8,0,0" />
