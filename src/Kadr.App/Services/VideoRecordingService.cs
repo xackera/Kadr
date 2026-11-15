@@ -8,6 +8,7 @@ using Kadr.Common.Files;
 using Kadr.Common.Settings;
 using Kadr.Recording;
 using Microsoft.Extensions.Logging;
+using Kadr.App.Localization;
 
 namespace Kadr.App.Services;
 
@@ -65,11 +66,11 @@ public sealed class VideoRecordingService
             region.Intersect(monitor.Bounds);
             if (region.Width % 2 == 1) region.Width--;
             if (region.Height % 2 == 1) region.Height--;
-            if (region.Width < 2 || region.Height < 2) { _notify.Error("Слишком маленькая область для записи."); return; }
+            if (region.Width < 2 || region.Height < 2) { _notify.Error(Loc.Str(Strings.Notify_VideoRegionTooSmall)); return; }
 
             if (!CheckDisk(settings.VideoSavePath, DoNotStartThreshold, out var free))
             {
-                _notify.Error($"На диске {Path.GetPathRoot(settings.VideoSavePath)} закончилось место ({free / 1024 / 1024} МБ). Запись не начата.");
+                _notify.Error(Loc.Format(Strings.Notify_DiskFullBeforeRecording, Path.GetPathRoot(settings.VideoSavePath), free / 1024 / 1024));
                 return;
             }
 
@@ -104,7 +105,7 @@ public sealed class VideoRecordingService
 
             var dir = settings.VideoSavePath;
             try { Directory.CreateDirectory(dir); }
-            catch { dir = AppSettings.DefaultFolder(); Directory.CreateDirectory(dir); _notify.Warning($"Папка {settings.VideoSavePath} недоступна. Видео будет сохранено на Рабочий стол."); }
+            catch { dir = AppSettings.DefaultFolder(); Directory.CreateDirectory(dir); _notify.Warning(Loc.Format(Strings.Notify_FolderUnavailableVideo, settings.VideoSavePath)); }
             _outputFile = FileNameTemplate.ResolveUniquePath(dir, settings.VideoFileNameTemplate, ".mp4", DateTime.Now, ForegroundWindow.Title(ForegroundWindow.Handle));
 
             var (fps, maxHeight) = Quality(settings.VideoQualityLevel);
@@ -128,12 +129,12 @@ public sealed class VideoRecordingService
             }
             catch (VideoModuleException ex) when (ex.Code == "MicrophoneAccessDenied")
             {
-                _notify.Error("Доступ к микрофону запрещён в настройках Windows. Нажмите, чтобы открыть настройки.", OpenMicrophoneSettings);
+                _notify.Error(Loc.Str(Strings.Notify_MicrophoneDenied), OpenMicrophoneSettings);
                 return;
             }
             catch (VideoModuleException ex) when (ex.Code == "CaptureUnsupported")
             {
-                _notify.Error("Захват экрана не поддерживается: нужна Windows 10 2004 или новее.");
+                _notify.Error(Loc.Str(Strings.Notify_CaptureUnsupported));
                 return;
             }
 
@@ -151,7 +152,7 @@ public sealed class VideoRecordingService
         catch (Exception ex)
         {
             _logger.LogError(ex, "Не удалось начать запись");
-            _notify.Error("Не удалось начать запись видео: " + ex.Message);
+            _notify.Error(Loc.Format(Strings.Notify_RecordingStartFailed, ex.Message));
         }
         finally
         {
@@ -164,7 +165,7 @@ public sealed class VideoRecordingService
     {
         if (!_state.IsRecording) return;
         try { await _module.SendAsync("stop"); }
-        catch (Exception ex) { _logger.LogError(ex, "Стоп"); _notify.Error("Не удалось остановить запись: " + ex.Message); Cleanup(); }
+        catch (Exception ex) { _logger.LogError(ex, "Стоп"); _notify.Error(Loc.Format(Strings.Notify_RecordingStopFailed, ex.Message)); Cleanup(); }
     }
 
     public async Task TogglePauseAsync()
@@ -185,7 +186,7 @@ public sealed class VideoRecordingService
         if (!_state.IsRecording) return;
         bool wasPaused = _paused;
         if (!wasPaused) await TogglePauseAsync();
-        var answer = MessageBox.Show(_panel!, "Вы уверены, что хотите отменить запись?", "Отмена записи", MessageBoxButton.YesNo, MessageBoxImage.Question, MessageBoxResult.No);
+        var answer = MessageBox.Show(_panel!, Loc.Str(Strings.Video_ConfirmCancel), Loc.Str(Strings.Video_CancelTitle), MessageBoxButton.YesNo, MessageBoxImage.Question, MessageBoxResult.No);
         if (answer == MessageBoxResult.Yes)
         {
             try { await _module.SendAsync("cancel"); }
@@ -208,7 +209,7 @@ public sealed class VideoRecordingService
                 if (_store.Current.PlaySound && !_store.Current.SilentMode) SoundService.PlayRecordStop(_store.Current.SoundRecordStopPath);
                 try { ClipboardService.SetFile(file); } catch (Exception ex) { _logger.LogWarning(ex, "Буфер обмена"); }
                 var f = file;
-                _notify.Info("Видео сохранено. Нажмите, чтобы открыть папку.", () => ScreenshotService.OpenFolderWithFile(f), respectSilentMode: true);
+                _notify.Info(Loc.Str(Strings.Notify_VideoSaved), () => ScreenshotService.OpenFolderWithFile(f), respectSilentMode: true);
                 if (_store.Current.OpenFileAfterSave && !_store.Current.SilentMode)
                     System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(file) { UseShellExecute = true });
                 break;
@@ -216,10 +217,20 @@ public sealed class VideoRecordingService
                 _logger.LogInformation("Запись отменена пользователем");
                 break;
             default:
-                _notify.Error("Ошибка записи видео: " + (message ?? "неизвестная ошибка"));
+                // Текст от видеомодуля остаётся в логе: пользователю показываем свой перевод по коду ошибки.
+                _notify.Error(Loc.Str(ErrorKey(code)));
                 break;
         }
     }
+
+    /// <summary>Ключ сообщения по коду ошибки видеомодуля (RecorderErrorCode).</summary>
+    private static string ErrorKey(string? code) => code switch
+    {
+        nameof(RecorderErrorCode.CaptureUnsupported) => Strings.Notify_CaptureUnsupported,
+        nameof(RecorderErrorCode.MicrophoneAccessDenied) => Strings.Notify_MicrophoneDenied,
+        nameof(RecorderErrorCode.EncoderFailed) => Strings.Notify_EncoderFailed,
+        _ => Strings.Notify_RecordingGenericError,
+    };
 
     private void StartDiskMonitor(string dir)
     {
@@ -231,13 +242,13 @@ public sealed class VideoRecordingService
             if (!CheckDisk(dir, StopThreshold, out var free))
             {
                 _logger.LogWarning("Мало места на диске ({Free} МБ), запись останавливается", free / 1024 / 1024);
-                _notify.Warning("Запись остановлена: на диске закончилось место.");
+                _notify.Warning(Loc.Str(Strings.Notify_RecordingStoppedDiskFull));
                 await StopAsync();
             }
             else if (!_warnedDisk && free < WarnThreshold)
             {
                 _warnedDisk = true;
-                _notify.Warning($"На диске {Path.GetPathRoot(dir)} заканчивается место ({free / 1024 / 1024} МБ). Рекомендуем завершить запись.");
+                _notify.Warning(Loc.Format(Strings.Notify_DiskRunningOut, Path.GetPathRoot(dir), free / 1024 / 1024));
             }
         };
         _diskTimer.Start();
@@ -284,7 +295,7 @@ public sealed class VideoRecordingService
         catch (Exception ex)
         {
             _logger.LogWarning(ex, "Окно камеры");
-            _notify.Error("Ошибка подключения к камере: " + ex.Message);
+            _notify.Error(Loc.Format(Strings.Notify_CameraFailed, ex.Message));
         }
     }
 

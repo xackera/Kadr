@@ -127,7 +127,7 @@ public sealed class RecorderEngine : IDisposable
                 Thread.Sleep(1500);
                 using var proc = Process.GetCurrentProcess();
                 _logger.LogInformation("Состояние: {State}, кадров захвачено {Frames}, видеосэмплов {Video}, аудиосэмплов {Audio}, в обработке: {Req}, текстур у кодера {Live}/{Pool}, память {Private} МБ",
-                    State, _screen.FrameCounter, _videoFrameIndex, _audioSamplesSent, _inRequest ?? "нет", _liveTextures, _pool?.Count, proc.PrivateMemorySize64 / 1024 / 1024);
+                    State, _screen.FrameCounter, _videoFrameIndex, _audioSamplesSent, _inRequest ?? "нет", _liveTextures, _pool?.Count, proc.PrivateMemorySize64 / 1024 / 1024);   // i18n-skip
             }
         }) { IsBackground = true, Name = "RecorderMonitor" };
         monitor.Start();
@@ -180,7 +180,7 @@ public sealed class RecorderEngine : IDisposable
         try
         {
             var sw = Stopwatch.StartNew();
-            _inRequest = (isVideo ? "видео" : "аудио") + " с " + Timeline;
+            _inRequest = (isVideo ? "видео" : "аудио") + " с " + Timeline;   // попадает только в лог: i18n-skip
             if (isVideo) args.Request.Sample = NextVideoSample();
             else args.Request.Sample = NextAudioSample();
             _inRequest = null;

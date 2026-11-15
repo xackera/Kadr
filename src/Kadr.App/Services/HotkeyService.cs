@@ -5,6 +5,7 @@ using Kadr.Common.Hotkeys;
 using Kadr.Common.Settings;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
+using Kadr.App.Localization;
 
 namespace Kadr.App.Services;
 
@@ -139,7 +140,7 @@ public sealed class HotkeyService : IDisposable
             if (report != _lastFailureReport)
             {
                 _lastFailureReport = report;
-                _notify.Warning($"Сочетание {report} занято другой программой. Нажмите, чтобы выбрать другое.",
+                _notify.Warning(Loc.Format(Strings.Hotkey_TakenBySystem, report),
                     () => Commands.ShowSettings(SettingsTab.Hotkeys));
             }
         }

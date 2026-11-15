@@ -23,13 +23,13 @@
            UpgradeCode="868acd02-39ac-4364-86ae-211517dc6b5b"
            Scope="perMachine"
            Compressed="yes"
-           Language="1049"
-           Codepage="1251">
+           Language="$(Lcid)"
+           Codepage="$(Codepage)">
 
-    <SummaryInformation Description="Kadr — скриншоты и запись экрана" Manufacturer="$(Manufacturer)" />
+    <SummaryInformation Description="!(loc.ProductDescription)" Manufacturer="$(Manufacturer)" />
 
     <MajorUpgrade AllowSameVersionUpgrades="yes"
-                  DowngradeErrorMessage="На компьютере уже установлена более новая версия Kadr." />
+                  DowngradeErrorMessage="!(loc.DowngradeError)" />
 
     <MediaTemplate EmbedCab="yes" CompressionLevel="high" />
 
@@ -52,7 +52,7 @@
     </Property>
 
     <Launch Condition="Installed OR (WINMAJOR AND WINBUILD &gt;= &quot;19041&quot;)"
-            Message="Для Kadr нужна Windows 10 версии 2004 (сборка 19041) или новее." />
+            Message="!(loc.WindowsTooOld)" />
 
     <!-- Перед установкой и удалением закрываем работающую программу -->
     <util:CloseApplication Id="CloseKadr" Target="Kadr.exe" CloseMessage="yes" RebootPrompt="no" Timeout="5" />
@@ -66,7 +66,7 @@
 
     <!-- Мастер: выбор папки, страница с дополнительными задачами, запуск программы в конце -->
     <ui:WixUI Id="WixUI_InstallDir" InstallDirectory="INSTALLFOLDER" />
-    <Property Id="WIXUI_EXITDIALOGOPTIONALCHECKBOXTEXT" Value="Запустить Kadr" />
+    <Property Id="WIXUI_EXITDIALOGOPTIONALCHECKBOXTEXT" Value="!(loc.LaunchAfterInstall)" />
     <Property Id="WIXUI_EXITDIALOGOPTIONALCHECKBOX" Value="1" />
     <Property Id="INSTALLDESKTOPSHORTCUT" Value="1" Secure="yes" />
 
@@ -78,12 +78,12 @@
       <Dialog Id="ShortcutsDlg" Width="370" Height="270" Title="[ProductName]">
         <Control Id="BannerBitmap" Type="Bitmap" X="0" Y="0" Width="370" Height="44" TabSkip="no" Text="WixUI_Bmp_Banner" />
         <Control Id="Title" Type="Text" X="15" Y="6" Width="260" Height="15" Transparent="yes" NoPrefix="yes"
-                 Text="{\WixUI_Font_Title}Дополнительные задачи" />
+                 Text="{\WixUI_Font_Title}!(loc.ShortcutsTitle)" />
         <Control Id="Description" Type="Text" X="25" Y="23" Width="320" Height="15" Transparent="yes" NoPrefix="yes"
-                 Text="Выберите, что сделать после установки" />
+                 Text="!(loc.ShortcutsSubtitle)" />
         <Control Id="BannerLine" Type="Line" X="0" Y="44" Width="370" Height="0" />
         <Control Id="DesktopCheckBox" Type="CheckBox" X="20" Y="80" Width="330" Height="17"
-                 Property="INSTALLDESKTOPSHORTCUT" CheckBoxValue="1" Text="Создать ярлык на рабочем столе" />
+                 Property="INSTALLDESKTOPSHORTCUT" CheckBoxValue="1" Text="!(loc.DesktopShortcutText)" />
         <Control Id="BottomLine" Type="Line" X="0" Y="234" Width="370" Height="0" />
         <Control Id="Back" Type="PushButton" X="180" Y="243" Width="56" Height="17" Text="!(loc.WixUIBack)" />
         <Control Id="Next" Type="PushButton" X="236" Y="243" Width="56" Height="17" Default="yes" Text="!(loc.WixUINext)" />
@@ -124,7 +124,7 @@
       <Component Id="StartMenuShortcut" Directory="ProgramMenuFolder" Guid="6b5a1d2e-0c4f-4a5e-9d3b-7f2c18e4a911">
         <Shortcut Id="KadrStartMenu"
                   Name="Kadr"
-                  Description="Скриншоты и запись экрана"
+                  Description="!(loc.ShortcutDescription)"
                   Target="[INSTALLFOLDER]Kadr.exe"
                   WorkingDirectory="INSTALLFOLDER" />
         <RegistryValue Root="HKLM" Key="Software\$(Manufacturer)\$(ProductName)" Name="installed" Type="integer" Value="1" KeyPath="yes" />
@@ -136,7 +136,7 @@
                  Condition="INSTALLDESKTOPSHORTCUT = 1">
         <Shortcut Id="KadrDesktop"
                   Name="Kadr"
-                  Description="Скриншоты и запись экрана"
+                  Description="!(loc.ShortcutDescription)"
                   Target="[INSTALLFOLDER]Kadr.exe"
                   WorkingDirectory="INSTALLFOLDER" />
         <RegistryValue Root="HKLM" Key="Software\$(Manufacturer)\$(ProductName)" Name="desktopShortcut" Type="integer" Value="1" KeyPath="yes" />

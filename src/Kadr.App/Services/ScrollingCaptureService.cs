@@ -12,6 +12,7 @@ using Kadr.Common.Files;
 using Kadr.Common.Settings;
 using Microsoft.Extensions.Logging;
 using Microsoft.Win32;
+using Kadr.App.Localization;
 
 namespace Kadr.App.Services;
 
@@ -56,7 +57,7 @@ public sealed class ScrollingCaptureService
             var region = result.ScreenRect;
             var monitor = result.Monitor;
             region.Intersect(monitor.Bounds);
-            if (region.Width < 64 || region.Height < 64) { _notify.Error("Область для прокрутки слишком мала."); return; }
+            if (region.Width < 64 || region.Height < 64) { _notify.Error(Loc.Str(Strings.Notify_ScrollRegionTooSmall)); return; }
 
             window = new ScrollingCaptureWindow(region, monitor);
             var actionTcs = new TaskCompletionSource<EditorActionKind>(TaskCreationOptions.RunContinuationsAsynchronously);
@@ -75,7 +76,7 @@ public sealed class ScrollingCaptureService
             {
                 reachedMax = true;
                 scrollTimer?.Stop();
-                window.ShowMessage("Достигнута максимальная высота скриншота. Создание скриншота завершено.");
+                window.ShowMessage(Loc.Str(Strings.Notify_ScrollMaxHeight));
             });
             engine.Start();
             window.SetCapturing();
@@ -116,7 +117,7 @@ public sealed class ScrollingCaptureService
                     inside = 0;
                     outside++;
                     if (outside >= OutsideTicksBeforeHint && !window.IsPointOverPanels(p) && !reachedMax && !autoStopped)
-                        window.ShowMessage("Для автопрокрутки держите курсор внутри области");
+                        window.ShowMessage(Loc.Str(Strings.Scroll_KeepPointerInside));
                 }
 
                 // Автостоп: прокрутка шла, сдвигов давно нет — страница закончилась.
@@ -125,7 +126,7 @@ public sealed class ScrollingCaptureService
                     autoStopped = true;
                     scrollTimer!.Stop();
                     engine.Stop();
-                    window.ShowMessage("Конец страницы. Выберите действие на панели.");
+                    window.ShowMessage(Loc.Str(Strings.Scroll_PageEnd));
                 }
             };
             scrollTimer.Start();
@@ -154,13 +155,13 @@ public sealed class ScrollingCaptureService
             {
                 case EditorActionKind.CopyToClipboard:
                     ClipboardService.SetImage(bitmap, null);
-                    _notify.Info("Скриншот скопирован в буфер обмена.", null, respectSilentMode: true);
+                    _notify.Info(Loc.Str(Strings.Notify_ScreenshotCopied), null, respectSilentMode: true);
                     break;
                 case EditorActionKind.SaveToFile when savePath is not null:
                     Directory.CreateDirectory(Path.GetDirectoryName(savePath)!);
                     bitmap.Save(savePath, Path.GetExtension(savePath).ToLowerInvariant() is ".jpg" or ".jpeg" ? ImageFormat.Jpeg : ImageFormat.Png);
                     var p2 = savePath;
-                    _notify.Info("Скриншот сохранён. Нажмите, чтобы открыть папку.", () => ScreenshotService.OpenFolderWithFile(p2), respectSilentMode: true);
+                    _notify.Info(Loc.Str(Strings.Notify_ScreenshotSaved), () => ScreenshotService.OpenFolderWithFile(p2), respectSilentMode: true);
                     break;
                 default:
                     _screenshots.Publish(bitmap, title);
@@ -170,7 +171,7 @@ public sealed class ScrollingCaptureService
         catch (Exception ex)
         {
             _logger.LogError(ex, "Ошибка скриншота с прокруткой");
-            _notify.Error("Не удалось сделать скриншот с прокруткой: " + ex.Message);
+            _notify.Error(Loc.Format(Strings.Notify_ScrollFailed, ex.Message));
         }
         finally
         {
@@ -188,7 +189,7 @@ public sealed class ScrollingCaptureService
         var jpeg = s.ScreenshotFileType == ScreenshotFileType.Jpeg;
         var dialog = new SaveFileDialog
         {
-            Title = "Сохранить скриншот", Filter = "PNG|*.png|JPEG|*.jpg", FilterIndex = jpeg ? 2 : 1,
+            Title = Loc.Str(Strings.Dialog_SaveScreenshot), Filter = "PNG|*.png|JPEG|*.jpg", FilterIndex = jpeg ? 2 : 1,
             InitialDirectory = s.ScreenshotsPath, FileName = FileNameTemplate.Resolve(s.ScreenshotFileNameTemplate, DateTime.Now, "", 1),
             AddExtension = true, DefaultExt = jpeg ? ".jpg" : ".png",
         };

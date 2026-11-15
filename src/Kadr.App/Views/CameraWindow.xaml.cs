@@ -6,6 +6,7 @@ using System.Windows.Media;
 using Kadr.App.Services;
 using Kadr.Common.Settings;
 using Microsoft.Extensions.Logging;
+using Kadr.App.Localization;
 
 namespace Kadr.App.Views;
 
@@ -47,7 +48,7 @@ public partial class CameraWindow : Window
         LocationChanged += (_, _) => { if (!_placing) ClampAndSave(); };
         SizeChanged += (_, _) => UpdateShape();
         _capture.FrameReady += () => { Preview.Source = _capture.Bitmap; Status.Visibility = Visibility.Collapsed; };
-        _capture.Failed += msg => Dispatcher.BeginInvoke(() => { Status.Text = "Камера отключена"; Status.Visibility = Visibility.Visible; });
+        _capture.Failed += msg => Dispatcher.BeginInvoke(() => { Status.Text = Loc.Str(Strings.Camera_Disabled); Status.Visibility = Visibility.Visible; });
     }
 
     public async Task StartAsync(string deviceId, int fps)
@@ -59,7 +60,7 @@ public partial class CameraWindow : Window
         catch (Exception ex)
         {
             _logger.LogWarning(ex, "Камера не запустилась");
-            Status.Text = ex.HResult == unchecked((int)0xC00D3E82) ? "Камера используется другой программой" : "Ошибка подключения к камере";
+            Status.Text = Loc.Str(ex.HResult == unchecked((int)0xC00D3E82) ? Strings.Camera_Busy : Strings.Camera_Failed);
             Status.Visibility = Visibility.Visible;
         }
     }

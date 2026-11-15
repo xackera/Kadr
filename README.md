@@ -21,6 +21,8 @@
 - **Обновление** из GitHub Releases: проверка вручную или раз в день (по желанию), загрузка с проверкой SHA-256,
   установка и перезапуск одной кнопкой.
 - **Настройки**: `%LocalAppData%\Kadr\settings.json`, шаблоны имён файлов, папки, формат PNG/JPEG, устройства звука и камера.
+- **Четыре языка интерфейса**: русский, английский, узбекский новой латиницей (алфавит 2026 года) и узбекский
+  кириллицей. По умолчанию берётся язык Windows, меняется на вкладке «Общие» без перезапуска.
 
 ## Системные требования
 
@@ -44,7 +46,9 @@
 - `src/Kadr.Recording` — библиотека записи: WGC + Direct3D, WASAPI, MediaStreamSource + MediaTranscoder, подсветка курсора (Direct2D).
 - `src/Kadr.Recorder` — процесс видеомодуля `Kadr.Recorder.exe` (протокол по named pipe, режим `--test`).
 - `src/Kadr.App` — WPF-приложение: трей, хоткеи, оверлей и редактор, прокрутка, запись, настройки.
+- `src/Kadr.App/Localization` — строки интерфейса: `Strings*.resx`, `Loc`, разметочное расширение `{loc:Str}`.
 - `assets/icons` — иконки и генератор.
+- `tools/i18n` — словарь переводов `strings.json`, генератор `.resx`, проверки и снимок окон без экрана.
 - `tests/` — скрипты автотестов и тестовая страница для прокрутки.
 - `publish/` — готовая сборка.
 
@@ -76,10 +80,13 @@ dotnet publish D:\Work\Kadr\code\src\Kadr.App\Kadr.App.csproj -c Release -r win-
 `wix extension add -g WixToolset.UI.wixext/5.0.2` и `wix extension add -g WixToolset.Util.wixext/5.0.2`.
 
 ```bash
-powershell -ExecutionPolicy Bypass -File installer\build.ps1 -Version 1.3.2
+powershell -ExecutionPolicy Bypass -File installer\build.ps1 -Version 1.4.0
 ```
 
-Результат: `dist\Kadr-1.3.2-x64.msi`, около 58 МБ. Установщик ставит программу в `Program Files\Kadr`,
+Язык установщика: `-Culture ru-RU` (по умолчанию) или `-Culture en-US`; на язык программы он не влияет,
+тот берётся из настроек, поэтому одного файла хватает на все языки интерфейса.
+
+Результат: `dist\Kadr-1.4.0-x64.msi`, около 58 МБ. Установщик ставит программу в `Program Files\Kadr`,
 создаёт ярлык в меню «Пуск», запись в «Программах и компонентах», закрывает работающую программу перед
 обновлением и проверяет версию Windows. Настройки в `%LocalAppData%\Kadr` при удалении сохраняются.
 Рядом с каждым MSI создаётся `<имя>.msi.sha256`. Прикладывать его к релизу не обязательно: контрольную сумму
@@ -88,14 +95,15 @@ powershell -ExecutionPolicy Bypass -File installer\build.ps1 -Version 1.3.2
 Сборка под ARM64 (Windows на Snapdragon) делается на обычном x64-компьютере, ничего дополнительно ставить не нужно:
 
 ```bash
-powershell -ExecutionPolicy Bypass -File installer\build.ps1 -Version 1.3.2 -Arch arm64
+powershell -ExecutionPolicy Bypass -File installer\build.ps1 -Version 1.4.0 -Arch arm64
 ```
 
-Результат: `dist\Kadr-1.3.2-arm64.msi`. Публикация идёт в `publish-arm64`, x64-сборка в `publish` не затрагивается.
+Результат: `dist\Kadr-1.4.0-arm64.msi`. Публикация идёт в `publish-arm64`, x64-сборка в `publish` не затрагивается.
 x64-версия на Windows 11 ARM тоже работает — через эмуляцию; нативная сборка быстрее и экономнее к батарее.
 
 ## Тестовые скрипты (`tests/`)
 
+- `test-i18n.ps1` — переводы: полнота словаря, забытые строки в коде, сателлиты в сборке.
 - `test-record.ps1` — запись 5 секунд через `Kadr.Recorder --test` без приложения (`-Mic`, `-Sys`, `-Highlight`).
 - `test-video.ps1`, `test-scroll.ps1`, `test-pause.ps1`, `test-more.ps1` — автотесты через приложение (двигают мышь и клавиатуру).
 - `grab-frame.ps1` — извлечь кадр из MP4 в PNG.

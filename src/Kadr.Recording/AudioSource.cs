@@ -78,7 +78,7 @@ public sealed class AudioSource : IDisposable
         var sys = AudioDevices.Resolve(sysId, input: false);
         if (sys is not null)
         {
-            try { Add(new WasapiLoopbackCapture(sys), "системный звук"); }
+            try { Add(new WasapiLoopbackCapture(sys), "системный звук"); }   // имя дорожки в логе: i18n-skip
             catch (Exception ex) { _logger.LogWarning(ex, "Не удалось открыть системный звук"); }
         }
 
@@ -87,7 +87,7 @@ public sealed class AudioSource : IDisposable
         {
             var micMode = Environment.GetEnvironmentVariable("KADR_MIC_MODE"); // poll | nostart
             _logger.LogInformation("Микрофон: {Name} (режим {Mode})", mic.FriendlyName, micMode ?? "event");
-            try { Add(micMode == "poll" ? new WasapiCapture(mic) : new WasapiCapture(mic, true, 20), "микрофон"); }
+            try { Add(micMode == "poll" ? new WasapiCapture(mic) : new WasapiCapture(mic, true, 20), "микрофон"); }   // i18n-skip
             catch (UnauthorizedAccessException ex) { throw new RecorderException(RecorderErrorCode.MicrophoneAccessDenied, "Доступ к микрофону запрещён в настройках Windows", ex); }
             catch (System.Runtime.InteropServices.COMException ex) when ((uint)ex.HResult == 0x8000FFFF || (uint)ex.HResult == 0x80070005)
             { throw new RecorderException(RecorderErrorCode.MicrophoneAccessDenied, "Доступ к микрофону запрещён в настройках Windows", ex); }

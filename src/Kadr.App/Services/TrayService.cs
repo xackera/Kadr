@@ -7,6 +7,7 @@ using Kadr.Common.Settings;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using Microsoft.Win32;
+using Kadr.App.Localization;
 
 namespace Kadr.App.Services;
 
@@ -52,6 +53,7 @@ public sealed class TrayService : IDisposable
         _state.Changed += () => Application.Current?.Dispatcher.BeginInvoke(() => UpdateIcon(false));
         _store.Changed += (_, _) => Application.Current?.Dispatcher.BeginInvoke(RefreshMenu);
         Updates.AvailableChanged += RefreshMenu;
+        Loc.Changed += () => Application.Current?.Dispatcher.BeginInvoke(RefreshMenu);
         SystemEvents.UserPreferenceChanged += OnUserPreferenceChanged;
         _logger.LogInformation("Иконка в трее создана");
     }
@@ -65,10 +67,10 @@ public sealed class TrayService : IDisposable
     private ContextMenu BuildMenu()
     {
         var menu = new ContextMenu();
-        _miScreenshot = Item("Сделать скриншот", () => Commands.ScreenshotRegion());
-        _miVideo = Item("Записать видео", () => Commands.ToggleVideo());
-        _miScroll = Item("Скриншот с прокруткой", () => Commands.ScrollingCapture());
-        _miSilent = new MenuItem { Header = "Тихий режим", IsCheckable = true };
+        _miScreenshot = Item(Strings.Tray_Panel_Screenshot, () => Commands.ScreenshotRegion());
+        _miVideo = Item(Strings.Tray_Panel_Video, () => Commands.ToggleVideo());
+        _miScroll = Item(Strings.Settings_TrayAction_ScrollingCapture, () => Commands.ScrollingCapture());
+        _miSilent = new MenuItem { Header = Loc.Str(Strings.Tray_Menu_SilentMode), Tag = Strings.Tray_Menu_SilentMode, IsCheckable = true };
         _miSilent.Click += (_, _) => _store.Update(s => s.SilentMode = _miSilent.IsChecked);
 
         menu.Items.Add(_miScreenshot);
@@ -81,17 +83,18 @@ public sealed class TrayService : IDisposable
         _miUpdate.FontWeight = FontWeights.SemiBold;
         _miUpdate.Visibility = Visibility.Collapsed;
         menu.Items.Add(_miUpdate);
-        menu.Items.Add(Item("Проверить обновления", () => _ = Updates.CheckAsync(manual: true)));
-        menu.Items.Add(Item("Настройки", () => Commands.ShowSettings()));
-        menu.Items.Add(Item("О программе", () => Commands.ShowSettings(SettingsTab.About)));
+        menu.Items.Add(Item(Strings.Tray_Menu_CheckUpdates, () => _ = Updates.CheckAsync(manual: true)));
+        menu.Items.Add(Item(Strings.Tray_Menu_Settings, () => Commands.ShowSettings()));
+        menu.Items.Add(Item(Strings.Tray_Menu_About, () => Commands.ShowSettings(SettingsTab.About)));
         menu.Items.Add(new Separator());
-        menu.Items.Add(Item("Выход", () => Commands.Exit()));
+        menu.Items.Add(Item(Strings.Tray_Menu_Exit, () => Commands.Exit()));
         RefreshMenu();
         return menu;
 
-        static MenuItem Item(string header, Action action)
+        // Ключ ресурса остаётся в Tag: по нему подписи пересобираются при смене языка.
+        static MenuItem Item(string resourceKey, Action action)
         {
-            var mi = new MenuItem { Header = header };
+            var mi = new MenuItem { Header = Loc.Str(resourceKey), Tag = resourceKey };
             mi.Click += (_, _) => action();
             return mi;
         }
@@ -103,10 +106,12 @@ public sealed class TrayService : IDisposable
         if (_miScreenshot != null) _miScreenshot.InputGestureText = s.HotkeyRegionScreenshot.ToString();
         if (_miVideo != null) _miVideo.InputGestureText = s.HotkeyVideoRecording.ToString();
         if (_miSilent != null) _miSilent.IsChecked = s.SilentMode;
+        foreach (var item in _icon?.ContextMenu?.Items.OfType<MenuItem>() ?? Enumerable.Empty<MenuItem>())
+            if (item.Tag is string key) item.Header = Loc.Str(key);
         if (_miUpdate != null)
         {
             var available = Updates.Available;
-            _miUpdate.Header = available is null ? "" : $"Установить версию {available.Version}";
+            _miUpdate.Header = available is null ? "" : Loc.Format(Strings.Tray_Menu_InstallVersion, available.Version);
             _miUpdate.Visibility = available is null ? Visibility.Collapsed : Visibility.Visible;
         }
     }

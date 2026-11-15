@@ -68,16 +68,17 @@ public sealed class AppCommands
 
     private VideoRecordingService Video => _services.GetRequiredService<VideoRecordingService>();
 
-    public void RecordVideo() => Fire(Video.StartAsync(), "Запись видео");
-    public void StopVideo() => Fire(Video.StopAsync(), "Остановка записи");
-    public void PauseVideo() { if (_state.IsRecording) Fire(Video.TogglePauseAsync(), "Пауза записи"); }
+    public void RecordVideo() => Fire(Video.StartAsync(), "Запись видео");             // i18n-skip
+    public void StopVideo() => Fire(Video.StopAsync(), "Остановка записи");             // i18n-skip
+    public void PauseVideo() { if (_state.IsRecording) Fire(Video.TogglePauseAsync(), "Пауза записи"); }   // i18n-skip
 
+    // Имена операций идут только в лог, в интерфейс не попадают: i18n-skip
     private void Fire(Task task, string name)
         => _ = task.ContinueWith(t => _logger.LogError(t.Exception, "{Name}", name), TaskContinuationOptions.OnlyOnFaulted);
 
     // ---- Прокрутка (этап 4)
 
-    public void ScrollingCapture() => Fire(_services.GetRequiredService<ScrollingCaptureService>().RunAsync(), "Скриншот с прокруткой");
+    public void ScrollingCapture() => Fire(_services.GetRequiredService<ScrollingCaptureService>().RunAsync(), "Скриншот с прокруткой");   // i18n-skip
 
     // ---- Окна
 

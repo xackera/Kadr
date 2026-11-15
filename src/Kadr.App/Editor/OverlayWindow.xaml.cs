@@ -11,6 +11,7 @@ using Kadr.Common.Hotkeys;
 using Kadr.Common.Settings;
 using Microsoft.Win32;
 using Rectangle = System.Windows.Shapes.Rectangle;
+using Kadr.App.Localization;
 
 namespace Kadr.App.Editor;
 
@@ -103,12 +104,12 @@ public partial class OverlayWindow : Window
         }
 
         HintIcon.Text = session.Mode switch { OverlayMode.Video => "", OverlayMode.Scrolling => "", _ => "" };
-        HintText.Text = session.Mode switch
+        HintText.Text = Loc.Str(session.Mode switch
         {
-            OverlayMode.Video => "Выделите область для записи или щёлкните для всего экрана",
-            OverlayMode.Scrolling => "Выделите область для прокрутки или щёлкните для всего экрана",
-            _ => "Выделите область или щёлкните, чтобы взять весь экран",
-        };
+            OverlayMode.Video => Strings.Overlay_Hint_Video,
+            OverlayMode.Scrolling => Strings.Overlay_Hint_Scroll,
+            _ => Strings.Overlay_Hint_Screenshot,
+        });
 
         SourceInitialized += OnSourceInitialized;
         Loaded += (_, _) => { UpdateScale(); Refresh(); };
@@ -168,7 +169,7 @@ public partial class OverlayWindow : Window
         var jpeg = s.ScreenshotFileType == ScreenshotFileType.Jpeg;
         var dialog = new SaveFileDialog
         {
-            Title = "Сохранить скриншот",
+            Title = Loc.Str(Strings.Dialog_SaveScreenshot),
             Filter = "PNG|*.png|JPEG|*.jpg",
             FilterIndex = jpeg ? 2 : 1,
             InitialDirectory = s.ScreenshotsPath,

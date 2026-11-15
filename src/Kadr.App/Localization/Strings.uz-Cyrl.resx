@@ -1,0 +1,895 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="App_StartFailed" xml:space="preserve">
+    <value>Kadr ишга тушмади: {0}</value>
+  </data>
+  <data name="Camera_Busy" xml:space="preserve">
+    <value>Камера бошқа дастур томонидан ишлатилмоқда</value>
+  </data>
+  <data name="Camera_Disabled" xml:space="preserve">
+    <value>Камера ўчирилган</value>
+  </data>
+  <data name="Camera_Failed" xml:space="preserve">
+    <value>Камерага уланишда хатолик</value>
+  </data>
+  <data name="Camera_Status" xml:space="preserve">
+    <value>Камера…</value>
+  </data>
+  <data name="Dialog_SaveScreenshot" xml:space="preserve">
+    <value>Скриншотни сақлаш</value>
+  </data>
+  <data name="Editor_Action_Close" xml:space="preserve">
+    <value>Ёпиш (Esc)</value>
+  </data>
+  <data name="Editor_Action_Copy" xml:space="preserve">
+    <value>Алмашиш буферига нусхалаш (Ctrl+C, Ctrl+Insert)</value>
+    <comment>Имена клавиш не переводятся</comment>
+  </data>
+  <data name="Editor_Action_Done" xml:space="preserve">
+    <value>Тайёр: созламалар бўйича сақлаш (Enter)</value>
+  </data>
+  <data name="Editor_Action_Ocr" xml:space="preserve">
+    <value>Матнни таниб олиш</value>
+  </data>
+  <data name="Editor_Action_Print" xml:space="preserve">
+    <value>Принтерда чоп этиш (Ctrl+P)</value>
+  </data>
+  <data name="Editor_Action_Save" xml:space="preserve">
+    <value>Дискка сақлаш (Ctrl+S)</value>
+  </data>
+  <data name="Editor_Fixed_Close" xml:space="preserve">
+    <value>Сақламасдан ёпиш</value>
+  </data>
+  <data name="Editor_Fixed_Copy" xml:space="preserve">
+    <value>Алмашиш буферига нусхалаш</value>
+  </data>
+  <data name="Editor_Fixed_Delete" xml:space="preserve">
+    <value>Танланган объектни ўчириш</value>
+  </data>
+  <data name="Editor_Fixed_Done" xml:space="preserve">
+    <value>Тайёр: созламалар бўйича сақлаш ёки нусхалаш</value>
+  </data>
+  <data name="Editor_Fixed_MoveRegion" xml:space="preserve">
+    <value>Соҳани бир пиксел суриш</value>
+  </data>
+  <data name="Editor_Fixed_ResizeRegion" xml:space="preserve">
+    <value>Соҳа ўлчамини бир пиксел ўзгартириш</value>
+  </data>
+  <data name="Editor_Fixed_Save" xml:space="preserve">
+    <value>Файлга сақлаш</value>
+  </data>
+  <data name="Editor_Fixed_SelectAll" xml:space="preserve">
+    <value>Бутун экранни танлаш</value>
+  </data>
+  <data name="Editor_Fixed_Undo" xml:space="preserve">
+    <value>Бекор қилиш / қайтариш</value>
+  </data>
+  <data name="Editor_Hint_Invert" xml:space="preserve">
+    <value>. Соҳа ичидаги тасвир рангларини тескарисига ўзгартиради.</value>
+  </data>
+  <data name="Editor_Hint_ShiftCircle" xml:space="preserve">
+    <value>. Доира чизиш учун Shift'ни босиб туринг.</value>
+  </data>
+  <data name="Editor_Hint_ShiftSquare" xml:space="preserve">
+    <value>. Квадрат чизиш учун Shift'ни босиб туринг.</value>
+  </data>
+  <data name="Editor_Hint_ShiftStraight" xml:space="preserve">
+    <value>. Горизонтал ёки вертикал чизиш учун Shift'ни босиб туринг.</value>
+  </data>
+  <data name="Editor_Hint_ThicknessKeys" xml:space="preserve">
+    <value>, {0} ва {1} тугмалари</value>
+    <comment>Продолжение подсказки о толщине линии</comment>
+  </data>
+  <data name="Editor_Hint_ThicknessWithKeys" xml:space="preserve">
+    <value>Чизиқ қалинлиги (сичқон ғилдираги{0})</value>
+    <comment>{0} — перечисление клавиш или пусто</comment>
+  </data>
+  <data name="Editor_Keys_Arrows" xml:space="preserve">
+    <value>Ўқ тугмалари</value>
+  </data>
+  <data name="Editor_Keys_MouseWheel" xml:space="preserve">
+    <value>Сичқон ғилдираги</value>
+  </data>
+  <data name="Editor_Keys_ShiftArrows" xml:space="preserve">
+    <value>Shift + ўқ тугмалари</value>
+  </data>
+  <data name="Editor_Panel_Color" xml:space="preserve">
+    <value>Ранг</value>
+  </data>
+  <data name="Editor_Panel_Copy" xml:space="preserve">
+    <value>Нусхалаш</value>
+  </data>
+  <data name="Editor_Panel_Print" xml:space="preserve">
+    <value>Чоп этиш</value>
+  </data>
+  <data name="Editor_Panel_Save" xml:space="preserve">
+    <value>Сақлаш</value>
+  </data>
+  <data name="Editor_Panel_Undo" xml:space="preserve">
+    <value>Бекор қилиш ва қайтариш</value>
+  </data>
+  <data name="Editor_Tool_Arrow" xml:space="preserve">
+    <value>Ўқ</value>
+  </data>
+  <data name="Editor_Tool_Blur" xml:space="preserve">
+    <value>Хиралаштириш</value>
+  </data>
+  <data name="Editor_Tool_FilledRectangle" xml:space="preserve">
+    <value>Тўлдирилган тўртбурчак</value>
+  </data>
+  <data name="Editor_Tool_Invert" xml:space="preserve">
+    <value>Инвертор</value>
+  </data>
+  <data name="Editor_Tool_Line" xml:space="preserve">
+    <value>Чизиқ</value>
+  </data>
+  <data name="Editor_Tool_Marker" xml:space="preserve">
+    <value>Маркер</value>
+  </data>
+  <data name="Editor_Tool_Number" xml:space="preserve">
+    <value>Рақамли белги</value>
+  </data>
+  <data name="Editor_Tool_Oval" xml:space="preserve">
+    <value>Овал</value>
+  </data>
+  <data name="Editor_Tool_Pensil" xml:space="preserve">
+    <value>Қалам</value>
+  </data>
+  <data name="Editor_Tool_Rectangle" xml:space="preserve">
+    <value>Тўғри тўртбурчак</value>
+  </data>
+  <data name="Editor_Tool_Text" xml:space="preserve">
+    <value>Матн</value>
+  </data>
+  <data name="Editor_Tool_ThicknessDown" xml:space="preserve">
+    <value>Чизиқни ингичкалаштириш</value>
+  </data>
+  <data name="Editor_Tool_ThicknessUp" xml:space="preserve">
+    <value>Чизиқни қалинлаштириш</value>
+  </data>
+  <data name="Editor_Toolbar_Color" xml:space="preserve">
+    <value>Ранг танлаш</value>
+  </data>
+  <data name="Editor_Toolbar_CustomColor" xml:space="preserve">
+    <value>Ўз рангим</value>
+  </data>
+  <data name="Editor_Toolbar_Thickness" xml:space="preserve">
+    <value>Чизиқ қалинлиги</value>
+  </data>
+  <data name="Editor_Toolbar_Undo" xml:space="preserve">
+    <value>Амални бекор қилиш (Ctrl+Z). Қайтариш учун Ctrl+Y босинг.</value>
+  </data>
+  <data name="FileName_ScreenshotPrefix" xml:space="preserve">
+    <value>Скриншот</value>
+    <comment>Начало имени файла по умолчанию: Скриншот-20261114-183000</comment>
+  </data>
+  <data name="FileName_VideoPrefix" xml:space="preserve">
+    <value>Видео</value>
+    <comment>Начало имени файла по умолчанию: Видео-20261114-183000</comment>
+  </data>
+  <data name="Hotkey_Clear" xml:space="preserve">
+    <value>Тозалаш</value>
+  </data>
+  <data name="Hotkey_Invalid" xml:space="preserve">
+    <value>Номақбул бирикма</value>
+  </data>
+  <data name="Hotkey_NotSet" xml:space="preserve">
+    <value>Тугмалар бирикмаси берилмаган</value>
+  </data>
+  <data name="Hotkey_ProblemMessage" xml:space="preserve">
+    <value>{0} бирикмаси {1}.</value>
+  </data>
+  <data name="Hotkey_Problem_Assigned" xml:space="preserve">
+    <value>аллақачон бириктирилган: «{0}»</value>
+  </data>
+  <data name="Hotkey_Problem_GlobalHotkey" xml:space="preserve">
+    <value>аллақачон глобал бирикмага бириктирилган</value>
+  </data>
+  <data name="Hotkey_Problem_NotAssignable" xml:space="preserve">
+    <value>бириктириб бўлмайди</value>
+  </data>
+  <data name="Hotkey_Problem_Reserved" xml:space="preserve">
+    <value>муҳаррирнинг ўз амали томонидан банд (қуйидаги рўйхатга қаранг)</value>
+  </data>
+  <data name="Hotkey_Prompt" xml:space="preserve">
+    <value>Тугмалар бирикмасини босинг</value>
+  </data>
+  <data name="Hotkey_TakenByEditor" xml:space="preserve">
+    <value>{0} бирикмаси муҳаррирда аллақачон бириктирилган: «{1}».</value>
+  </data>
+  <data name="Hotkey_TakenByOther" xml:space="preserve">
+    <value>{0} бирикмаси бошқа амалда ишлатилган.</value>
+  </data>
+  <data name="Hotkey_TakenBySystem" xml:space="preserve">
+    <value>{0} бирикмаси бошқа дастур томонидан банд. Бошқасини танлаш учун босинг.</value>
+  </data>
+  <data name="Notify_AutostartFailed" xml:space="preserve">
+    <value>Автоишга тушириш созламасини ўзгартириб бўлмади: {0}</value>
+  </data>
+  <data name="Notify_BlackShot" xml:space="preserve">
+    <value>Тасвир бутунлай қора: таркиб олишдан ҳимояланган.</value>
+  </data>
+  <data name="Notify_CameraFailed" xml:space="preserve">
+    <value>Камерага уланишда хатолик: {0}</value>
+  </data>
+  <data name="Notify_CaptureUnsupported" xml:space="preserve">
+    <value>Экрандан олиш қўллаб-қувватланмайди: Windows 10 2004 ёки янгироғи керак.</value>
+  </data>
+  <data name="Notify_DiskFullBeforeRecording" xml:space="preserve">
+    <value>{0} дискида жой тугади ({1} MB). Ёзиш бошланмади.</value>
+  </data>
+  <data name="Notify_DiskRunningOut" xml:space="preserve">
+    <value>{0} дискида жой тугаб бормоқда ({1} MB). Ёзишни тугатишни маслаҳат берамиз.</value>
+  </data>
+  <data name="Notify_EncoderFailed" xml:space="preserve">
+    <value>Видео кодери уддалай олмади. Пастроқ ёзиш сифатини синаб кўринг.</value>
+  </data>
+  <data name="Notify_FolderUnavailableScreenshot" xml:space="preserve">
+    <value>{0} папкаси мавжуд эмас. Скриншот Иш столига сақланди.</value>
+  </data>
+  <data name="Notify_FolderUnavailableVideo" xml:space="preserve">
+    <value>{0} папкаси мавжуд эмас. Видео Иш столига сақланади.</value>
+  </data>
+  <data name="Notify_MicrophoneDenied" xml:space="preserve">
+    <value>Микрофонга кириш Windows созламаларида тақиқланган. Созламаларни очиш учун босинг.</value>
+  </data>
+  <data name="Notify_OcrCopied" xml:space="preserve">
+    <value>Таниб олинган матн алмашиш буферига жойланди.</value>
+  </data>
+  <data name="Notify_OcrFailed" xml:space="preserve">
+    <value>Матнни таниб олиб бўлмади: {0}</value>
+  </data>
+  <data name="Notify_OcrNoLanguages" xml:space="preserve">
+    <value>Windows'да матн таниб олиш тиллари ўрнатилмаган. Windows Созламаларида тил қўшинг.</value>
+  </data>
+  <data name="Notify_OcrNoText" xml:space="preserve">
+    <value>Тасвирда матн топилмади.</value>
+  </data>
+  <data name="Notify_PrtScrDisabled" xml:space="preserve">
+    <value>«Қайчи» энди PrtScr'ни олмайди. Агар тугма ҳамон уни очса, Windows'дан чиқиб қайта киринг.</value>
+  </data>
+  <data name="Notify_RecordingGenericError" xml:space="preserve">
+    <value>Видео ёзишда хатолик.</value>
+  </data>
+  <data name="Notify_RecordingStartFailed" xml:space="preserve">
+    <value>Видео ёзишни бошлаб бўлмади: {0}</value>
+  </data>
+  <data name="Notify_RecordingStopFailed" xml:space="preserve">
+    <value>Ёзишни тўхтатиб бўлмади: {0}</value>
+  </data>
+  <data name="Notify_RecordingStoppedDiskFull" xml:space="preserve">
+    <value>Ёзиш тўхтатилди: дискда жой тугади.</value>
+  </data>
+  <data name="Notify_RegionUnknown" xml:space="preserve">
+    <value>Олиш соҳасини аниқлаб бўлмади.</value>
+  </data>
+  <data name="Notify_ScreenshotCopied" xml:space="preserve">
+    <value>Скриншот алмашиш буферига нусхаланди.</value>
+  </data>
+  <data name="Notify_ScreenshotCopyFailed" xml:space="preserve">
+    <value>Скриншотни алмашиш буферига нусхалаб бўлмади. Антивирус тўсиб турмаганини текширинг.</value>
+  </data>
+  <data name="Notify_ScreenshotFailed" xml:space="preserve">
+    <value>Скриншот олиб бўлмади: {0}</value>
+  </data>
+  <data name="Notify_ScreenshotSaved" xml:space="preserve">
+    <value>Скриншот сақланди. Папкани очиш учун босинг.</value>
+  </data>
+  <data name="Notify_ScrollFailed" xml:space="preserve">
+    <value>Айлантириб скриншот олиб бўлмади: {0}</value>
+  </data>
+  <data name="Notify_ScrollMaxHeight" xml:space="preserve">
+    <value>Скриншотнинг энг катта баландлигига етилди. Олиш тугади.</value>
+  </data>
+  <data name="Notify_ScrollRegionTooSmall" xml:space="preserve">
+    <value>Айлантириш учун соҳа жуда кичик.</value>
+  </data>
+  <data name="Notify_UpToDate" xml:space="preserve">
+    <value>Kadr'нинг энг сўнгги версияси ўрнатилган: {0}.</value>
+  </data>
+  <data name="Notify_UpdateAvailable" xml:space="preserve">
+    <value>Kadr {0} версияси бор. Кўриб чиқиш учун босинг.</value>
+  </data>
+  <data name="Notify_UpdateCheckFailed" xml:space="preserve">
+    <value>Янгиланишларни текшириб бўлмади: {0}</value>
+  </data>
+  <data name="Notify_VideoRegionTooSmall" xml:space="preserve">
+    <value>Ёзиб олиш учун соҳа жуда кичик.</value>
+  </data>
+  <data name="Notify_VideoSaved" xml:space="preserve">
+    <value>Видео сақланди. Папкани очиш учун босинг.</value>
+  </data>
+  <data name="Notify_WindowsSettingFailed" xml:space="preserve">
+    <value>Windows созламасини ўзгартириб бўлмади: {0}</value>
+  </data>
+  <data name="Overlay_Hint" xml:space="preserve">
+    <value>Соҳани танланг</value>
+  </data>
+  <data name="Overlay_Hint_Screenshot" xml:space="preserve">
+    <value>Соҳани танланг ёки бутун экранни олиш учун босинг</value>
+  </data>
+  <data name="Overlay_Hint_Scroll" xml:space="preserve">
+    <value>Айлантириш учун соҳани танланг ёки бутун экран учун босинг</value>
+  </data>
+  <data name="Overlay_Hint_Video" xml:space="preserve">
+    <value>Ёзиб олиш учун соҳани танланг ёки бутун экран учун босинг</value>
+  </data>
+  <data name="Progress_PausingRecording" xml:space="preserve">
+    <value>Ёзиш пауза қилинмоқда</value>
+  </data>
+  <data name="Progress_Recording" xml:space="preserve">
+    <value>Видео ёзилмоқда</value>
+  </data>
+  <data name="Progress_StoppingRecording" xml:space="preserve">
+    <value>Ёзиш тўхтатилмоқда</value>
+  </data>
+  <data name="Scroll_Copy" xml:space="preserve">
+    <value>Алмашиш буферига нусхалаш (Ctrl+C)</value>
+  </data>
+  <data name="Scroll_KeepPointerInside" xml:space="preserve">
+    <value>Автоматик айлантириш учун кўрсаткични соҳа ичида тутинг</value>
+  </data>
+  <data name="Scroll_PageEnd" xml:space="preserve">
+    <value>Саҳифа охири. Панелдан амални танланг.</value>
+  </data>
+  <data name="Scroll_Start" xml:space="preserve">
+    <value>Олишни бошлаш</value>
+  </data>
+  <data name="Scroll_StartHint" xml:space="preserve">
+    <value>Айлантириб скриншот олишни бошлаш (Enter)</value>
+  </data>
+  <data name="Settings_About_FilesHeader" xml:space="preserve">
+    <value>Дастур файллари</value>
+  </data>
+  <data name="Settings_About_License" xml:space="preserve">
+    <value>© Mike Alimov. Kadr PolyForm Noncommercial 1.0.0 лицензияси бўйича тарқатилади: фақат нотижорат фойдаланиш учун, ҳеч қандай кафолатсиз. Бошқаларнинг кутубхоналари: CommunityToolkit.Mvvm, H.NotifyIcon, Microsoft.Extensions, NAudio, Vortice.Windows (MIT), NLog (BSD-3-Clause). Кодеклар, OCR ва экрандан олиш Windows томонидан берилади.</value>
+  </data>
+  <data name="Settings_About_LicenseHeader" xml:space="preserve">
+    <value>Лицензия</value>
+  </data>
+  <data name="Settings_About_OpenData" xml:space="preserve">
+    <value>Маълумотлар папкасини очиш</value>
+  </data>
+  <data name="Settings_About_OpenLogs" xml:space="preserve">
+    <value>Журнал папкасини очиш</value>
+  </data>
+  <data name="Settings_About_Requirements" xml:space="preserve">
+    <value>Windows 10 (19041-қурилма ва янгироқ) ва Windows 11, .NET 8.</value>
+  </data>
+  <data name="Settings_About_Tagline" xml:space="preserve">
+    <value>Скриншотлар ва экран ёзуви. Бепул, шахсий фойдаланиш учун.</value>
+  </data>
+  <data name="Settings_Audio_DefaultMic" xml:space="preserve">
+    <value>Стандарт микрофон</value>
+  </data>
+  <data name="Settings_Audio_DefaultOutput" xml:space="preserve">
+    <value>Стандарт чиқиш қурилмаси</value>
+  </data>
+  <data name="Settings_Audio_NoMic" xml:space="preserve">
+    <value>Микрофонсиз</value>
+  </data>
+  <data name="Settings_Audio_NoSystem" xml:space="preserve">
+    <value>Тизим товушисиз</value>
+  </data>
+  <data name="Settings_Camera_Default" xml:space="preserve">
+    <value>Стандарт камера</value>
+  </data>
+  <data name="Settings_Camera_None" xml:space="preserve">
+    <value>Камерасиз</value>
+  </data>
+  <data name="Settings_Common_Browse" xml:space="preserve">
+    <value>Танлаш…</value>
+  </data>
+  <data name="Settings_Common_FileName" xml:space="preserve">
+    <value>Файл номи</value>
+  </data>
+  <data name="Settings_Common_Folder" xml:space="preserve">
+    <value>Папка</value>
+  </data>
+  <data name="Settings_Common_Listen" xml:space="preserve">
+    <value>Тинглаш</value>
+  </data>
+  <data name="Settings_Common_Other" xml:space="preserve">
+    <value>Бошқа</value>
+  </data>
+  <data name="Settings_Common_Reset" xml:space="preserve">
+    <value>Тиклаш</value>
+  </data>
+  <data name="Settings_Common_ResetShort" xml:space="preserve">
+    <value>Тиклаш</value>
+  </data>
+  <data name="Settings_Common_ShowCursor" xml:space="preserve">
+    <value>Сичқон кўрсаткичи кўрсатилсин</value>
+  </data>
+  <data name="Settings_EditorDefault_LastUsed" xml:space="preserve">
+    <value>Сўнгги танлов эслаб қолинсин</value>
+  </data>
+  <data name="Settings_EditorDefault_None" xml:space="preserve">
+    <value>Рамкани суриш</value>
+  </data>
+  <data name="Settings_General_Autostart" xml:space="preserve">
+    <value>Windows билан бирга ишга туширилсин</value>
+  </data>
+  <data name="Settings_General_CheckDaily" xml:space="preserve">
+    <value>Янгиланишлар кунига бир марта текширилсин</value>
+  </data>
+  <data name="Settings_General_CheckNow" xml:space="preserve">
+    <value>Ҳозир текшириш</value>
+  </data>
+  <data name="Settings_General_Header" xml:space="preserve">
+    <value>Умумий созламалар</value>
+  </data>
+  <data name="Settings_General_Language" xml:space="preserve">
+    <value>Интерфейс тили</value>
+  </data>
+  <data name="Settings_General_LastCheck" xml:space="preserve">
+    <value>Сўнгги текширув: {0}. Ўрнатилган версия {1}.</value>
+    <comment>{0} — дата и время, {1} — версия</comment>
+  </data>
+  <data name="Settings_General_NeverChecked" xml:space="preserve">
+    <value>Янгиланишлар ҳали текширилмаган. Ўрнатилган версия {0}.</value>
+    <comment>{0} — версия</comment>
+  </data>
+  <data name="Settings_General_SilentMode" xml:space="preserve">
+    <value>Жим режим</value>
+  </data>
+  <data name="Settings_General_SilentMode_Hint" xml:space="preserve">
+    <value>Товушни, муваффақиятли амаллар ҳақидаги билдиришномаларни, бажарилиш ойналарини ва икки сичқон тугмаси билан чақириш имконини ўчиради.</value>
+  </data>
+  <data name="Settings_General_TrayClick" xml:space="preserve">
+    <value>Трейда босилганда</value>
+  </data>
+  <data name="Settings_General_Updates" xml:space="preserve">
+    <value>Янгиланишлар</value>
+  </data>
+  <data name="Settings_General_Updates_Hint" xml:space="preserve">
+    <value>Kadr янги версиялар эълон қилинадиган GitHub'га мурожаат қилади; фақат IP манзил узатилади. Белгиланмаган бўлса, дастур тармоққа чиқмайди — қўлда текширишингиз мумкин.</value>
+  </data>
+  <data name="Settings_Hotkeys_DesktopScreenshot" xml:space="preserve">
+    <value>Иш столи скриншоти</value>
+  </data>
+  <data name="Settings_Hotkeys_DisablePrtScr" xml:space="preserve">
+    <value>PrtScr тизим бириктиришини ўчириш</value>
+  </data>
+  <data name="Settings_Hotkeys_EditorHeader" xml:space="preserve">
+    <value>Скриншот муҳаррири</value>
+  </data>
+  <data name="Settings_Hotkeys_EditorHint" xml:space="preserve">
+    <value>Муҳаррир очиқ турганда ишлайди. Модификаторлар шарт эмас — битта тугма ҳам етарли. Рақамли блокдаги + ва − тугмалари ҳар доим чизиқ қалинлигини ўзгартиради.</value>
+  </data>
+  <data name="Settings_Hotkeys_FixedHeader" xml:space="preserve">
+    <value>Муҳаррирнинг ўз тугмалари</value>
+  </data>
+  <data name="Settings_Hotkeys_FixedHint" xml:space="preserve">
+    <value>Нусхалаш, сақлаш, чоп этиш ва бекор қилиш тугмалари «Скриншотлар» варағида яширилган бўлса, тугмалар орқали ҳам ишламайди.</value>
+  </data>
+  <data name="Settings_Hotkeys_HiddenTooltip" xml:space="preserve">
+    <value>Муҳаррир панеллари созламаларида яширилган («Скриншотлар» варағи)</value>
+  </data>
+  <data name="Settings_Hotkeys_Hint" xml:space="preserve">
+    <value>Kadr тугмаларни бошқа дастурлардан олдин илиб олади, шунинг учун PrtScr каби банд бирикмалар ҳам ишлайди. Жим режимда сичқон тугмалари билан чақириш ўчирилган.</value>
+  </data>
+  <data name="Settings_Hotkeys_MonitorScreenshot" xml:space="preserve">
+    <value>Фаол монитор скриншоти</value>
+  </data>
+  <data name="Settings_Hotkeys_MouseScreenshot" xml:space="preserve">
+    <value>Скриншот учун сичқоннинг иккала тугмаси бирга</value>
+  </data>
+  <data name="Settings_Hotkeys_MouseVideo" xml:space="preserve">
+    <value>Видео учун Ctrl + Shift + сичқоннинг иккала тугмаси бирга</value>
+  </data>
+  <data name="Settings_Hotkeys_PrtScrWarning" xml:space="preserve">
+    <value>Windows'да PrtScr тугмаси «Қайчи» дастурига бириктирилган. Kadr уни ўзи олади, аммо тизим бириктиришини бутунлай ўчирса ҳам бўлади.</value>
+  </data>
+  <data name="Settings_Hotkeys_RegionScreenshot" xml:space="preserve">
+    <value>Экран соҳаси скриншоти</value>
+  </data>
+  <data name="Settings_Hotkeys_ResetEditorKeys" xml:space="preserve">
+    <value>Муҳаррир тугмаларини стандартга қайтариш</value>
+  </data>
+  <data name="Settings_Hotkeys_VideoPause" xml:space="preserve">
+    <value>Ёзишни пауза қилиш</value>
+  </data>
+  <data name="Settings_Hotkeys_VideoToggle" xml:space="preserve">
+    <value>Ёзиш / тўхтатиш</value>
+  </data>
+  <data name="Settings_Hotkeys_WindowScreenshot" xml:space="preserve">
+    <value>Фаол ойна скриншоти</value>
+  </data>
+  <data name="Settings_Language_Auto" xml:space="preserve">
+    <value>Тизимдаги каби</value>
+  </data>
+  <data name="Settings_MonitorSource_ActiveWindow" xml:space="preserve">
+    <value>Фаол ойна турган монитор</value>
+  </data>
+  <data name="Settings_MonitorSource_Cursor" xml:space="preserve">
+    <value>Сичқон кўрсаткичи остидаги монитор</value>
+  </data>
+  <data name="Settings_Shots_ActionPanel" xml:space="preserve">
+    <value>Амаллар панели</value>
+  </data>
+  <data name="Settings_Shots_ActiveMonitorSource" xml:space="preserve">
+    <value>Фаол монитор скриншоти олинадиган монитор</value>
+  </data>
+  <data name="Settings_Shots_AlwaysEditor" xml:space="preserve">
+    <value>Муҳаррир ҳар доим очилсин</value>
+  </data>
+  <data name="Settings_Shots_CopyToClipboard" xml:space="preserve">
+    <value>Скриншот алмашиш буферига нусхалансин</value>
+  </data>
+  <data name="Settings_Shots_DefaultElement" xml:space="preserve">
+    <value>Стандарт муҳаррир элементи</value>
+  </data>
+  <data name="Settings_Shots_Dim" xml:space="preserve">
+    <value>Соҳа атрофида экранни қорайтириш</value>
+  </data>
+  <data name="Settings_Shots_EditorHeader" xml:space="preserve">
+    <value>Муҳаррир</value>
+  </data>
+  <data name="Settings_Shots_FormatHeader" xml:space="preserve">
+    <value>Формат ва сифат</value>
+  </data>
+  <data name="Settings_Shots_JpegQuality" xml:space="preserve">
+    <value>JPEG сифати</value>
+  </data>
+  <data name="Settings_Shots_OpenAfterSave" xml:space="preserve">
+    <value>Сақлагандан кейин файл очилсин</value>
+  </data>
+  <data name="Settings_Shots_PanelsHeader" xml:space="preserve">
+    <value>Муҳаррир панеллари</value>
+  </data>
+  <data name="Settings_Shots_PanelsHint" xml:space="preserve">
+    <value>Тугмани панелдан олиб ташлаш учун белгини олинг. Яширилган буйруқ бутунлай ўчади — унинг тугмаси ҳам ишламайди. «Тайёр» ва «Ёпиш» ҳар доим бор.</value>
+  </data>
+  <data name="Settings_Shots_PlaySound" xml:space="preserve">
+    <value>Товуш чалинсин</value>
+  </data>
+  <data name="Settings_Shots_RememberRegion" xml:space="preserve">
+    <value>Танланган соҳа эслаб қолинсин</value>
+  </data>
+  <data name="Settings_Shots_SaveAs" xml:space="preserve">
+    <value>Қайси форматда сақлансин</value>
+  </data>
+  <data name="Settings_Shots_SaveHeader" xml:space="preserve">
+    <value>Скриншотлар қаерга сақлансин</value>
+  </data>
+  <data name="Settings_Shots_SaveToFile" xml:space="preserve">
+    <value>Скриншот компьютерга сақлансин</value>
+  </data>
+  <data name="Settings_Shots_Shadows" xml:space="preserve">
+    <value>Объектлар сояси чизилсин</value>
+  </data>
+  <data name="Settings_Shots_ShowAll" xml:space="preserve">
+    <value>Ҳамма тугмалар кўрсатилсин</value>
+  </data>
+  <data name="Settings_Shots_ShutterSound" xml:space="preserve">
+    <value>Затвор товуши</value>
+  </data>
+  <data name="Settings_Shots_TemplateHint" xml:space="preserve">
+    <value>Ўрнига қўйиладиганлар: {YYYY} {MM} {DD} {hh} {mm} {ss}, {w} ойна сарлавҳаси, {n} {nn} {nnn} тартиб рақами.</value>
+    <comment>Фигурные скобки — часть формата имени файла, их не переводим</comment>
+  </data>
+  <data name="Settings_Shots_Toolbar" xml:space="preserve">
+    <value>Асбоблар панели</value>
+  </data>
+  <data name="Settings_Sound_BuiltIn" xml:space="preserve">
+    <value>Ўз товуши</value>
+  </data>
+  <data name="Settings_Sound_DialogTitle" xml:space="preserve">
+    <value>Товуш файлини танланг</value>
+  </data>
+  <data name="Settings_Sound_Filter" xml:space="preserve">
+    <value>WAV товуши|*.wav</value>
+    <comment>Формат фильтра диалога: подпись|маска, вертикальную черту и маску не трогаем</comment>
+  </data>
+  <data name="Settings_Sound_NotFound" xml:space="preserve">
+    <value> (файл топилмади)</value>
+  </data>
+  <data name="Settings_Tab_About" xml:space="preserve">
+    <value>Дастур ҳақида</value>
+    <comment>Вкладка настроек</comment>
+  </data>
+  <data name="Settings_Tab_General" xml:space="preserve">
+    <value>Умумий</value>
+    <comment>Вкладка настроек</comment>
+  </data>
+  <data name="Settings_Tab_Hotkeys" xml:space="preserve">
+    <value>Тезкор тугмалар</value>
+    <comment>Вкладка настроек</comment>
+  </data>
+  <data name="Settings_Tab_Screenshots" xml:space="preserve">
+    <value>Скриншотлар</value>
+    <comment>Вкладка настроек</comment>
+  </data>
+  <data name="Settings_Tab_Video" xml:space="preserve">
+    <value>Видео</value>
+    <comment>Вкладка настроек</comment>
+  </data>
+  <data name="Settings_TemplatePreview_WindowTitle" xml:space="preserve">
+    <value>Ойна сарлавҳаси</value>
+  </data>
+  <data name="Settings_TrayAction_RecordVideo" xml:space="preserve">
+    <value>Видео ёзиб олиш</value>
+  </data>
+  <data name="Settings_TrayAction_RegionScreenshot" xml:space="preserve">
+    <value>Экран соҳаси скриншоти</value>
+  </data>
+  <data name="Settings_TrayAction_ScrollingCapture" xml:space="preserve">
+    <value>Айлантириб скриншот олиш</value>
+  </data>
+  <data name="Settings_TrayAction_ShowPanel" xml:space="preserve">
+    <value>Танлаш панелини кўрсатиш</value>
+  </data>
+  <data name="Settings_VideoQuality_FullHD" xml:space="preserve">
+    <value>Юқори (FullHD/1080p, 30 fps)</value>
+  </data>
+  <data name="Settings_VideoQuality_FullHD60" xml:space="preserve">
+    <value>Юқори+ (FullHD/1080p, 60 fps)</value>
+  </data>
+  <data name="Settings_VideoQuality_HD" xml:space="preserve">
+    <value>Ўртача (HD/720p, 25 fps)</value>
+  </data>
+  <data name="Settings_VideoQuality_SD" xml:space="preserve">
+    <value>Паст (SD/480p, 15 fps)</value>
+  </data>
+  <data name="Settings_VideoQuality_UHD4K" xml:space="preserve">
+    <value>Энг юқори (4K/2160p, 30 fps)</value>
+  </data>
+  <data name="Settings_Video_AudioHeader" xml:space="preserve">
+    <value>Товуш манбалари</value>
+  </data>
+  <data name="Settings_Video_Camera" xml:space="preserve">
+    <value>Веб-камера</value>
+  </data>
+  <data name="Settings_Video_CameraHint" xml:space="preserve">
+    <value>Камера ойнасини соҳа ичида суриш, ўнг пастки бурчагидан ўлчамини ўзгартириш мумкин; икки марта босилса шакли ўзгаради.</value>
+  </data>
+  <data name="Settings_Video_HighlightClicks" xml:space="preserve">
+    <value>Сичқон босишлари ёритилсин</value>
+  </data>
+  <data name="Settings_Video_HighlightPointer" xml:space="preserve">
+    <value>Сичқон кўрсаткичи ёритилсин</value>
+  </data>
+  <data name="Settings_Video_MaxDuration" xml:space="preserve">
+    <value>Энг узун давомийлиги, дақиқа</value>
+  </data>
+  <data name="Settings_Video_Microphone" xml:space="preserve">
+    <value>Микрофон</value>
+  </data>
+  <data name="Settings_Video_QualityHeader" xml:space="preserve">
+    <value>Ёзиш сифати</value>
+  </data>
+  <data name="Settings_Video_SaveHeader" xml:space="preserve">
+    <value>Видеолар қаерга сақлансин</value>
+  </data>
+  <data name="Settings_Video_ShowControlPanel" xml:space="preserve">
+    <value>Ёзиш вақтида бошқарув панели кўрсатилсин</value>
+  </data>
+  <data name="Settings_Video_StartImmediately" xml:space="preserve">
+    <value>Соҳа танланган заҳоти ёзиш бошлансин</value>
+  </data>
+  <data name="Settings_Video_StartSound" xml:space="preserve">
+    <value>Ёзиш бошланиш товуши</value>
+  </data>
+  <data name="Settings_Video_StopSound" xml:space="preserve">
+    <value>Ёзиш тугаш товуши</value>
+  </data>
+  <data name="Settings_Video_SystemAudio" xml:space="preserve">
+    <value>Тизим товуши</value>
+  </data>
+  <data name="Template_Empty" xml:space="preserve">
+    <value>Шаблон бўш</value>
+  </data>
+  <data name="Template_InvalidChar" xml:space="preserve">
+    <value>Шаблонда номақбул белги бор: «{0}»</value>
+  </data>
+  <data name="Tray_Menu_About" xml:space="preserve">
+    <value>Дастур ҳақида</value>
+  </data>
+  <data name="Tray_Menu_CheckUpdates" xml:space="preserve">
+    <value>Янгиланишларни текшириш</value>
+  </data>
+  <data name="Tray_Menu_Exit" xml:space="preserve">
+    <value>Чиқиш</value>
+  </data>
+  <data name="Tray_Menu_InstallVersion" xml:space="preserve">
+    <value>{0} версиясини ўрнатиш</value>
+  </data>
+  <data name="Tray_Menu_Settings" xml:space="preserve">
+    <value>Созламалар</value>
+  </data>
+  <data name="Tray_Menu_SilentMode" xml:space="preserve">
+    <value>Жим режим</value>
+  </data>
+  <data name="Tray_Panel_Screenshot" xml:space="preserve">
+    <value>Скриншот олиш</value>
+  </data>
+  <data name="Tray_Panel_Video" xml:space="preserve">
+    <value>Видео ёзиб олиш</value>
+  </data>
+  <data name="Update_Button_Cancel" xml:space="preserve">
+    <value>Бекор қилиш</value>
+  </data>
+  <data name="Update_Button_Downloading" xml:space="preserve">
+    <value>Юкланмоқда…</value>
+  </data>
+  <data name="Update_Button_Install" xml:space="preserve">
+    <value>Ўрнатиш</value>
+  </data>
+  <data name="Update_Button_Later" xml:space="preserve">
+    <value>Кейинроқ</value>
+  </data>
+  <data name="Update_Button_Skip" xml:space="preserve">
+    <value>Бу версияни ўтказиб юбориш</value>
+  </data>
+  <data name="Update_Cancelled" xml:space="preserve">
+    <value>Янгиланиш бекор қилинди.</value>
+  </data>
+  <data name="Update_DownloadCancelled" xml:space="preserve">
+    <value>Юклаб олиш бекор қилинди.</value>
+  </data>
+  <data name="Update_DownloadFailed" xml:space="preserve">
+    <value>Янгиланишни юклаб бўлмади: {0}</value>
+  </data>
+  <data name="Update_Downloading" xml:space="preserve">
+    <value>Юкланмоқда: {1} MB дан {0}</value>
+  </data>
+  <data name="Update_DownloadingNoTotal" xml:space="preserve">
+    <value>Юкланмоқда: {0} MB</value>
+  </data>
+  <data name="Update_Error_NoConnection" xml:space="preserve">
+    <value>GitHub билан алоқа йўқ.</value>
+  </data>
+  <data name="Update_Error_RateLimited" xml:space="preserve">
+    <value>GitHub сўровларни вақтинча чеклади, кейинроқ уриниб кўринг.</value>
+  </data>
+  <data name="Update_Error_Timeout" xml:space="preserve">
+    <value>сервер вақтида жавоб бермади.</value>
+  </data>
+  <data name="Update_FinishRecordingFirst" xml:space="preserve">
+    <value>Аввал видео ёзишни тугатинг.</value>
+  </data>
+  <data name="Update_Header" xml:space="preserve">
+    <value>Kadr'нинг янги версияси бор</value>
+  </data>
+  <data name="Update_InstallFailed" xml:space="preserve">
+    <value>Янгиланиш ўрнатилмади (код {0}). Ўрнатиш журналини очиш учун босинг.</value>
+  </data>
+  <data name="Update_InstallFolderNotFound" xml:space="preserve">
+    <value>Kadr ўрнатилган папка топилмади.</value>
+  </data>
+  <data name="Update_Installed" xml:space="preserve">
+    <value>Kadr {0} версиясига янгиланди.</value>
+  </data>
+  <data name="Update_LaunchFailed" xml:space="preserve">
+    <value>Ўрнатишни бошлаб бўлмади.</value>
+  </data>
+  <data name="Update_NoNotes" xml:space="preserve">
+    <value>Ўзгаришлар тавсифи кўрсатилмаган.</value>
+  </data>
+  <data name="Update_OpenReleasePage" xml:space="preserve">
+    <value>Релиз саҳифасини очиш</value>
+  </data>
+  <data name="Update_PortableNotice" xml:space="preserve">
+    <value>Kadr'нинг бу нусхаси ўрнатилган дастурдан ишга туширилмаган, шунинг учун ўзини янгилай олмайди. Янги версияни релиз саҳифасидан юклаб олинг.</value>
+  </data>
+  <data name="Update_ReleasePage" xml:space="preserve">
+    <value>Релиз саҳифаси</value>
+  </data>
+  <data name="Update_Title" xml:space="preserve">
+    <value>Kadr янгиланиши</value>
+  </data>
+  <data name="Update_Verified" xml:space="preserve">
+    <value>Файл текширилди. Ўрнатиш бошланмоқда…</value>
+  </data>
+  <data name="Update_VersionDate" xml:space="preserve">
+    <value> ({0})</value>
+  </data>
+  <data name="Update_VersionLine" xml:space="preserve">
+    <value>Ўрнатилган {0}, мавжуд {1}{2}</value>
+    <comment>{2} — « от дд.мм.гггг» или пусто</comment>
+  </data>
+  <data name="Update_WhatsNew" xml:space="preserve">
+    <value>Нима янгилик</value>
+  </data>
+  <data name="Video_CameraNotFound" xml:space="preserve">
+    <value>Веб-камера топилмади</value>
+  </data>
+  <data name="Video_CancelPre" xml:space="preserve">
+    <value>Бекор қилиш (Esc)</value>
+  </data>
+  <data name="Video_CancelRec" xml:space="preserve">
+    <value>Ёзувни бекор қилиш</value>
+  </data>
+  <data name="Video_CancelTitle" xml:space="preserve">
+    <value>Ёзувни бекор қилиш</value>
+  </data>
+  <data name="Video_ConfirmCancel" xml:space="preserve">
+    <value>Ёзувни бекор қилмоқчимисиз?</value>
+  </data>
+  <data name="Video_ModuleCrashed" xml:space="preserve">
+    <value>Видео модул кутилмаганда ишини тугатди</value>
+  </data>
+  <data name="Video_ModuleExited" xml:space="preserve">
+    <value>Видео модул ишини тугатди</value>
+  </data>
+  <data name="Video_ModuleLost" xml:space="preserve">
+    <value>Видео модул билан алоқа узилди</value>
+  </data>
+  <data name="Video_Pause" xml:space="preserve">
+    <value>Пауза</value>
+  </data>
+  <data name="Video_Resume" xml:space="preserve">
+    <value>Ёзишни давом эттириш</value>
+  </data>
+  <data name="Video_Start" xml:space="preserve">
+    <value>Бошлаш</value>
+  </data>
+  <data name="Video_StartHint" xml:space="preserve">
+    <value>Ёзишни бошлаш (Enter)</value>
+  </data>
+  <data name="Video_Stop" xml:space="preserve">
+    <value>Ёзишни тугатиш</value>
+  </data>
+  <data name="Window_ScreenshotTitle" xml:space="preserve">
+    <value>Экран скриншоти</value>
+  </data>
+</root>

@@ -2,6 +2,7 @@ using System.Windows;
 using System.Windows.Input;
 using System.Windows.Interop;
 using Kadr.Common.Settings;
+using Kadr.App.Localization;
 
 namespace Kadr.App.Views;
 
@@ -24,7 +25,7 @@ public partial class VideoControlWindow : Window
     {
         CameraToggle.IsEnabled = available;
         CameraToggle.IsChecked = available && on;
-        CameraToggle.ToolTip = available ? "Веб-камера" : "Веб-камера не найдена";
+        CameraToggle.ToolTip = Loc.Str(available ? Strings.Settings_Video_Camera : Strings.Video_CameraNotFound);
     }
 
     public VideoControlWindow(System.Drawing.Rectangle region, System.Drawing.Rectangle monitorWorkArea, AppSettings settings)
@@ -75,7 +76,7 @@ public partial class VideoControlWindow : Window
     public void SetPaused(bool paused)
     {
         PauseButton.Content = paused ? "" : "";
-        PauseButton.ToolTip = paused ? "Продолжить запись" : "Пауза";
+        PauseButton.ToolTip = Loc.Str(paused ? Strings.Video_Resume : Strings.Video_Pause);
     }
 
     public void SetDuration(TimeSpan elapsed, TimeSpan max)

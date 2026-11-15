@@ -26,6 +26,8 @@ public sealed class AppSettings
     public static readonly int[] JpegQualityLevels = { 50, 60, 70, 80, 90, 95, 100 };
 
     // ---- Общие
+    /// <summary>Язык интерфейса: auto, ru, en, uz, uz-Cyrl. auto — по культуре Windows.</summary>
+    [JsonPropertyName("language")] public string Language { get; set; } = "auto";
     [JsonPropertyName("autostart_on")] public bool AutostartOn { get; set; } = false;
     [JsonPropertyName("silent_mode")] public bool SilentMode { get; set; } = false;
     [JsonPropertyName("tray_left_click_action")] public TrayClickAction TrayLeftClickAction { get; set; } = TrayClickAction.ShowPanel;

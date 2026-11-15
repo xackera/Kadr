@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Строки установщика Kadr на английском. Собирается: installer\build.ps1 -Culture en-US -->
+<WixLocalization xmlns="http://wixtoolset.org/schemas/v4/wxl" Culture="en-US" Codepage="1252">
+
+  <String Id="ProductDescription" Value="Kadr — screenshots and screen recording" />
+  <String Id="ShortcutDescription" Value="Screenshots and screen recording" />
+  <String Id="DowngradeError" Value="A newer version of Kadr is already installed on this computer." />
+  <String Id="WindowsTooOld" Value="Kadr needs Windows 10 version 2004 (build 19041) or newer." />
+  <String Id="LaunchAfterInstall" Value="Start Kadr" />
+  <String Id="ShortcutsTitle" Value="Additional tasks" />
+  <String Id="ShortcutsSubtitle" Value="Choose what to do after the installation" />
+  <String Id="DesktopShortcutText" Value="Create a desktop shortcut" />
+
+</WixLocalization>

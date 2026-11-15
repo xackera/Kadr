@@ -1,6 +1,7 @@
 <Window x:Class="Kadr.App.Views.TrayPanelWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:loc="clr-namespace:Kadr.App.Localization"
         Title="Kadr" WindowStyle="None" AllowsTransparency="True" Background="Transparent"
         ResizeMode="NoResize" ShowInTaskbar="False" Topmost="True" SizeToContent="WidthAndHeight"
         ShowActivated="True">
@@ -34,9 +35,9 @@
             <DropShadowEffect BlurRadius="12" ShadowDepth="2" Opacity="0.25" />
         </Border.Effect>
         <StackPanel Orientation="Horizontal">
-            <Button Style="{StaticResource PanelButton}" Content="&#xE722;" ToolTip="Сделать скриншот" Click="Screenshot_Click" />
-            <Button Style="{StaticResource PanelButton}" Content="&#xE714;" ToolTip="Записать видео" Click="Video_Click" />
-            <Button Style="{StaticResource PanelButton}" Content="&#xE74B;" ToolTip="Скриншот с прокруткой" Click="Scroll_Click" />
+            <Button Style="{StaticResource PanelButton}" Content="&#xE722;" ToolTip="{loc:Str Tray_Panel_Screenshot}" Click="Screenshot_Click" />
+            <Button Style="{StaticResource PanelButton}" Content="&#xE714;" ToolTip="{loc:Str Tray_Panel_Video}" Click="Video_Click" />
+            <Button Style="{StaticResource PanelButton}" Content="&#xE74B;" ToolTip="{loc:Str Settings_TrayAction_ScrollingCapture}" Click="Scroll_Click" />
         </StackPanel>
     </Border>
 </Window>

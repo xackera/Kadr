@@ -1,6 +1,7 @@
 <Window x:Class="Kadr.App.Views.VideoControlWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:loc="clr-namespace:Kadr.App.Localization"
         Title="Kadr" WindowStyle="None" AllowsTransparency="True" Background="Transparent"
         ResizeMode="NoResize" ShowInTaskbar="False" Topmost="True" SizeToContent="WidthAndHeight" ShowActivated="True">
     <Window.Resources>
@@ -67,27 +68,27 @@
         <StackPanel Orientation="Horizontal">
             <!-- До старта -->
             <StackPanel x:Name="PreStartPanel" Orientation="Horizontal">
-                <Button Style="{StaticResource PanelButton}" Click="Start_Click" ToolTip="Начать запись (Enter)" FontFamily="Segoe UI" FontSize="14" FontWeight="SemiBold">
+                <Button Style="{StaticResource PanelButton}" Click="Start_Click" ToolTip="{loc:Str Video_StartHint}" FontFamily="Segoe UI" FontSize="14" FontWeight="SemiBold">
                     <StackPanel Orientation="Horizontal">
                         <Ellipse Width="14" Height="14" Fill="#FF3B30" Margin="0,0,8,0" VerticalAlignment="Center" />
-                        <TextBlock Text="Старт" VerticalAlignment="Center" />
+                        <TextBlock Text="{loc:Str Video_Start}" VerticalAlignment="Center" />
                     </StackPanel>
                 </Button>
                 <Rectangle Width="1" Margin="4,6" Fill="#E0E0E0" />
-                <ToggleButton x:Name="CameraToggle" Style="{StaticResource ToggleIcon}" Content="&#xE722;" ToolTip="Веб-камера" IsChecked="False" Click="Camera_Click" />
-                <ToggleButton x:Name="MicToggle" Style="{StaticResource ToggleIcon}" Content="&#xE720;" ToolTip="Микрофон" Click="Mic_Click" />
-                <ToggleButton x:Name="SysToggle" Style="{StaticResource ToggleIcon}" Content="&#xE767;" ToolTip="Системный звук" Click="Sys_Click" />
-                <Button Style="{StaticResource PanelButton}" Content="&#xE8BB;" ToolTip="Отменить (Esc)" Click="CancelPre_Click" />
+                <ToggleButton x:Name="CameraToggle" Style="{StaticResource ToggleIcon}" Content="&#xE722;" ToolTip="{loc:Str Settings_Video_Camera}" IsChecked="False" Click="Camera_Click" />
+                <ToggleButton x:Name="MicToggle" Style="{StaticResource ToggleIcon}" Content="&#xE720;" ToolTip="{loc:Str Settings_Video_Microphone}" Click="Mic_Click" />
+                <ToggleButton x:Name="SysToggle" Style="{StaticResource ToggleIcon}" Content="&#xE767;" ToolTip="{loc:Str Settings_Video_SystemAudio}" Click="Sys_Click" />
+                <Button Style="{StaticResource PanelButton}" Content="&#xE8BB;" ToolTip="{loc:Str Video_CancelPre}" Click="CancelPre_Click" />
             </StackPanel>
 
             <!-- Во время записи -->
             <StackPanel x:Name="RecordingPanel" Orientation="Horizontal" Visibility="Collapsed">
-                <Button Style="{StaticResource PanelButton}" Click="Stop_Click" ToolTip="Завершить запись">
+                <Button Style="{StaticResource PanelButton}" Click="Stop_Click" ToolTip="{loc:Str Video_Stop}">
                     <Rectangle Width="14" Height="14" Fill="#FF3B30" RadiusX="2" RadiusY="2" />
                 </Button>
                 <TextBlock x:Name="Timer" Text="0:00" VerticalAlignment="Center" Margin="4,0,8,0" FontFamily="Segoe UI" FontSize="14" FontWeight="SemiBold" MinWidth="40" TextAlignment="Center" />
-                <Button x:Name="PauseButton" Style="{StaticResource PanelButton}" Content="&#xE769;" ToolTip="Пауза" Click="Pause_Click" />
-                <Button Style="{StaticResource PanelButton}" Content="&#xE74D;" ToolTip="Отменить запись" Click="CancelRec_Click" />
+                <Button x:Name="PauseButton" Style="{StaticResource PanelButton}" Content="&#xE769;" ToolTip="{loc:Str Video_Pause}" Click="Pause_Click" />
+                <Button Style="{StaticResource PanelButton}" Content="&#xE74D;" ToolTip="{loc:Str Video_CancelRec}" Click="CancelRec_Click" />
             </StackPanel>
         </StackPanel>
     </Border>

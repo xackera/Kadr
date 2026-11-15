@@ -39,6 +39,12 @@
           Condition="!Exists('$(OutDir)%(RecursiveDir)%(Filename)%(Extension)')" />
   </Target>
 
+  <!-- Псевдоязык собирается только по ключу -p:Pseudo=true: в релизе он не нужен.
+       Файл создаёт make-resx.py с ключом pseudo. -->
+  <ItemGroup Condition="'$(Pseudo)' != 'true'">
+    <EmbeddedResource Remove="Localization\Strings.qps-ploc.resx" />
+  </ItemGroup>
+
   <ItemGroup>
     <Resource Include="Assets\*.ico" />
     <Resource Include="Assets\*.png" />

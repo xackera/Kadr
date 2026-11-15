@@ -5,6 +5,7 @@ using System.Windows.Media;
 using Kadr.App.Services;
 using Kadr.Common.Hotkeys;
 using Microsoft.Extensions.DependencyInjection;
+using Kadr.App.Localization;
 
 namespace Kadr.App.Controls;
 
@@ -108,7 +109,7 @@ public partial class HotkeyBox : UserControl
             Win: mods.HasFlag(ModifierKeys.Windows));
         if (AllowPlainKeys ? VirtualKeys.IsModifier(hk.Key) : !hk.IsValid)
         {
-            _preview = "Недопустимое сочетание";
+            _preview = Loc.Str(Strings.Hotkey_Invalid);
             Render();
             return;
         }
@@ -152,12 +153,12 @@ public partial class HotkeyBox : UserControl
 
         if (_capturing)
         {
-            Text.Text = string.IsNullOrEmpty(_preview) ? "Введите сочетание клавиш" : _preview;
+            Text.Text = string.IsNullOrEmpty(_preview) ? Loc.Str(Strings.Hotkey_Prompt) : _preview;
             Text.Foreground = string.IsNullOrEmpty(_preview) ? muted : text;
         }
         else if (Hotkey.IsEmpty)
         {
-            Text.Text = "Сочетание клавиш не задано";
+            Text.Text = Loc.Str(Strings.Hotkey_NotSet);
             Text.Foreground = muted;
         }
         else

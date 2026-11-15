@@ -1,0 +1,1655 @@
+{
+  "Settings_Tab_General": {
+    "en": "General",
+    "ru": "Общие",
+    "uz": "Umumiy",
+    "uz-Cyrl": "Умумий",
+    "_c": "Вкладка настроек"
+  },
+  "Settings_Tab_Hotkeys": {
+    "en": "Hotkeys",
+    "ru": "Горячие клавиши",
+    "uz": "Tezkor tugmalar",
+    "uz-Cyrl": "Тезкор тугмалар",
+    "_c": "Вкладка настроек"
+  },
+  "Settings_Tab_Screenshots": {
+    "en": "Screenshots",
+    "ru": "Скриншоты",
+    "uz": "Skrinşotlar",
+    "uz-Cyrl": "Скриншотлар",
+    "_c": "Вкладка настроек"
+  },
+  "Settings_Tab_Video": {
+    "en": "Video",
+    "ru": "Видео",
+    "uz": "Video",
+    "uz-Cyrl": "Видео",
+    "_c": "Вкладка настроек"
+  },
+  "Settings_Tab_About": {
+    "en": "About",
+    "ru": "О программе",
+    "uz": "Dastur haqida",
+    "uz-Cyrl": "Дастур ҳақида",
+    "_c": "Вкладка настроек"
+  },
+  "Settings_General_Header": {
+    "en": "General settings",
+    "ru": "Общие настройки",
+    "uz": "Umumiy sozlamalar",
+    "uz-Cyrl": "Умумий созламалар"
+  },
+  "Settings_General_Language": {
+    "en": "Interface language",
+    "ru": "Язык интерфейса",
+    "uz": "Interfeys tili",
+    "uz-Cyrl": "Интерфейс тили"
+  },
+  "Settings_General_Autostart": {
+    "en": "Start Kadr when Windows starts",
+    "ru": "Запускать программу при старте Windows",
+    "uz": "Windows bilan birga işga tuşirilsin",
+    "uz-Cyrl": "Windows билан бирга ишга туширилсин"
+  },
+  "Settings_General_SilentMode": {
+    "en": "Silent mode",
+    "ru": "Тихий режим работы программы",
+    "uz": "Jim rejim",
+    "uz-Cyrl": "Жим режим"
+  },
+  "Settings_General_SilentMode_Hint": {
+    "en": "Turns off sound, notifications about successful actions, progress windows and the two-mouse-button shortcut.",
+    "ru": "Отключает звук, уведомления об успешных действиях, окна прогресса и вызов двумя кнопками мыши.",
+    "uz": "Tovuşni, muvaffaqiyatli amallar haqidagi bildirişnomalarni, bajariliş oynalarini va ikki siçqon tugmasi bilan çaqiriş imkonini öçiradi.",
+    "uz-Cyrl": "Товушни, муваффақиятли амаллар ҳақидаги билдиришномаларни, бажарилиш ойналарини ва икки сичқон тугмаси билан чақириш имконини ўчиради."
+  },
+  "Settings_General_TrayClick": {
+    "en": "Tray click action",
+    "ru": "Действие по клику в трее",
+    "uz": "Treyda bosilganda",
+    "uz-Cyrl": "Трейда босилганда"
+  },
+  "Settings_General_Updates": {
+    "en": "Updates",
+    "ru": "Обновления",
+    "uz": "Yangilanişlar",
+    "uz-Cyrl": "Янгиланишлар"
+  },
+  "Settings_General_CheckDaily": {
+    "en": "Check for updates once a day",
+    "ru": "Проверять обновления раз в день",
+    "uz": "Yangilanişlar kuniga bir marta tekşirilsin",
+    "uz-Cyrl": "Янгиланишлар кунига бир марта текширилсин"
+  },
+  "Settings_General_Updates_Hint": {
+    "en": "Kadr contacts GitHub, where new versions are published; only your IP address is sent. Without this option the program never goes online — you can always check manually.",
+    "ru": "Kadr обращается к GitHub, где выкладываются новые версии; передаётся только IP-адрес. Без галочки программа в сеть не ходит — проверить можно вручную.",
+    "uz": "Kadr yangi versiyalar e'lon qilinadigan GitHub'ga murojaat qiladi; faqat IP manzil uzatiladi. Belgilanmagan bölsa, dastur tarmoqqa çiqmaydi — qölda tekşirişingiz mumkin.",
+    "uz-Cyrl": "Kadr янги версиялар эълон қилинадиган GitHub'га мурожаат қилади; фақат IP манзил узатилади. Белгиланмаган бўлса, дастур тармоққа чиқмайди — қўлда текширишингиз мумкин."
+  },
+  "Settings_General_CheckNow": {
+    "en": "Check now",
+    "ru": "Проверить сейчас",
+    "uz": "Hozir tekşiriş",
+    "uz-Cyrl": "Ҳозир текшириш"
+  },
+  "Settings_General_LastCheck": {
+    "en": "Last check: {0}. Installed version {1}.",
+    "ru": "Последняя проверка: {0}. Установлена версия {1}.",
+    "uz": "Sönggi tekşiruv: {0}. Örnatilgan versiya {1}.",
+    "uz-Cyrl": "Сўнгги текширув: {0}. Ўрнатилган версия {1}.",
+    "_c": "{0} — дата и время, {1} — версия"
+  },
+  "Settings_General_NeverChecked": {
+    "en": "Updates have not been checked yet. Installed version {0}.",
+    "ru": "Обновления ещё не проверялись. Установлена версия {0}.",
+    "uz": "Yangilanişlar hali tekşirilmagan. Örnatilgan versiya {0}.",
+    "uz-Cyrl": "Янгиланишлар ҳали текширилмаган. Ўрнатилган версия {0}.",
+    "_c": "{0} — версия"
+  },
+  "Settings_Language_Auto": {
+    "en": "Same as system",
+    "ru": "Как в системе",
+    "uz": "Tizimdagi kabi",
+    "uz-Cyrl": "Тизимдаги каби"
+  },
+  "Settings_TrayAction_ShowPanel": {
+    "en": "Show the quick panel",
+    "ru": "Показать панель выбора",
+    "uz": "Tanlaş panelini körsatiş",
+    "uz-Cyrl": "Танлаш панелини кўрсатиш"
+  },
+  "Settings_TrayAction_RegionScreenshot": {
+    "en": "Screenshot of a region",
+    "ru": "Скриншот области экрана",
+    "uz": "Ekran sohasi skrinşoti",
+    "uz-Cyrl": "Экран соҳаси скриншоти"
+  },
+  "Settings_TrayAction_RecordVideo": {
+    "en": "Record video",
+    "ru": "Запись видео",
+    "uz": "Video yozib oliş",
+    "uz-Cyrl": "Видео ёзиб олиш"
+  },
+  "Settings_TrayAction_ScrollingCapture": {
+    "en": "Scrolling screenshot",
+    "ru": "Скриншот с прокруткой",
+    "uz": "Aylantirib skrinşot oliş",
+    "uz-Cyrl": "Айлантириб скриншот олиш"
+  },
+  "Settings_Common_Folder": {
+    "en": "Folder",
+    "ru": "Папка",
+    "uz": "Papka",
+    "uz-Cyrl": "Папка"
+  },
+  "Settings_Common_FileName": {
+    "en": "File name",
+    "ru": "Имя файла",
+    "uz": "Fayl nomi",
+    "uz-Cyrl": "Файл номи"
+  },
+  "Settings_Common_Browse": {
+    "en": "Browse…",
+    "ru": "Обзор…",
+    "uz": "Tanlaş…",
+    "uz-Cyrl": "Танлаш…"
+  },
+  "Settings_Common_Reset": {
+    "en": "Reset",
+    "ru": "Сбросить",
+    "uz": "Tiklaş",
+    "uz-Cyrl": "Тиклаш"
+  },
+  "Settings_Common_ResetShort": {
+    "en": "Reset",
+    "ru": "Сброс",
+    "uz": "Tiklaş",
+    "uz-Cyrl": "Тиклаш"
+  },
+  "Settings_Common_Listen": {
+    "en": "Play",
+    "ru": "Прослушать",
+    "uz": "Tinglaş",
+    "uz-Cyrl": "Тинглаш"
+  },
+  "Settings_Common_Other": {
+    "en": "Other",
+    "ru": "Прочее",
+    "uz": "Boşqa",
+    "uz-Cyrl": "Бошқа"
+  },
+  "Settings_Common_ShowCursor": {
+    "en": "Show the mouse pointer",
+    "ru": "Показывать курсор мыши",
+    "uz": "Siçqon körsatkiçi körsatilsin",
+    "uz-Cyrl": "Сичқон кўрсаткичи кўрсатилсин"
+  },
+  "Settings_Hotkeys_RegionScreenshot": {
+    "en": "Screenshot of a region",
+    "ru": "Скриншот области экрана",
+    "uz": "Ekran sohasi skrinşoti",
+    "uz-Cyrl": "Экран соҳаси скриншоти"
+  },
+  "Settings_Hotkeys_WindowScreenshot": {
+    "en": "Screenshot of the active window",
+    "ru": "Скриншот активного окна",
+    "uz": "Faol oyna skrinşoti",
+    "uz-Cyrl": "Фаол ойна скриншоти"
+  },
+  "Settings_Hotkeys_MonitorScreenshot": {
+    "en": "Screenshot of the active monitor",
+    "ru": "Скриншот активного монитора",
+    "uz": "Faol monitor skrinşoti",
+    "uz-Cyrl": "Фаол монитор скриншоти"
+  },
+  "Settings_Hotkeys_DesktopScreenshot": {
+    "en": "Screenshot of the whole desktop",
+    "ru": "Скриншот рабочего стола",
+    "uz": "İş stoli skrinşoti",
+    "uz-Cyrl": "Иш столи скриншоти"
+  },
+  "Settings_Hotkeys_VideoToggle": {
+    "en": "Start / stop recording",
+    "ru": "Запись/Стоп видео",
+    "uz": "Yoziş / töxtatiş",
+    "uz-Cyrl": "Ёзиш / тўхтатиш"
+  },
+  "Settings_Hotkeys_VideoPause": {
+    "en": "Pause recording",
+    "ru": "Пауза видео",
+    "uz": "Yozişni pauza qiliş",
+    "uz-Cyrl": "Ёзишни пауза қилиш"
+  },
+  "Settings_Hotkeys_MouseScreenshot": {
+    "en": "Both mouse buttons together for a screenshot",
+    "ru": "Две кнопки мыши одновременно для скриншота",
+    "uz": "Skrinşot uçun siçqonning ikkala tugmasi birga",
+    "uz-Cyrl": "Скриншот учун сичқоннинг иккала тугмаси бирга"
+  },
+  "Settings_Hotkeys_MouseVideo": {
+    "en": "Ctrl + Shift + both mouse buttons together for video",
+    "ru": "Ctrl + Shift + две кнопки мыши одновременно для видео",
+    "uz": "Video uçun Ctrl + Shift + siçqonning ikkala tugmasi birga",
+    "uz-Cyrl": "Видео учун Ctrl + Shift + сичқоннинг иккала тугмаси бирга"
+  },
+  "Settings_Hotkeys_Hint": {
+    "en": "Kadr intercepts keys before other programs, so busy shortcuts such as PrtScr work too. In silent mode the mouse-button shortcut is off.",
+    "ru": "Kadr перехватывает клавиши раньше других программ, поэтому занятые сочетания вроде PrtScr тоже работают. В тихом режиме вызов кнопками мыши отключён.",
+    "uz": "Kadr tugmalarni boşqa dasturlardan oldin ilib oladi, şuning uçun PrtScr kabi band birikmalar ham işlaydi. Jim rejimda siçqon tugmalari bilan çaqiriş öçirilgan.",
+    "uz-Cyrl": "Kadr тугмаларни бошқа дастурлардан олдин илиб олади, шунинг учун PrtScr каби банд бирикмалар ҳам ишлайди. Жим режимда сичқон тугмалари билан чақириш ўчирилган."
+  },
+  "Settings_Hotkeys_PrtScrWarning": {
+    "en": "In Windows the PrtScr key is assigned to Snipping Tool. Kadr takes it over, but you can switch the system shortcut off completely.",
+    "ru": "В Windows клавиша PrtScr назначена на «Ножницы». Kadr забирает её себе, но можно отключить системный перехват совсем.",
+    "uz": "Windows'da PrtScr tugmasi «Qaypçi» dasturiga biriktirilgan. Kadr uni özi oladi, ammo tizim biriktirişini butunlay öçirsa ham böladi.",
+    "uz-Cyrl": "Windows'да PrtScr тугмаси «Қайчи» дастурига бириктирилган. Kadr уни ўзи олади, аммо тизим бириктиришини бутунлай ўчирса ҳам бўлади."
+  },
+  "Settings_Hotkeys_DisablePrtScr": {
+    "en": "Turn the system PrtScr shortcut off",
+    "ru": "Отключить перехват PrtScr",
+    "uz": "PrtScr tizim biriktirişini öçiriş",
+    "uz-Cyrl": "PrtScr тизим бириктиришини ўчириш"
+  },
+  "Settings_Hotkeys_EditorHeader": {
+    "en": "Screenshot editor",
+    "ru": "Редактор скриншотов",
+    "uz": "Skrinşot muharriri",
+    "uz-Cyrl": "Скриншот муҳаррири"
+  },
+  "Settings_Hotkeys_EditorHint": {
+    "en": "These work while the editor is open. Modifiers are optional — a single key is enough. The + and − keys on the numeric pad always change the line thickness.",
+    "ru": "Работают, пока открыт редактор. Модификаторы не обязательны — хватит одной клавиши. Клавиши + и − на цифровом блоке всегда меняют толщину линии.",
+    "uz": "Muharrir oçiq turganda işlaydi. Modifikatorlar şart emas — bitta tugma ham yetarli. Raqamli blokdagi + va − tugmalari har doim çiziq qalinligini özgartiradi.",
+    "uz-Cyrl": "Муҳаррир очиқ турганда ишлайди. Модификаторлар шарт эмас — битта тугма ҳам етарли. Рақамли блокдаги + ва − тугмалари ҳар доим чизиқ қалинлигини ўзгартиради."
+  },
+  "Settings_Hotkeys_HiddenTooltip": {
+    "en": "Hidden in the editor panel settings (the Screenshots tab)",
+    "ru": "Скрыто в настройках панелей редактора (вкладка «Скриншоты»)",
+    "uz": "Muharrir panellari sozlamalarida yaşirilgan («Skrinşotlar» varağı)",
+    "uz-Cyrl": "Муҳаррир панеллари созламаларида яширилган («Скриншотлар» варағи)"
+  },
+  "Settings_Hotkeys_ResetEditorKeys": {
+    "en": "Restore the default editor keys",
+    "ru": "Вернуть клавиши редактора по умолчанию",
+    "uz": "Muharrir tugmalarini standartga qaytariş",
+    "uz-Cyrl": "Муҳаррир тугмаларини стандартга қайтариш"
+  },
+  "Settings_Hotkeys_FixedHeader": {
+    "en": "Built-in editor keys",
+    "ru": "Встроенные клавиши редактора",
+    "uz": "Muharrirning öz tugmalari",
+    "uz-Cyrl": "Муҳаррирнинг ўз тугмалари"
+  },
+  "Settings_Hotkeys_FixedHint": {
+    "en": "Copy, save, print and undo do not work by key either if their buttons are hidden on the Screenshots tab.",
+    "ru": "Копирование, сохранение, печать и отмена не работают и по клавишам, если их кнопки скрыты на вкладке «Скриншоты».",
+    "uz": "Nusxalaş, saqlaş, çop etiş va bekor qiliş tugmalari «Skrinşotlar» varağida yaşirilgan bölsa, tugmalar orqali ham işlamaydi.",
+    "uz-Cyrl": "Нусхалаш, сақлаш, чоп этиш ва бекор қилиш тугмалари «Скриншотлар» варағида яширилган бўлса, тугмалар орқали ҳам ишламайди."
+  },
+  "Settings_Shots_SaveHeader": {
+    "en": "Where to save screenshots",
+    "ru": "Куда сохранять скриншоты",
+    "uz": "Skrinşotlar qayerga saqlansin",
+    "uz-Cyrl": "Скриншотлар қаерга сақлансин"
+  },
+  "Settings_Shots_SaveToFile": {
+    "en": "Save the screenshot to the computer",
+    "ru": "Сохранять скриншот на компьютер",
+    "uz": "Skrinşot kompyuterga saqlansin",
+    "uz-Cyrl": "Скриншот компьютерга сақлансин"
+  },
+  "Settings_Shots_CopyToClipboard": {
+    "en": "Copy the screenshot to the clipboard",
+    "ru": "Копировать скриншот в буфер обмена",
+    "uz": "Skrinşot almaşiş buferiga nusxalansin",
+    "uz-Cyrl": "Скриншот алмашиш буферига нусхалансин"
+  },
+  "Settings_Shots_TemplateHint": {
+    "en": "Placeholders: {YYYY} {MM} {DD} {hh} {mm} {ss}, {w} window title, {n} {nn} {nnn} sequence number.",
+    "ru": "Подстановки: {YYYY} {MM} {DD} {hh} {mm} {ss}, {w} заголовок окна, {n} {nn} {nnn} порядковый номер.",
+    "uz": "Örniga qöyiladiganlar: {YYYY} {MM} {DD} {hh} {mm} {ss}, {w} oyna sarlavhasi, {n} {nn} {nnn} tartib raqami.",
+    "uz-Cyrl": "Ўрнига қўйиладиганлар: {YYYY} {MM} {DD} {hh} {mm} {ss}, {w} ойна сарлавҳаси, {n} {nn} {nnn} тартиб рақами.",
+    "_c": "Фигурные скобки — часть формата имени файла, их не переводим"
+  },
+  "Settings_Shots_FormatHeader": {
+    "en": "Format and quality",
+    "ru": "Формат и качество",
+    "uz": "Format va sifat",
+    "uz-Cyrl": "Формат ва сифат"
+  },
+  "Settings_Shots_SaveAs": {
+    "en": "Save in format",
+    "ru": "Сохранять в формате",
+    "uz": "Qaysi formatda saqlansin",
+    "uz-Cyrl": "Қайси форматда сақлансин"
+  },
+  "Settings_Shots_JpegQuality": {
+    "en": "JPEG quality",
+    "ru": "Качество JPEG",
+    "uz": "JPEG sifati",
+    "uz-Cyrl": "JPEG сифати"
+  },
+  "Settings_Shots_EditorHeader": {
+    "en": "Editor",
+    "ru": "Редактор",
+    "uz": "Muharrir",
+    "uz-Cyrl": "Муҳаррир"
+  },
+  "Settings_Shots_AlwaysEditor": {
+    "en": "Always open the editor",
+    "ru": "Всегда активировать редактор",
+    "uz": "Muharrir har doim oçilsin",
+    "uz-Cyrl": "Муҳаррир ҳар доим очилсин"
+  },
+  "Settings_Shots_Shadows": {
+    "en": "Draw object shadows",
+    "ru": "Рисовать тени объектов",
+    "uz": "Obyektlar soyasi çizilsin",
+    "uz-Cyrl": "Объектлар сояси чизилсин"
+  },
+  "Settings_Shots_DefaultElement": {
+    "en": "Default editor element",
+    "ru": "Элемент редактора по умолчанию",
+    "uz": "Standart muharrir elementi",
+    "uz-Cyrl": "Стандарт муҳаррир элементи"
+  },
+  "Settings_Shots_Dim": {
+    "en": "Screen dimming around the region",
+    "ru": "Затемнение экрана вокруг области",
+    "uz": "Soha atrofida ekranni qoraytiriş",
+    "uz-Cyrl": "Соҳа атрофида экранни қорайтириш"
+  },
+  "Settings_Shots_PanelsHeader": {
+    "en": "Editor panels",
+    "ru": "Панели редактора",
+    "uz": "Muharrir panellari",
+    "uz-Cyrl": "Муҳаррир панеллари"
+  },
+  "Settings_Shots_PanelsHint": {
+    "en": "Clear a checkbox to remove the button from the panel. A hidden command is switched off completely — its key stops working too. Done and Close are always there.",
+    "ru": "Снимите галочку, чтобы убрать кнопку с панели. Скрытая команда отключается полностью — её клавиша тоже не работает. «Готово» и «Закрыть» есть всегда.",
+    "uz": "Tugmani paneldan olib taşlaş uçun belgini oling. Yaşirilgan buyruq butunlay öçadi — uning tugmasi ham işlamaydi. «Tayyor» va «Yopiş» har doim bor.",
+    "uz-Cyrl": "Тугмани панелдан олиб ташлаш учун белгини олинг. Яширилган буйруқ бутунлай ўчади — унинг тугмаси ҳам ишламайди. «Тайёр» ва «Ёпиш» ҳар доим бор."
+  },
+  "Settings_Shots_Toolbar": {
+    "en": "Tool panel",
+    "ru": "Панель инструментов",
+    "uz": "Asboblar paneli",
+    "uz-Cyrl": "Асбоблар панели"
+  },
+  "Settings_Shots_ActionPanel": {
+    "en": "Action panel",
+    "ru": "Панель действий",
+    "uz": "Amallar paneli",
+    "uz-Cyrl": "Амаллар панели"
+  },
+  "Settings_Shots_ShowAll": {
+    "en": "Show every button",
+    "ru": "Показать все кнопки",
+    "uz": "Hamma tugmalar körsatilsin",
+    "uz-Cyrl": "Ҳамма тугмалар кўрсатилсин"
+  },
+  "Settings_Shots_ActiveMonitorSource": {
+    "en": "Active monitor screenshot takes",
+    "ru": "Скриншот активного монитора снимает",
+    "uz": "Faol monitor skrinşoti olinadigan monitor",
+    "uz-Cyrl": "Фаол монитор скриншоти олинадиган монитор"
+  },
+  "Settings_Shots_RememberRegion": {
+    "en": "Remember the selected region",
+    "ru": "Запоминать выделенную область",
+    "uz": "Tanlangan soha eslab qolinsin",
+    "uz-Cyrl": "Танланган соҳа эслаб қолинсин"
+  },
+  "Settings_Shots_PlaySound": {
+    "en": "Play a sound",
+    "ru": "Проигрывать звук",
+    "uz": "Tovuş çalinsin",
+    "uz-Cyrl": "Товуш чалинсин"
+  },
+  "Settings_Shots_ShutterSound": {
+    "en": "Shutter sound",
+    "ru": "Звук затвора",
+    "uz": "Zatvor tovuşi",
+    "uz-Cyrl": "Затвор товуши"
+  },
+  "Settings_Shots_OpenAfterSave": {
+    "en": "Open the file after saving",
+    "ru": "Открывать файл после сохранения",
+    "uz": "Saqlagandan keyin fayl oçilsin",
+    "uz-Cyrl": "Сақлагандан кейин файл очилсин"
+  },
+  "Settings_Video_SaveHeader": {
+    "en": "Where to save video",
+    "ru": "Куда сохранять видео",
+    "uz": "Videolar qayerga saqlansin",
+    "uz-Cyrl": "Видеолар қаерга сақлансин"
+  },
+  "Settings_Video_QualityHeader": {
+    "en": "Recording quality",
+    "ru": "Качество записи",
+    "uz": "Yoziş sifati",
+    "uz-Cyrl": "Ёзиш сифати"
+  },
+  "Settings_Video_MaxDuration": {
+    "en": "Maximum length, minutes",
+    "ru": "Максимальная длительность, минут",
+    "uz": "Eng uzun davomiyligi, daqiqa",
+    "uz-Cyrl": "Энг узун давомийлиги, дақиқа"
+  },
+  "Settings_Video_AudioHeader": {
+    "en": "Sound sources",
+    "ru": "Источники звука",
+    "uz": "Tovuş manbalari",
+    "uz-Cyrl": "Товуш манбалари"
+  },
+  "Settings_Video_Microphone": {
+    "en": "Microphone",
+    "ru": "Микрофон",
+    "uz": "Mikrofon",
+    "uz-Cyrl": "Микрофон"
+  },
+  "Settings_Video_SystemAudio": {
+    "en": "System sound",
+    "ru": "Системный звук",
+    "uz": "Tizim tovuşi",
+    "uz-Cyrl": "Тизим товуши"
+  },
+  "Settings_Video_Camera": {
+    "en": "Webcam",
+    "ru": "Веб-камера",
+    "uz": "Veb-kamera",
+    "uz-Cyrl": "Веб-камера"
+  },
+  "Settings_Video_HighlightPointer": {
+    "en": "Highlight the mouse pointer",
+    "ru": "Показывать подсветку курсора мыши",
+    "uz": "Siçqon körsatkiçi yoritilsin",
+    "uz-Cyrl": "Сичқон кўрсаткичи ёритилсин"
+  },
+  "Settings_Video_HighlightClicks": {
+    "en": "Highlight mouse clicks",
+    "ru": "Показывать подсветку кликов мыши",
+    "uz": "Siçqon bosişlari yoritilsin",
+    "uz-Cyrl": "Сичқон босишлари ёритилсин"
+  },
+  "Settings_Video_ShowControlPanel": {
+    "en": "Show the control panel while recording",
+    "ru": "Показывать панель управления во время записи",
+    "uz": "Yoziş vaqtida boşqaruv paneli körsatilsin",
+    "uz-Cyrl": "Ёзиш вақтида бошқарув панели кўрсатилсин"
+  },
+  "Settings_Video_StartSound": {
+    "en": "Recording start sound",
+    "ru": "Звук начала записи",
+    "uz": "Yoziş başlaniş tovuşi",
+    "uz-Cyrl": "Ёзиш бошланиш товуши"
+  },
+  "Settings_Video_StopSound": {
+    "en": "Recording stop sound",
+    "ru": "Звук конца записи",
+    "uz": "Yoziş tugaş tovuşi",
+    "uz-Cyrl": "Ёзиш тугаш товуши"
+  },
+  "Settings_Video_StartImmediately": {
+    "en": "Start recording right after the region is selected",
+    "ru": "Начинать запись сразу после выделения области",
+    "uz": "Soha tanlangan zahoti yoziş başlansin",
+    "uz-Cyrl": "Соҳа танланган заҳоти ёзиш бошлансин"
+  },
+  "Settings_Video_CameraHint": {
+    "en": "The camera window can be dragged inside the region and resized by its bottom-right corner; a double click changes its shape.",
+    "ru": "Окно камеры можно перетаскивать внутри области, менять размер за правый нижний угол; двойной клик меняет форму.",
+    "uz": "Kamera oynasini soha içida suriş, öng pastki burçagidan ölçamini özgartiriş mumkin; ikki marta bosilsa şakli özgaradi.",
+    "uz-Cyrl": "Камера ойнасини соҳа ичида суриш, ўнг пастки бурчагидан ўлчамини ўзгартириш мумкин; икки марта босилса шакли ўзгаради."
+  },
+  "Settings_About_Tagline": {
+    "en": "Screenshots and screen recording. Free, for personal use.",
+    "ru": "Скриншоты и запись экрана. Бесплатно, для личного использования.",
+    "uz": "Skrinşotlar va ekran yozuvi. Bepul, şaxsiy foydalaniş uçun.",
+    "uz-Cyrl": "Скриншотлар ва экран ёзуви. Бепул, шахсий фойдаланиш учун."
+  },
+  "Settings_About_FilesHeader": {
+    "en": "Program files",
+    "ru": "Файлы программы",
+    "uz": "Dastur fayllari",
+    "uz-Cyrl": "Дастур файллари"
+  },
+  "Settings_About_OpenLogs": {
+    "en": "Open the log folder",
+    "ru": "Открыть папку логов",
+    "uz": "Jurnal papkasini oçiş",
+    "uz-Cyrl": "Журнал папкасини очиш"
+  },
+  "Settings_About_OpenData": {
+    "en": "Open the data folder",
+    "ru": "Открыть папку данных",
+    "uz": "Ma'lumotlar papkasini oçiş",
+    "uz-Cyrl": "Маълумотлар папкасини очиш"
+  },
+  "Settings_About_Requirements": {
+    "en": "Windows 10 (build 19041 and newer) and Windows 11, .NET 8.",
+    "ru": "Windows 10 (сборка 19041 и новее) и Windows 11, .NET 8.",
+    "uz": "Windows 10 (19041-qurilma va yangiroq) va Windows 11, .NET 8.",
+    "uz-Cyrl": "Windows 10 (19041-қурилма ва янгироқ) ва Windows 11, .NET 8."
+  },
+  "Settings_About_LicenseHeader": {
+    "en": "Licence",
+    "ru": "Лицензия",
+    "uz": "Litsenziya",
+    "uz-Cyrl": "Лицензия"
+  },
+  "Settings_About_License": {
+    "en": "© Mike Alimov. Kadr is distributed under the PolyForm Noncommercial 1.0.0 licence: noncommercial use only, without any warranty. Third-party libraries: CommunityToolkit.Mvvm, H.NotifyIcon, Microsoft.Extensions, NAudio, Vortice.Windows (MIT), NLog (BSD-3-Clause). Codecs, OCR and screen capture are provided by Windows.",
+    "ru": "© Mike Alimov. Kadr распространяется по лицензии PolyForm Noncommercial 1.0.0: только для некоммерческого использования, без гарантий. Сторонние библиотеки: CommunityToolkit.Mvvm, H.NotifyIcon, Microsoft.Extensions, NAudio, Vortice.Windows (MIT), NLog (BSD-3-Clause). Кодеки, OCR и захват экрана предоставляет Windows.",
+    "uz": "© Mike Alimov. Kadr PolyForm Noncommercial 1.0.0 litsenziyasi böyiça tarqatiladi: faqat notijorat foydalaniş uçun, hyeç qanday kafolatsiz. Boşqalarning kutubxonalari: CommunityToolkit.Mvvm, H.NotifyIcon, Microsoft.Extensions, NAudio, Vortice.Windows (MIT), NLog (BSD-3-Clause). Kodeklar, OCR va ekrandan oliş Windows tomonidan beriladi.",
+    "uz-Cyrl": "© Mike Alimov. Kadr PolyForm Noncommercial 1.0.0 лицензияси бўйича тарқатилади: фақат нотижорат фойдаланиш учун, ҳеч қандай кафолатсиз. Бошқаларнинг кутубхоналари: CommunityToolkit.Mvvm, H.NotifyIcon, Microsoft.Extensions, NAudio, Vortice.Windows (MIT), NLog (BSD-3-Clause). Кодеклар, OCR ва экрандан олиш Windows томонидан берилади."
+  },
+  "Hotkey_Clear": {
+    "en": "Clear",
+    "ru": "Очистить",
+    "uz": "Tozalaş",
+    "uz-Cyrl": "Тозалаш"
+  },
+  "Editor_Action_Ocr": {
+    "en": "Recognise text",
+    "ru": "Распознать текст",
+    "uz": "Matnni tanib oliş",
+    "uz-Cyrl": "Матнни таниб олиш"
+  },
+  "Editor_Action_Copy": {
+    "en": "Copy to the clipboard (Ctrl+C, Ctrl+Insert)",
+    "ru": "Копировать в буфер обмена (Ctrl+C, Ctrl+Insert)",
+    "uz": "Almaşiş buferiga nusxalaş (Ctrl+C, Ctrl+Insert)",
+    "uz-Cyrl": "Алмашиш буферига нусхалаш (Ctrl+C, Ctrl+Insert)",
+    "_c": "Имена клавиш не переводятся"
+  },
+  "Editor_Action_Print": {
+    "en": "Print (Ctrl+P)",
+    "ru": "Распечатать на принтере (Ctrl+P)",
+    "uz": "Printerda çop etiş (Ctrl+P)",
+    "uz-Cyrl": "Принтерда чоп этиш (Ctrl+P)"
+  },
+  "Editor_Action_Save": {
+    "en": "Save to disk (Ctrl+S)",
+    "ru": "Сохранить на диск (Ctrl+S)",
+    "uz": "Diskka saqlaş (Ctrl+S)",
+    "uz-Cyrl": "Дискка сақлаш (Ctrl+S)"
+  },
+  "Editor_Action_Done": {
+    "en": "Done: save as configured (Enter)",
+    "ru": "Готово: сохранить по настройкам (Enter)",
+    "uz": "Tayyor: sozlamalar böyiça saqlaş (Enter)",
+    "uz-Cyrl": "Тайёр: созламалар бўйича сақлаш (Enter)"
+  },
+  "Editor_Action_Close": {
+    "en": "Close (Esc)",
+    "ru": "Закрыть (Esc)",
+    "uz": "Yopiş (Esc)",
+    "uz-Cyrl": "Ёпиш (Esc)"
+  },
+  "Editor_Toolbar_Thickness": {
+    "en": "Line thickness",
+    "ru": "Толщина линии",
+    "uz": "Çiziq qalinligi",
+    "uz-Cyrl": "Чизиқ қалинлиги"
+  },
+  "Editor_Toolbar_Color": {
+    "en": "Pick a colour",
+    "ru": "Выбрать цвет",
+    "uz": "Rang tanlaş",
+    "uz-Cyrl": "Ранг танлаш"
+  },
+  "Editor_Toolbar_Undo": {
+    "en": "Undo (Ctrl+Z). Press Ctrl+Y to redo.",
+    "ru": "Отменить действие (Ctrl+Z). Для повтора нажмите Ctrl+Y.",
+    "uz": "Amalni bekor qiliş (Ctrl+Z). Qaytariş uçun Ctrl+Y bosing.",
+    "uz-Cyrl": "Амални бекор қилиш (Ctrl+Z). Қайтариш учун Ctrl+Y босинг."
+  },
+  "Editor_Toolbar_CustomColor": {
+    "en": "Custom colour",
+    "ru": "Свой цвет",
+    "uz": "Öz rangim",
+    "uz-Cyrl": "Ўз рангим"
+  },
+  "Overlay_Hint": {
+    "en": "Select a region",
+    "ru": "Выделите область",
+    "uz": "Sohani tanlang",
+    "uz-Cyrl": "Соҳани танланг"
+  },
+  "Scroll_Start": {
+    "en": "Start capture",
+    "ru": "Начать захват",
+    "uz": "Olişni başlaş",
+    "uz-Cyrl": "Олишни бошлаш"
+  },
+  "Scroll_StartHint": {
+    "en": "Start the scrolling screenshot (Enter)",
+    "ru": "Начать захват скриншота с прокруткой (Enter)",
+    "uz": "Aylantirib skrinşot olişni başlaş (Enter)",
+    "uz-Cyrl": "Айлантириб скриншот олишни бошлаш (Enter)"
+  },
+  "Scroll_Copy": {
+    "en": "Copy to the clipboard (Ctrl+C)",
+    "ru": "Копировать в буфер обмена (Ctrl+C)",
+    "uz": "Almaşiş buferiga nusxalaş (Ctrl+C)",
+    "uz-Cyrl": "Алмашиш буферига нусхалаш (Ctrl+C)"
+  },
+  "Camera_Status": {
+    "en": "Camera…",
+    "ru": "Камера…",
+    "uz": "Kamera…",
+    "uz-Cyrl": "Камера…"
+  },
+  "Tray_Panel_Screenshot": {
+    "en": "Take a screenshot",
+    "ru": "Сделать скриншот",
+    "uz": "Skrinşot oliş",
+    "uz-Cyrl": "Скриншот олиш"
+  },
+  "Tray_Panel_Video": {
+    "en": "Record video",
+    "ru": "Записать видео",
+    "uz": "Video yozib oliş",
+    "uz-Cyrl": "Видео ёзиб олиш"
+  },
+  "Update_Title": {
+    "en": "Kadr update",
+    "ru": "Обновление Kadr",
+    "uz": "Kadr yangilanişi",
+    "uz-Cyrl": "Kadr янгиланиши"
+  },
+  "Update_Header": {
+    "en": "A new version of Kadr is available",
+    "ru": "Доступна новая версия Kadr",
+    "uz": "Kadr'ning yangi versiyasi bor",
+    "uz-Cyrl": "Kadr'нинг янги версияси бор"
+  },
+  "Update_WhatsNew": {
+    "en": "What's new",
+    "ru": "Что нового",
+    "uz": "Nima yangilik",
+    "uz-Cyrl": "Нима янгилик"
+  },
+  "Update_Button_Install": {
+    "en": "Install",
+    "ru": "Установить",
+    "uz": "Örnatiş",
+    "uz-Cyrl": "Ўрнатиш"
+  },
+  "Update_Button_Later": {
+    "en": "Later",
+    "ru": "Позже",
+    "uz": "Keyinroq",
+    "uz-Cyrl": "Кейинроқ"
+  },
+  "Update_Button_Skip": {
+    "en": "Skip this version",
+    "ru": "Пропустить эту версию",
+    "uz": "Bu versiyani ötkazib yuboriş",
+    "uz-Cyrl": "Бу версияни ўтказиб юбориш"
+  },
+  "Video_Start": {
+    "en": "Start",
+    "ru": "Старт",
+    "uz": "Başlaş",
+    "uz-Cyrl": "Бошлаш"
+  },
+  "Video_StartHint": {
+    "en": "Start recording (Enter)",
+    "ru": "Начать запись (Enter)",
+    "uz": "Yozişni başlaş (Enter)",
+    "uz-Cyrl": "Ёзишни бошлаш (Enter)"
+  },
+  "Video_CancelPre": {
+    "en": "Cancel (Esc)",
+    "ru": "Отменить (Esc)",
+    "uz": "Bekor qiliş (Esc)",
+    "uz-Cyrl": "Бекор қилиш (Esc)"
+  },
+  "Video_Stop": {
+    "en": "Finish recording",
+    "ru": "Завершить запись",
+    "uz": "Yozişni tugatiş",
+    "uz-Cyrl": "Ёзишни тугатиш"
+  },
+  "Video_Pause": {
+    "en": "Pause",
+    "ru": "Пауза",
+    "uz": "Pauza",
+    "uz-Cyrl": "Пауза"
+  },
+  "Video_CancelRec": {
+    "en": "Discard the recording",
+    "ru": "Отменить запись",
+    "uz": "Yozuvni bekor qiliş",
+    "uz-Cyrl": "Ёзувни бекор қилиш"
+  },
+  "Editor_Tool_Arrow": {
+    "en": "Arrow",
+    "ru": "Стрелка",
+    "uz": "Öq",
+    "uz-Cyrl": "Ўқ"
+  },
+  "Editor_Tool_Line": {
+    "en": "Line",
+    "ru": "Линия",
+    "uz": "Çiziq",
+    "uz-Cyrl": "Чизиқ"
+  },
+  "Editor_Tool_Pensil": {
+    "en": "Pencil",
+    "ru": "Карандаш",
+    "uz": "Qalam",
+    "uz-Cyrl": "Қалам"
+  },
+  "Editor_Tool_Marker": {
+    "en": "Marker",
+    "ru": "Маркер",
+    "uz": "Marker",
+    "uz-Cyrl": "Маркер"
+  },
+  "Editor_Tool_Rectangle": {
+    "en": "Rectangle",
+    "ru": "Прямоугольник",
+    "uz": "Töğri törtburçak",
+    "uz-Cyrl": "Тўғри тўртбурчак"
+  },
+  "Editor_Tool_FilledRectangle": {
+    "en": "Filled rectangle",
+    "ru": "Прямоугольник с заливкой",
+    "uz": "Töldirilgan törtburçak",
+    "uz-Cyrl": "Тўлдирилган тўртбурчак"
+  },
+  "Editor_Tool_Oval": {
+    "en": "Oval",
+    "ru": "Овал",
+    "uz": "Oval",
+    "uz-Cyrl": "Овал"
+  },
+  "Editor_Tool_Text": {
+    "en": "Text",
+    "ru": "Текст",
+    "uz": "Matn",
+    "uz-Cyrl": "Матн"
+  },
+  "Editor_Tool_Number": {
+    "en": "Number label",
+    "ru": "Числовая метка",
+    "uz": "Raqamli belgi",
+    "uz-Cyrl": "Рақамли белги"
+  },
+  "Editor_Tool_Blur": {
+    "en": "Blur",
+    "ru": "Размытие",
+    "uz": "Xiralaştiriş",
+    "uz-Cyrl": "Хиралаштириш"
+  },
+  "Editor_Tool_Invert": {
+    "en": "Invert",
+    "ru": "Инвертор",
+    "uz": "Invertor",
+    "uz-Cyrl": "Инвертор"
+  },
+  "Editor_Tool_ThicknessUp": {
+    "en": "Thicker line",
+    "ru": "Увеличить толщину линии",
+    "uz": "Çiziqni qalinlaştiriş",
+    "uz-Cyrl": "Чизиқни қалинлаштириш"
+  },
+  "Editor_Tool_ThicknessDown": {
+    "en": "Thinner line",
+    "ru": "Уменьшить толщину линии",
+    "uz": "Çiziqni ingiçkalaştiriş",
+    "uz-Cyrl": "Чизиқни ингичкалаштириш"
+  },
+  "Editor_Panel_Color": {
+    "en": "Colour",
+    "ru": "Цвет",
+    "uz": "Rang",
+    "uz-Cyrl": "Ранг"
+  },
+  "Editor_Panel_Undo": {
+    "en": "Undo and redo",
+    "ru": "Отмена и повтор",
+    "uz": "Bekor qiliş va qaytariş",
+    "uz-Cyrl": "Бекор қилиш ва қайтариш"
+  },
+  "Editor_Panel_Copy": {
+    "en": "Copy",
+    "ru": "Копировать",
+    "uz": "Nusxalaş",
+    "uz-Cyrl": "Нусхалаш"
+  },
+  "Editor_Panel_Print": {
+    "en": "Print",
+    "ru": "Печать",
+    "uz": "Çop etiş",
+    "uz-Cyrl": "Чоп этиш"
+  },
+  "Editor_Panel_Save": {
+    "en": "Save",
+    "ru": "Сохранить",
+    "uz": "Saqlaş",
+    "uz-Cyrl": "Сақлаш"
+  },
+  "Editor_Fixed_Done": {
+    "en": "Done: save or copy as configured",
+    "ru": "Готово: сохранить или скопировать по настройкам",
+    "uz": "Tayyor: sozlamalar böyiça saqlaş yoki nusxalaş",
+    "uz-Cyrl": "Тайёр: созламалар бўйича сақлаш ёки нусхалаш"
+  },
+  "Editor_Fixed_Close": {
+    "en": "Close without saving",
+    "ru": "Закрыть без сохранения",
+    "uz": "Saqlamasdan yopiş",
+    "uz-Cyrl": "Сақламасдан ёпиш"
+  },
+  "Editor_Fixed_Copy": {
+    "en": "Copy to the clipboard",
+    "ru": "Копировать в буфер обмена",
+    "uz": "Almaşiş buferiga nusxalaş",
+    "uz-Cyrl": "Алмашиш буферига нусхалаш"
+  },
+  "Editor_Fixed_Save": {
+    "en": "Save to a file",
+    "ru": "Сохранить в файл",
+    "uz": "Faylga saqlaş",
+    "uz-Cyrl": "Файлга сақлаш"
+  },
+  "Editor_Fixed_Undo": {
+    "en": "Undo / redo",
+    "ru": "Отменить / повторить",
+    "uz": "Bekor qiliş / qaytariş",
+    "uz-Cyrl": "Бекор қилиш / қайтариш"
+  },
+  "Editor_Fixed_SelectAll": {
+    "en": "Select the whole screen",
+    "ru": "Выделить весь экран",
+    "uz": "Butun ekranni tanlaş",
+    "uz-Cyrl": "Бутун экранни танлаш"
+  },
+  "Editor_Fixed_Delete": {
+    "en": "Delete the selected object",
+    "ru": "Удалить выбранный объект",
+    "uz": "Tanlangan obyektni öçiriş",
+    "uz-Cyrl": "Танланган объектни ўчириш"
+  },
+  "Editor_Fixed_MoveRegion": {
+    "en": "Move the region by one pixel",
+    "ru": "Сдвинуть область на пиксель",
+    "uz": "Sohani bir piksel suriş",
+    "uz-Cyrl": "Соҳани бир пиксел суриш"
+  },
+  "Editor_Fixed_ResizeRegion": {
+    "en": "Resize the region by one pixel",
+    "ru": "Изменить размер области на пиксель",
+    "uz": "Soha ölçamini bir piksel özgartiriş",
+    "uz-Cyrl": "Соҳа ўлчамини бир пиксел ўзгартириш"
+  },
+  "Editor_Keys_Arrows": {
+    "en": "Arrow keys",
+    "ru": "Стрелки",
+    "uz": "Öq tugmalari",
+    "uz-Cyrl": "Ўқ тугмалари"
+  },
+  "Editor_Keys_ShiftArrows": {
+    "en": "Shift + arrow keys",
+    "ru": "Shift+стрелки",
+    "uz": "Shift + öq tugmalari",
+    "uz-Cyrl": "Shift + ўқ тугмалари"
+  },
+  "Editor_Keys_MouseWheel": {
+    "en": "Mouse wheel",
+    "ru": "Колесо мыши",
+    "uz": "Siçqon ğildiragi",
+    "uz-Cyrl": "Сичқон ғилдираги"
+  },
+  "Editor_Hint_ThicknessWithKeys": {
+    "en": "Line thickness (mouse wheel{0})",
+    "ru": "Толщина линии (колесико мыши{0})",
+    "uz": "Çiziq qalinligi (siçqon ğildiragi{0})",
+    "uz-Cyrl": "Чизиқ қалинлиги (сичқон ғилдираги{0})",
+    "_c": "{0} — перечисление клавиш или пусто"
+  },
+  "Editor_Hint_ThicknessKeys": {
+    "en": ", keys {0} and {1}",
+    "ru": ", клавиши {0} и {1}",
+    "uz": ", {0} va {1} tugmalari",
+    "uz-Cyrl": ", {0} ва {1} тугмалари",
+    "_c": "Продолжение подсказки о толщине линии"
+  },
+  "Editor_Hint_ShiftStraight": {
+    "en": ". Hold Shift to draw horizontally or vertically.",
+    "ru": ". Удерживайте Shift для рисования по горизонтали или вертикали.",
+    "uz": ". Gorizontal yoki vertikal çiziş uçun Shift'ni bosib turing.",
+    "uz-Cyrl": ". Горизонтал ёки вертикал чизиш учун Shift'ни босиб туринг."
+  },
+  "Editor_Hint_ShiftSquare": {
+    "en": ". Hold Shift to draw a square.",
+    "ru": ". Удерживайте Shift для рисования квадрата.",
+    "uz": ". Kvadrat çiziş uçun Shift'ni bosib turing.",
+    "uz-Cyrl": ". Квадрат чизиш учун Shift'ни босиб туринг."
+  },
+  "Editor_Hint_ShiftCircle": {
+    "en": ". Hold Shift to draw a circle.",
+    "ru": ". Удерживайте Shift для рисования круга.",
+    "uz": ". Doira çiziş uçun Shift'ni bosib turing.",
+    "uz-Cyrl": ". Доира чизиш учун Shift'ни босиб туринг."
+  },
+  "Editor_Hint_Invert": {
+    "en": ". Inverts the colours of the shot inside the region.",
+    "ru": ". Меняет цвета снимка в области на противоположные.",
+    "uz": ". Soha içidagi tasvir ranglarini teskarisiga özgartiradi.",
+    "uz-Cyrl": ". Соҳа ичидаги тасвир рангларини тескарисига ўзгартиради."
+  },
+  "Overlay_Hint_Video": {
+    "en": "Select a region to record, or click for the whole screen",
+    "ru": "Выделите область для записи или щёлкните для всего экрана",
+    "uz": "Yozib oliş uçun sohani tanlang yoki butun ekran uçun bosing",
+    "uz-Cyrl": "Ёзиб олиш учун соҳани танланг ёки бутун экран учун босинг"
+  },
+  "Overlay_Hint_Scroll": {
+    "en": "Select a region to scroll, or click for the whole screen",
+    "ru": "Выделите область для прокрутки или щёлкните для всего экрана",
+    "uz": "Aylantiriş uçun sohani tanlang yoki butun ekran uçun bosing",
+    "uz-Cyrl": "Айлантириш учун соҳани танланг ёки бутун экран учун босинг"
+  },
+  "Overlay_Hint_Screenshot": {
+    "en": "Select a region, or click to take the whole screen",
+    "ru": "Выделите область или щёлкните, чтобы взять весь экран",
+    "uz": "Sohani tanlang yoki butun ekranni oliş uçun bosing",
+    "uz-Cyrl": "Соҳани танланг ёки бутун экранни олиш учун босинг"
+  },
+  "Dialog_SaveScreenshot": {
+    "en": "Save the screenshot",
+    "ru": "Сохранить скриншот",
+    "uz": "Skrinşotni saqlaş",
+    "uz-Cyrl": "Скриншотни сақлаш"
+  },
+  "Hotkey_Invalid": {
+    "en": "Invalid shortcut",
+    "ru": "Недопустимое сочетание",
+    "uz": "Nomaqbul birikma",
+    "uz-Cyrl": "Номақбул бирикма"
+  },
+  "Hotkey_Prompt": {
+    "en": "Press a shortcut",
+    "ru": "Введите сочетание клавиш",
+    "uz": "Tugmalar birikmasini bosing",
+    "uz-Cyrl": "Тугмалар бирикмасини босинг"
+  },
+  "Hotkey_NotSet": {
+    "en": "No shortcut assigned",
+    "ru": "Сочетание клавиш не задано",
+    "uz": "Tugmalar birikmasi berilmagan",
+    "uz-Cyrl": "Тугмалар бирикмаси берилмаган"
+  },
+  "Settings_MonitorSource_ActiveWindow": {
+    "en": "The monitor with the active window",
+    "ru": "Монитор с активным окном",
+    "uz": "Faol oyna turgan monitor",
+    "uz-Cyrl": "Фаол ойна турган монитор"
+  },
+  "Settings_MonitorSource_Cursor": {
+    "en": "The monitor under the mouse pointer",
+    "ru": "Монитор под курсором мыши",
+    "uz": "Siçqon körsatkiçi ostidagi monitor",
+    "uz-Cyrl": "Сичқон кўрсаткичи остидаги монитор"
+  },
+  "Settings_EditorDefault_None": {
+    "en": "Move the frame",
+    "ru": "Перемещение рамки",
+    "uz": "Ramkani suriş",
+    "uz-Cyrl": "Рамкани суриш"
+  },
+  "Settings_EditorDefault_LastUsed": {
+    "en": "Remember the last choice",
+    "ru": "Запоминать последний выбор",
+    "uz": "Sönggi tanlov eslab qolinsin",
+    "uz-Cyrl": "Сўнгги танлов эслаб қолинсин"
+  },
+  "Settings_VideoQuality_SD": {
+    "en": "Low (SD/480p, 15 fps)",
+    "ru": "Низкое (SD/480p, 15 fps)",
+    "uz": "Past (SD/480p, 15 fps)",
+    "uz-Cyrl": "Паст (SD/480p, 15 fps)"
+  },
+  "Settings_VideoQuality_HD": {
+    "en": "Medium (HD/720p, 25 fps)",
+    "ru": "Среднее (HD/720p, 25 fps)",
+    "uz": "Örtaça (HD/720p, 25 fps)",
+    "uz-Cyrl": "Ўртача (HD/720p, 25 fps)"
+  },
+  "Settings_VideoQuality_FullHD": {
+    "en": "High (FullHD/1080p, 30 fps)",
+    "ru": "Высокое (FullHD/1080p, 30 fps)",
+    "uz": "Yuqori (FullHD/1080p, 30 fps)",
+    "uz-Cyrl": "Юқори (FullHD/1080p, 30 fps)"
+  },
+  "Settings_VideoQuality_FullHD60": {
+    "en": "High+ (FullHD/1080p, 60 fps)",
+    "ru": "Высокое+ (FullHD/1080p, 60 fps)",
+    "uz": "Yuqori+ (FullHD/1080p, 60 fps)",
+    "uz-Cyrl": "Юқори+ (FullHD/1080p, 60 fps)"
+  },
+  "Settings_VideoQuality_UHD4K": {
+    "en": "Maximum (4K/2160p, 30 fps)",
+    "ru": "Максимальное (4K/2160p, 30 fps)",
+    "uz": "Eng yuqori (4K/2160p, 30 fps)",
+    "uz-Cyrl": "Энг юқори (4K/2160p, 30 fps)"
+  },
+  "Notify_AutostartFailed": {
+    "en": "Could not change the autostart setting: {0}",
+    "ru": "Не удалось изменить настройки автозапуска: {0}",
+    "uz": "Avtoişga tuşiriş sozlamasini özgartirib bölmadi: {0}",
+    "uz-Cyrl": "Автоишга тушириш созламасини ўзгартириб бўлмади: {0}"
+  },
+  "Notify_PrtScrDisabled": {
+    "en": "Snipping Tool no longer takes PrtScr. If the key still opens it, sign out of Windows and back in.",
+    "ru": "Перехват PrtScr «Ножницами» отключён. Если клавиша всё ещё открывает их, перезайдите в Windows.",
+    "uz": "«Qayçi» endi PrtScr'ni olmaydi. Agar tugma hamon uni oçsa, Windows'dan çiqib qayta kiring.",
+    "uz-Cyrl": "«Қайчи» энди PrtScr'ни олмайди. Агар тугма ҳамон уни очса, Windows'дан чиқиб қайта киринг."
+  },
+  "Notify_WindowsSettingFailed": {
+    "en": "Could not change the Windows setting: {0}",
+    "ru": "Не удалось изменить настройку Windows: {0}",
+    "uz": "Windows sozlamasini özgartirib bölmadi: {0}",
+    "uz-Cyrl": "Windows созламасини ўзгартириб бўлмади: {0}"
+  },
+  "Hotkey_TakenByEditor": {
+    "en": "The shortcut {0} is already assigned in the editor: “{1}”.",
+    "ru": "Сочетание {0} уже назначено в редакторе: «{1}».",
+    "uz": "{0} birikmasi muharrirda allaqaçon biriktirilgan: «{1}».",
+    "uz-Cyrl": "{0} бирикмаси муҳаррирда аллақачон бириктирилган: «{1}»."
+  },
+  "Hotkey_TakenByOther": {
+    "en": "The shortcut {0} is already used by another action.",
+    "ru": "Сочетание {0} уже используется другим действием.",
+    "uz": "{0} birikmasi boşqa amalda işlatilgan.",
+    "uz-Cyrl": "{0} бирикмаси бошқа амалда ишлатилган."
+  },
+  "Hotkey_Problem_Reserved": {
+    "en": "is taken by a built-in editor action (see the list below)",
+    "ru": "занято встроенным действием редактора (см. список ниже)",
+    "uz": "muharrirning öz amali tomonidan band (quyidagi röyxatga qarang)",
+    "uz-Cyrl": "муҳаррирнинг ўз амали томонидан банд (қуйидаги рўйхатга қаранг)"
+  },
+  "Hotkey_Problem_NotAssignable": {
+    "en": "cannot be assigned",
+    "ru": "нельзя назначить",
+    "uz": "biriktirib bölmaydi",
+    "uz-Cyrl": "бириктириб бўлмайди"
+  },
+  "Hotkey_Problem_GlobalHotkey": {
+    "en": "is already assigned to a global shortcut",
+    "ru": "уже назначено глобальному хоткею",
+    "uz": "allaqaçon global birikmaga biriktirilgan",
+    "uz-Cyrl": "аллақачон глобал бирикмага бириктирилган"
+  },
+  "Hotkey_Problem_Assigned": {
+    "en": "is already assigned to “{0}”",
+    "ru": "уже назначено: «{0}»",
+    "uz": "allaqaçon biriktirilgan: «{0}»",
+    "uz-Cyrl": "аллақачон бириктирилган: «{0}»"
+  },
+  "Hotkey_ProblemMessage": {
+    "en": "The shortcut {0} {1}.",
+    "ru": "Сочетание {0} {1}.",
+    "uz": "{0} birikmasi {1}.",
+    "uz-Cyrl": "{0} бирикмаси {1}."
+  },
+  "Hotkey_TakenBySystem": {
+    "en": "The shortcut {0} is taken by another program. Click to pick a different one.",
+    "ru": "Сочетание {0} занято другой программой. Нажмите, чтобы выбрать другое.",
+    "uz": "{0} birikmasi boşqa dastur tomonidan band. Boşqasini tanlaş uçun bosing.",
+    "uz-Cyrl": "{0} бирикмаси бошқа дастур томонидан банд. Бошқасини танлаш учун босинг."
+  },
+  "Settings_TemplatePreview_WindowTitle": {
+    "en": "Window title",
+    "ru": "Заголовок окна",
+    "uz": "Oyna sarlavhasi",
+    "uz-Cyrl": "Ойна сарлавҳаси"
+  },
+  "Settings_Sound_BuiltIn": {
+    "en": "Built-in sound",
+    "ru": "Встроенный звук",
+    "uz": "Öz tovuşi",
+    "uz-Cyrl": "Ўз товуши"
+  },
+  "Settings_Sound_NotFound": {
+    "en": " (file not found)",
+    "ru": " (файл не найден)",
+    "uz": " (fayl topilmadi)",
+    "uz-Cyrl": " (файл топилмади)"
+  },
+  "Settings_Sound_DialogTitle": {
+    "en": "Choose a sound file",
+    "ru": "Выберите звуковой файл",
+    "uz": "Tovuş faylini tanlang",
+    "uz-Cyrl": "Товуш файлини танланг"
+  },
+  "Settings_Sound_Filter": {
+    "en": "WAV sound|*.wav",
+    "ru": "Звук WAV|*.wav",
+    "uz": "WAV tovuşi|*.wav",
+    "uz-Cyrl": "WAV товуши|*.wav",
+    "_c": "Формат фильтра диалога: подпись|маска, вертикальную черту и маску не трогаем"
+  },
+  "Settings_Audio_NoMic": {
+    "en": "No microphone",
+    "ru": "Без микрофона",
+    "uz": "Mikrofonsiz",
+    "uz-Cyrl": "Микрофонсиз"
+  },
+  "Settings_Audio_NoSystem": {
+    "en": "No system sound",
+    "ru": "Без системного звука",
+    "uz": "Tizim tovuşisiz",
+    "uz-Cyrl": "Тизим товушисиз"
+  },
+  "Settings_Audio_DefaultMic": {
+    "en": "Default microphone",
+    "ru": "Микрофон по умолчанию",
+    "uz": "Standart mikrofon",
+    "uz-Cyrl": "Стандарт микрофон"
+  },
+  "Settings_Audio_DefaultOutput": {
+    "en": "Default output device",
+    "ru": "Устройство вывода по умолчанию",
+    "uz": "Standart çiqiş qurilmasi",
+    "uz-Cyrl": "Стандарт чиқиш қурилмаси"
+  },
+  "Settings_Camera_None": {
+    "en": "No camera",
+    "ru": "Без камеры",
+    "uz": "Kamerasiz",
+    "uz-Cyrl": "Камерасиз"
+  },
+  "Settings_Camera_Default": {
+    "en": "Default camera",
+    "ru": "Камера по умолчанию",
+    "uz": "Standart kamera",
+    "uz-Cyrl": "Стандарт камера"
+  },
+  "Template_Empty": {
+    "en": "The template is empty",
+    "ru": "Пустой шаблон",
+    "uz": "Şablon boş",
+    "uz-Cyrl": "Шаблон бўш"
+  },
+  "Template_InvalidChar": {
+    "en": "The template contains an invalid character '{0}'",
+    "ru": "Шаблон содержит недопустимый символ «{0}»",
+    "uz": "Şablonda nomaqbul belgi bor: «{0}»",
+    "uz-Cyrl": "Шаблонда номақбул белги бор: «{0}»"
+  },
+  "FileName_ScreenshotPrefix": {
+    "en": "Screenshot",
+    "ru": "Скриншот",
+    "uz": "Skrinşot",
+    "uz-Cyrl": "Скриншот",
+    "_c": "Начало имени файла по умолчанию: Скриншот-20261114-183000"
+  },
+  "FileName_VideoPrefix": {
+    "en": "Video",
+    "ru": "Видео",
+    "uz": "Video",
+    "uz-Cyrl": "Видео",
+    "_c": "Начало имени файла по умолчанию: Видео-20261114-183000"
+  },
+  "App_StartFailed": {
+    "en": "Kadr could not start: {0}",
+    "ru": "Не удалось запустить Kadr: {0}",
+    "uz": "Kadr işga tuşmadi: {0}",
+    "uz-Cyrl": "Kadr ишга тушмади: {0}"
+  },
+  "Tray_Menu_SilentMode": {
+    "en": "Silent mode",
+    "ru": "Тихий режим",
+    "uz": "Jim rejim",
+    "uz-Cyrl": "Жим режим"
+  },
+  "Tray_Menu_CheckUpdates": {
+    "en": "Check for updates",
+    "ru": "Проверить обновления",
+    "uz": "Yangilanişlarni tekşiriş",
+    "uz-Cyrl": "Янгиланишларни текшириш"
+  },
+  "Tray_Menu_Settings": {
+    "en": "Settings",
+    "ru": "Настройки",
+    "uz": "Sozlamalar",
+    "uz-Cyrl": "Созламалар"
+  },
+  "Tray_Menu_About": {
+    "en": "About",
+    "ru": "О программе",
+    "uz": "Dastur haqida",
+    "uz-Cyrl": "Дастур ҳақида"
+  },
+  "Tray_Menu_Exit": {
+    "en": "Exit",
+    "ru": "Выход",
+    "uz": "Çiqiş",
+    "uz-Cyrl": "Чиқиш"
+  },
+  "Tray_Menu_InstallVersion": {
+    "en": "Install version {0}",
+    "ru": "Установить версию {0}",
+    "uz": "{0} versiyasini örnatiş",
+    "uz-Cyrl": "{0} версиясини ўрнатиш"
+  },
+  "Progress_Recording": {
+    "en": "Recording video",
+    "ru": "Запись видео",
+    "uz": "Video yozilmoqda",
+    "uz-Cyrl": "Видео ёзилмоқда"
+  },
+  "Progress_StoppingRecording": {
+    "en": "Stopping the recording",
+    "ru": "Остановка записи",
+    "uz": "Yoziş töxtatilmoqda",
+    "uz-Cyrl": "Ёзиш тўхтатилмоқда"
+  },
+  "Progress_PausingRecording": {
+    "en": "Pausing the recording",
+    "ru": "Пауза записи",
+    "uz": "Yoziş pauza qilinmoqda",
+    "uz-Cyrl": "Ёзиш пауза қилинмоқда"
+  },
+  "Notify_ScreenshotCopied": {
+    "en": "The screenshot has been copied to the clipboard.",
+    "ru": "Скриншот скопирован в буфер обмена.",
+    "uz": "Skrinşot almaşiş buferiga nusxalandi.",
+    "uz-Cyrl": "Скриншот алмашиш буферига нусхаланди."
+  },
+  "Notify_ScreenshotCopyFailed": {
+    "en": "Could not copy the screenshot to the clipboard. Check whether an antivirus is blocking it.",
+    "ru": "Не удалось скопировать скриншот в буфер обмена. Проверьте, не блокирует ли антивирус.",
+    "uz": "Skrinşotni almaşiş buferiga nusxalab bölmadi. Antivirus tösib turmaganini tekşiring.",
+    "uz-Cyrl": "Скриншотни алмашиш буферига нусхалаб бўлмади. Антивирус тўсиб турмаганини текширинг."
+  },
+  "Notify_ScreenshotSaved": {
+    "en": "The screenshot has been saved. Click to open the folder.",
+    "ru": "Скриншот сохранён. Нажмите, чтобы открыть папку.",
+    "uz": "Skrinşot saqlandi. Papkani oçiş uçun bosing.",
+    "uz-Cyrl": "Скриншот сақланди. Папкани очиш учун босинг."
+  },
+  "Notify_ScreenshotFailed": {
+    "en": "Could not take the screenshot: {0}",
+    "ru": "Не удалось сделать скриншот: {0}",
+    "uz": "Skrinşot olib bölmadi: {0}",
+    "uz-Cyrl": "Скриншот олиб бўлмади: {0}"
+  },
+  "Notify_RegionUnknown": {
+    "en": "Could not work out the capture region.",
+    "ru": "Не удалось определить область захвата.",
+    "uz": "Oliş sohasini aniqlab bölmadi.",
+    "uz-Cyrl": "Олиш соҳасини аниқлаб бўлмади."
+  },
+  "Notify_BlackShot": {
+    "en": "The shot is completely black: the content is protected from capture.",
+    "ru": "Снимок полностью чёрный: содержимое защищено от захвата.",
+    "uz": "Tasvir butunlay qora: tarkib olişdan himoyalangan.",
+    "uz-Cyrl": "Тасвир бутунлай қора: таркиб олишдан ҳимояланган."
+  },
+  "Notify_FolderUnavailableScreenshot": {
+    "en": "The folder {0} is not available. The screenshot has been saved to the Desktop.",
+    "ru": "Папка {0} недоступна. Скриншот сохранён на Рабочий стол.",
+    "uz": "{0} papkasi mavjud emas. Skrinşot İş stoliga saqlandi.",
+    "uz-Cyrl": "{0} папкаси мавжуд эмас. Скриншот Иш столига сақланди."
+  },
+  "Window_ScreenshotTitle": {
+    "en": "Screen capture",
+    "ru": "Скриншот экрана",
+    "uz": "Ekran skrinşoti",
+    "uz-Cyrl": "Экран скриншоти"
+  },
+  "Notify_OcrNoLanguages": {
+    "en": "No text recognition languages are installed in Windows. Add a language in Windows Settings.",
+    "ru": "В Windows не установлены языки распознавания текста. Добавьте язык в Параметрах Windows.",
+    "uz": "Windows'da matn tanib oliş tillari örnatilmagan. Windows Sozlamalarida til qöşing.",
+    "uz-Cyrl": "Windows'да матн таниб олиш тиллари ўрнатилмаган. Windows Созламаларида тил қўшинг."
+  },
+  "Notify_OcrNoText": {
+    "en": "No text was found in the image.",
+    "ru": "Текст на изображении не найден.",
+    "uz": "Tasvirda matn topilmadi.",
+    "uz-Cyrl": "Тасвирда матн топилмади."
+  },
+  "Notify_OcrCopied": {
+    "en": "The recognised text has been copied to the clipboard.",
+    "ru": "Распознанный текст помещён в буфер обмена.",
+    "uz": "Tanib olingan matn almaşiş buferiga joylandi.",
+    "uz-Cyrl": "Таниб олинган матн алмашиш буферига жойланди."
+  },
+  "Notify_OcrFailed": {
+    "en": "Could not recognise the text: {0}",
+    "ru": "Не удалось распознать текст: {0}",
+    "uz": "Matnni tanib olib bölmadi: {0}",
+    "uz-Cyrl": "Матнни таниб олиб бўлмади: {0}"
+  },
+  "Notify_ScrollRegionTooSmall": {
+    "en": "The region to scroll is too small.",
+    "ru": "Область для прокрутки слишком мала.",
+    "uz": "Aylantiriş uçun soha juda kiçik.",
+    "uz-Cyrl": "Айлантириш учун соҳа жуда кичик."
+  },
+  "Notify_ScrollMaxHeight": {
+    "en": "The maximum screenshot height has been reached. The capture is finished.",
+    "ru": "Достигнута максимальная высота скриншота. Создание скриншота завершено.",
+    "uz": "Skrinşotning eng katta balandligiga yetildi. Oliş tugadi.",
+    "uz-Cyrl": "Скриншотнинг энг катта баландлигига етилди. Олиш тугади."
+  },
+  "Scroll_KeepPointerInside": {
+    "en": "Keep the pointer inside the region for auto-scrolling",
+    "ru": "Для автопрокрутки держите курсор внутри области",
+    "uz": "Avtomatik aylantiriş uçun körsatkiçni soha içida tuting",
+    "uz-Cyrl": "Автоматик айлантириш учун кўрсаткични соҳа ичида тутинг"
+  },
+  "Scroll_PageEnd": {
+    "en": "End of the page. Choose an action on the panel.",
+    "ru": "Конец страницы. Выберите действие на панели.",
+    "uz": "Sahifa oxiri. Paneldan amalni tanlang.",
+    "uz-Cyrl": "Саҳифа охири. Панелдан амални танланг."
+  },
+  "Notify_ScrollFailed": {
+    "en": "Could not take the scrolling screenshot: {0}",
+    "ru": "Не удалось сделать скриншот с прокруткой: {0}",
+    "uz": "Aylantirib skrinşot olib bölmadi: {0}",
+    "uz-Cyrl": "Айлантириб скриншот олиб бўлмади: {0}"
+  },
+  "Notify_UpToDate": {
+    "en": "You have the latest version of Kadr, {0}.",
+    "ru": "Установлена последняя версия Kadr {0}.",
+    "uz": "Kadr'ning eng sönggi versiyasi örnatilgan: {0}.",
+    "uz-Cyrl": "Kadr'нинг энг сўнгги версияси ўрнатилган: {0}."
+  },
+  "Notify_UpdateAvailable": {
+    "en": "Kadr {0} is available. Click to take a look.",
+    "ru": "Доступна новая версия Kadr {0}. Нажмите, чтобы посмотреть.",
+    "uz": "Kadr {0} versiyasi bor. Körib çiqiş uçun bosing.",
+    "uz-Cyrl": "Kadr {0} версияси бор. Кўриб чиқиш учун босинг."
+  },
+  "Notify_UpdateCheckFailed": {
+    "en": "Could not check for updates: {0}",
+    "ru": "Не удалось проверить обновления: {0}",
+    "uz": "Yangilanişlarni tekşirib bölmadi: {0}",
+    "uz-Cyrl": "Янгиланишларни текшириб бўлмади: {0}"
+  },
+  "Update_Error_RateLimited": {
+    "en": "GitHub has temporarily limited requests, try again later.",
+    "ru": "GitHub временно ограничил запросы, попробуйте позже.",
+    "uz": "GitHub sörovlarni vaqtinça çekladi, keyinroq urinib köring.",
+    "uz-Cyrl": "GitHub сўровларни вақтинча чеклади, кейинроқ уриниб кўринг."
+  },
+  "Update_Error_NoConnection": {
+    "en": "no connection to GitHub.",
+    "ru": "нет связи с GitHub.",
+    "uz": "GitHub bilan aloqa yöq.",
+    "uz-Cyrl": "GitHub билан алоқа йўқ."
+  },
+  "Update_Error_Timeout": {
+    "en": "the server did not answer in time.",
+    "ru": "сервер не ответил вовремя.",
+    "uz": "server vaqtida javob bermadi.",
+    "uz-Cyrl": "сервер вақтида жавоб бермади."
+  },
+  "Update_FinishRecordingFirst": {
+    "en": "Finish the video recording first.",
+    "ru": "Сначала завершите запись видео.",
+    "uz": "Avval video yozişni tugating.",
+    "uz-Cyrl": "Аввал видео ёзишни тугатинг."
+  },
+  "Update_InstallFolderNotFound": {
+    "en": "The Kadr installation folder was not found.",
+    "ru": "Не найдена папка установки Kadr.",
+    "uz": "Kadr örnatilgan papka topilmadi.",
+    "uz-Cyrl": "Kadr ўрнатилган папка топилмади."
+  },
+  "Update_Installed": {
+    "en": "Kadr has been updated to version {0}.",
+    "ru": "Kadr обновлён до версии {0}.",
+    "uz": "Kadr {0} versiyasiga yangilandi.",
+    "uz-Cyrl": "Kadr {0} версиясига янгиланди."
+  },
+  "Update_Cancelled": {
+    "en": "The update was cancelled.",
+    "ru": "Обновление отменено.",
+    "uz": "Yangilaniş bekor qilindi.",
+    "uz-Cyrl": "Янгиланиш бекор қилинди."
+  },
+  "Update_InstallFailed": {
+    "en": "The update was not installed (code {0}). Click to open the installation log.",
+    "ru": "Обновление не установлено (код {0}). Нажмите, чтобы открыть журнал установки.",
+    "uz": "Yangilaniş örnatilmadi (kod {0}). Örnatiş jurnalini oçiş uçun bosing.",
+    "uz-Cyrl": "Янгиланиш ўрнатилмади (код {0}). Ўрнатиш журналини очиш учун босинг."
+  },
+  "Video_ModuleLost": {
+    "en": "The connection to the video module was lost",
+    "ru": "Соединение с видеомодулем потеряно",
+    "uz": "Video modul bilan aloqa uzildi",
+    "uz-Cyrl": "Видео модул билан алоқа узилди"
+  },
+  "Video_ModuleExited": {
+    "en": "The video module has exited",
+    "ru": "Видеомодуль завершился",
+    "uz": "Video modul işini tugatdi",
+    "uz-Cyrl": "Видео модул ишини тугатди"
+  },
+  "Video_ModuleCrashed": {
+    "en": "The video module exited unexpectedly",
+    "ru": "Видеомодуль неожиданно завершился",
+    "uz": "Video modul kutilmaganda işini tugatdi",
+    "uz-Cyrl": "Видео модул кутилмаганда ишини тугатди"
+  },
+  "Notify_VideoRegionTooSmall": {
+    "en": "The region is too small to record.",
+    "ru": "Слишком маленькая область для записи.",
+    "uz": "Yozib oliş uçun soha juda kiçik.",
+    "uz-Cyrl": "Ёзиб олиш учун соҳа жуда кичик."
+  },
+  "Notify_DiskFullBeforeRecording": {
+    "en": "Drive {0} is out of space ({1} MB). The recording has not started.",
+    "ru": "На диске {0} закончилось место ({1} МБ). Запись не начата.",
+    "uz": "{0} diskida joy tugadi ({1} MB). Yoziş başlanmadi.",
+    "uz-Cyrl": "{0} дискида жой тугади ({1} MB). Ёзиш бошланмади."
+  },
+  "Notify_FolderUnavailableVideo": {
+    "en": "The folder {0} is not available. The video will be saved to the Desktop.",
+    "ru": "Папка {0} недоступна. Видео будет сохранено на Рабочий стол.",
+    "uz": "{0} papkasi mavjud emas. Video İş stoliga saqlanadi.",
+    "uz-Cyrl": "{0} папкаси мавжуд эмас. Видео Иш столига сақланади."
+  },
+  "Notify_MicrophoneDenied": {
+    "en": "Microphone access is blocked in the Windows settings. Click to open them.",
+    "ru": "Доступ к микрофону запрещён в настройках Windows. Нажмите, чтобы открыть настройки.",
+    "uz": "Mikrofonga kiriş Windows sozlamalarida taqiqlangan. Sozlamalarni oçiş uçun bosing.",
+    "uz-Cyrl": "Микрофонга кириш Windows созламаларида тақиқланган. Созламаларни очиш учун босинг."
+  },
+  "Notify_CaptureUnsupported": {
+    "en": "Screen capture is not supported: Windows 10 2004 or newer is required.",
+    "ru": "Захват экрана не поддерживается: нужна Windows 10 2004 или новее.",
+    "uz": "Ekrandan oliş qöllab-quvvatlanmaydi: Windows 10 2004 yoki yangiroği kerak.",
+    "uz-Cyrl": "Экрандан олиш қўллаб-қувватланмайди: Windows 10 2004 ёки янгироғи керак."
+  },
+  "Notify_EncoderFailed": {
+    "en": "The video encoder failed. Try a lower recording quality.",
+    "ru": "Кодировщик видео не справился. Попробуйте более низкое качество записи.",
+    "uz": "Video koderi uddalay olmadi. Pastroq yoziş sifatini sinab köring.",
+    "uz-Cyrl": "Видео кодери уддалай олмади. Пастроқ ёзиш сифатини синаб кўринг."
+  },
+  "Notify_RecordingGenericError": {
+    "en": "Video recording error.",
+    "ru": "Ошибка записи видео.",
+    "uz": "Video yozişda xatolik.",
+    "uz-Cyrl": "Видео ёзишда хатолик."
+  },
+  "Notify_RecordingStartFailed": {
+    "en": "Could not start recording: {0}",
+    "ru": "Не удалось начать запись видео: {0}",
+    "uz": "Video yozişni başlab bölmadi: {0}",
+    "uz-Cyrl": "Видео ёзишни бошлаб бўлмади: {0}"
+  },
+  "Video_ConfirmCancel": {
+    "en": "Are you sure you want to discard the recording?",
+    "ru": "Вы уверены, что хотите отменить запись?",
+    "uz": "Yozuvni bekor qilmoqçimisiz?",
+    "uz-Cyrl": "Ёзувни бекор қилмоқчимисиз?"
+  },
+  "Notify_VideoSaved": {
+    "en": "The video has been saved. Click to open the folder.",
+    "ru": "Видео сохранено. Нажмите, чтобы открыть папку.",
+    "uz": "Video saqlandi. Papkani oçiş uçun bosing.",
+    "uz-Cyrl": "Видео сақланди. Папкани очиш учун босинг."
+  },
+  "Notify_RecordingStoppedDiskFull": {
+    "en": "Recording stopped: the drive is out of space.",
+    "ru": "Запись остановлена: на диске закончилось место.",
+    "uz": "Yoziş töxtatildi: diskda joy tugadi.",
+    "uz-Cyrl": "Ёзиш тўхтатилди: дискда жой тугади."
+  },
+  "Notify_DiskRunningOut": {
+    "en": "Drive {0} is running out of space ({1} MB). We suggest finishing the recording.",
+    "ru": "На диске {0} заканчивается место ({1} МБ). Рекомендуем завершить запись.",
+    "uz": "{0} diskida joy tugab bormoqda ({1} MB). Yozişni tugatişni maslahat beramiz.",
+    "uz-Cyrl": "{0} дискида жой тугаб бормоқда ({1} MB). Ёзишни тугатишни маслаҳат берамиз."
+  },
+  "Notify_CameraFailed": {
+    "en": "Could not connect to the camera: {0}",
+    "ru": "Ошибка подключения к камере: {0}",
+    "uz": "Kameraga ulanişda xatolik: {0}",
+    "uz-Cyrl": "Камерага уланишда хатолик: {0}"
+  },
+  "Camera_Disabled": {
+    "en": "The camera is off",
+    "ru": "Камера отключена",
+    "uz": "Kamera öçirilgan",
+    "uz-Cyrl": "Камера ўчирилган"
+  },
+  "Camera_Busy": {
+    "en": "The camera is used by another program",
+    "ru": "Камера используется другой программой",
+    "uz": "Kamera boşqa dastur tomonidan işlatilmoqda",
+    "uz-Cyrl": "Камера бошқа дастур томонидан ишлатилмоқда"
+  },
+  "Video_Resume": {
+    "en": "Resume recording",
+    "ru": "Продолжить запись",
+    "uz": "Yozişni davom ettiriş",
+    "uz-Cyrl": "Ёзишни давом эттириш"
+  },
+  "Update_VersionLine": {
+    "en": "Installed {0}, available {1}{2}",
+    "ru": "Установлена {0}, доступна {1}{2}",
+    "uz": "Örnatilgan {0}, mavjud {1}{2}",
+    "uz-Cyrl": "Ўрнатилган {0}, мавжуд {1}{2}",
+    "_c": "{2} — « от дд.мм.гггг» или пусто"
+  },
+  "Update_VersionDate": {
+    "en": " of {0}",
+    "ru": " от {0}",
+    "uz": " ({0})",
+    "uz-Cyrl": " ({0})"
+  },
+  "Update_NoNotes": {
+    "en": "No release notes were provided.",
+    "ru": "Описание изменений не указано.",
+    "uz": "Özgarişlar tavsifi körsatilmagan.",
+    "uz-Cyrl": "Ўзгаришлар тавсифи кўрсатилмаган."
+  },
+  "Update_OpenReleasePage": {
+    "en": "Open the release page",
+    "ru": "Открыть страницу релиза",
+    "uz": "Reliz sahifasini oçiş",
+    "uz-Cyrl": "Релиз саҳифасини очиш"
+  },
+  "Update_PortableNotice": {
+    "en": "This copy of Kadr was not started from an installed program, so it cannot update itself. Download the new version from the release page.",
+    "ru": "Эта копия Kadr запущена не из установленной программы, поэтому обновить её автоматически нельзя. Скачайте новую версию со страницы релиза.",
+    "uz": "Kadr'ning bu nusxasi örnatilgan dasturdan işga tuşirilmagan, şuning uçun özini yangilay olmaydi. Yangi versiyani reliz sahifasidan yuklab oling.",
+    "uz-Cyrl": "Kadr'нинг бу нусхаси ўрнатилган дастурдан ишга туширилмаган, шунинг учун ўзини янгилай олмайди. Янги версияни релиз саҳифасидан юклаб олинг."
+  },
+  "Update_Downloading": {
+    "en": "Downloading: {0} of {1} MB",
+    "ru": "Загрузка: {0} из {1} МБ",
+    "uz": "Yuklanmoqda: {1} MB dan {0}",
+    "uz-Cyrl": "Юкланмоқда: {1} MB дан {0}"
+  },
+  "Update_Verified": {
+    "en": "The file has been verified. Starting the installation…",
+    "ru": "Файл проверен. Запуск установки…",
+    "uz": "Fayl tekşirildi. Örnatiş başlanmoqda…",
+    "uz-Cyrl": "Файл текширилди. Ўрнатиш бошланмоқда…"
+  },
+  "Update_LaunchFailed": {
+    "en": "Could not start the installation.",
+    "ru": "Не удалось запустить установку.",
+    "uz": "Örnatişni başlab bölmadi.",
+    "uz-Cyrl": "Ўрнатишни бошлаб бўлмади."
+  },
+  "Update_DownloadCancelled": {
+    "en": "The download was cancelled.",
+    "ru": "Загрузка отменена.",
+    "uz": "Yuklab oliş bekor qilindi.",
+    "uz-Cyrl": "Юклаб олиш бекор қилинди."
+  },
+  "Update_DownloadFailed": {
+    "en": "Could not download the update: {0}",
+    "ru": "Не удалось загрузить обновление: {0}",
+    "uz": "Yangilanişni yuklab bölmadi: {0}",
+    "uz-Cyrl": "Янгиланишни юклаб бўлмади: {0}"
+  },
+  "Update_Button_Cancel": {
+    "en": "Cancel",
+    "ru": "Отмена",
+    "uz": "Bekor qiliş",
+    "uz-Cyrl": "Бекор қилиш"
+  },
+  "Update_Button_Downloading": {
+    "en": "Downloading…",
+    "ru": "Загрузка…",
+    "uz": "Yuklanmoqda…",
+    "uz-Cyrl": "Юкланмоқда…"
+  },
+  "Notify_RecordingStopFailed": {
+    "en": "Could not stop the recording: {0}",
+    "ru": "Не удалось остановить запись: {0}",
+    "uz": "Yozişni töxtatib bölmadi: {0}",
+    "uz-Cyrl": "Ёзишни тўхтатиб бўлмади: {0}"
+  },
+  "Video_CancelTitle": {
+    "en": "Discard the recording",
+    "ru": "Отмена записи",
+    "uz": "Yozuvni bekor qiliş",
+    "uz-Cyrl": "Ёзувни бекор қилиш"
+  },
+  "Video_CameraNotFound": {
+    "en": "No webcam found",
+    "ru": "Веб-камера не найдена",
+    "uz": "Veb-kamera topilmadi",
+    "uz-Cyrl": "Веб-камера топилмади"
+  },
+  "Camera_Failed": {
+    "en": "Could not connect to the camera",
+    "ru": "Ошибка подключения к камере",
+    "uz": "Kameraga ulanişda xatolik",
+    "uz-Cyrl": "Камерага уланишда хатолик"
+  },
+  "Update_DownloadingNoTotal": {
+    "en": "Downloading: {0} MB",
+    "ru": "Загрузка: {0} МБ",
+    "uz": "Yuklanmoqda: {0} MB",
+    "uz-Cyrl": "Юкланмоқда: {0} MB"
+  },
+  "Update_ReleasePage": {
+    "en": "Release page",
+    "ru": "Страница релиза",
+    "uz": "Reliz sahifasi",
+    "uz-Cyrl": "Релиз саҳифаси"
+  }
+}

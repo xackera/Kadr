@@ -1,5 +1,6 @@
 using System.Windows;
 using System.Windows.Threading;
+using Kadr.App.Localization;
 using Kadr.App.Services;
 using Kadr.App.Startup;
 using Kadr.App.ViewModels;
@@ -72,6 +73,11 @@ public partial class App : Application
             store.Load();
             _logger.LogInformation("Настройки загружены из {Path}", store.FilePath);
 
+            // Язык ставим до первого окна и меню трея.
+            Loc.Apply(store.Current.Language);
+            FileNameDefaults.Apply(store);
+            _logger.LogInformation("Язык интерфейса: {Language} ({Culture})", Loc.Language, Loc.Culture.Name);
+
             _host.Start();
 
             var tray = _host.Services.GetRequiredService<TrayService>();
@@ -91,7 +97,7 @@ public partial class App : Application
         catch (Exception ex)
         {
             _logger.LogCritical(ex, "Ошибка запуска");
-            MessageBox.Show("Не удалось запустить Kadr: " + ex.Message, "Kadr", MessageBoxButton.OK, MessageBoxImage.Error);
+            MessageBox.Show(Loc.Format(Strings.App_StartFailed, ex.Message), "Kadr", MessageBoxButton.OK, MessageBoxImage.Error);
             Shutdown(1);
         }
     }

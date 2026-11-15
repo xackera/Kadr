@@ -5,6 +5,7 @@ using System.Windows;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Kadr.App.Editor;
+using Kadr.App.Localization;
 using Kadr.App.Services;
 using Kadr.App.Startup;
 using Kadr.Common.Files;
@@ -15,7 +16,74 @@ using Microsoft.Win32;
 
 namespace Kadr.App.ViewModels;
 
-public sealed record Option<T>(T Key, string Value);
+/// <summary>Пункт выпадающего списка без типа значения: нужен, чтобы обновить подписи при смене языка.</summary>
+public abstract class Option : ObservableObject
+{
+    /// <summary>Подпись, видимая в списке.</summary>
+    public abstract string Value { get; }
+
+    /// <summary>Перечитать подпись из ресурсов. Для подписей, заданных текстом, ничего не делает.</summary>
+    public abstract void Refresh();
+}
+
+/// <summary>
+/// Пункт списка: значение <paramref name="Key"/> и подпись. Подпись либо задана текстом
+/// (имя устройства, «PNG», число), либо берётся из ресурсов по ключу и меняется вместе с языком.
+/// </summary>
+public sealed class Option<T> : Option
+{
+    private readonly string _text;
+    private readonly string? _resourceKey;
+
+    public Option(T key, string text)
+    {
+        Key = key;
+        _text = text;
+    }
+
+    private Option(T key, string resourceKey, bool fromResources)
+    {
+        Key = key;
+        _text = "";
+        _resourceKey = resourceKey;
+    }
+
+    /// <summary>Пункт с подписью из Strings.resx.</summary>
+    public static Option<T> Res(T key, string resourceKey) => new(key, resourceKey, true);
+
+    public T Key { get; }
+
+    public override string Value => _resourceKey is null ? _text : Loc.Str(_resourceKey);
+
+    public override void Refresh()
+    {
+        if (_resourceKey is not null) OnPropertyChanged(nameof(Value));
+    }
+}
+
+/// <summary>Строка справочника встроенных клавиш: и подпись, и сочетание берутся из ресурсов.</summary>
+public sealed class FixedKeyRow : ObservableObject
+{
+    private readonly string _titleKey;
+    private readonly string _keysKey;
+
+    public FixedKeyRow(string titleKey, string keysKey)
+    {
+        _titleKey = titleKey;
+        _keysKey = keysKey;
+    }
+
+    public string Title => Loc.Str(_titleKey);
+
+    /// <summary>Сочетание: имена клавиш вроде Ctrl+C возвращаются как есть, ключ ресурса — переведённым.</summary>
+    public string Keys => Loc.Str(_keysKey);
+
+    public void Refresh()
+    {
+        OnPropertyChanged(nameof(Title));
+        OnPropertyChanged(nameof(Keys));
+    }
+}
 
 /// <summary>Строка списка клавиш редактора: подпись команды и её сочетание; изменения проверяет модель настроек.</summary>
 public sealed class EditorKeyRow : ObservableObject
@@ -26,11 +94,10 @@ public sealed class EditorKeyRow : ObservableObject
     {
         _owner = owner;
         Command = command;
-        Title = EditorCommandInfo.Title(command);
     }
 
     public EditorCommand Command { get; }
-    public string Title { get; }
+    public string Title => EditorCommandInfo.Title(Command);
     public Hotkey Hotkey { get => _owner.GetEditorKey(Command); set => _owner.SetEditorKey(this, value); }
 
     /// <summary>Команда доступна: её элемент не скрыт в настройках панелей.</summary>
@@ -38,6 +105,7 @@ public sealed class EditorKeyRow : ObservableObject
 
     public void Refresh()
     {
+        OnPropertyChanged(nameof(Title));
         OnPropertyChanged(nameof(Hotkey));
         OnPropertyChanged(nameof(IsActive));
     }
@@ -52,14 +120,17 @@ public sealed class PanelItemRow : ObservableObject
     {
         _owner = owner;
         Item = item;
-        Title = EditorCommandInfo.Title(item);
     }
 
     public EditorPanelItem Item { get; }
-    public string Title { get; }
+    public string Title => EditorCommandInfo.Title(Item);
     public bool IsVisible { get => _owner.IsPanelItemVisible(Item); set => _owner.SetPanelItemVisible(this, value); }
 
-    public void Refresh() => OnPropertyChanged(nameof(IsVisible));
+    public void Refresh()
+    {
+        OnPropertyChanged(nameof(Title));
+        OnPropertyChanged(nameof(IsVisible));
+    }
 }
 
 /// <summary>Модель окна настроек: каждое свойство читает текущие настройки и сохраняет их сразу при изменении.</summary>
@@ -94,18 +165,23 @@ public sealed partial class SettingsViewModel : ObservableObject
 
     // ---- Списки для выпадающих меню
 
+    public IReadOnlyList<Option<string>> Languages { get; } =
+        new[] { Option<string>.Res(AppLanguage.Auto, Strings.Settings_Language_Auto) }
+            .Concat(AppLanguage.All.Select(c => new Option<string>(c, AppLanguage.NativeName(c))))
+            .ToList();
+
     public IReadOnlyList<Option<TrayClickAction>> TrayActions { get; } = new[]
     {
-        new Option<TrayClickAction>(TrayClickAction.ShowPanel, "Показать панель выбора"),
-        new Option<TrayClickAction>(TrayClickAction.MakeRegionScreenshot, "Скриншот области экрана"),
-        new Option<TrayClickAction>(TrayClickAction.RecordVideo, "Запись видео"),
-        new Option<TrayClickAction>(TrayClickAction.MakeScrollingCapture, "Скриншот с прокруткой"),
+        Option<TrayClickAction>.Res(TrayClickAction.ShowPanel, Strings.Settings_TrayAction_ShowPanel),
+        Option<TrayClickAction>.Res(TrayClickAction.MakeRegionScreenshot, Strings.Settings_TrayAction_RegionScreenshot),
+        Option<TrayClickAction>.Res(TrayClickAction.RecordVideo, Strings.Settings_TrayAction_RecordVideo),
+        Option<TrayClickAction>.Res(TrayClickAction.MakeScrollingCapture, Strings.Settings_TrayAction_ScrollingCapture),
     };
 
     public IReadOnlyList<Option<ActiveMonitorSource>> ActiveMonitorSources { get; } = new[]
     {
-        new Option<ActiveMonitorSource>(ActiveMonitorSource.ActiveWindow, "Монитор с активным окном"),
-        new Option<ActiveMonitorSource>(ActiveMonitorSource.Cursor, "Монитор под курсором мыши"),
+        Option<ActiveMonitorSource>.Res(ActiveMonitorSource.ActiveWindow, Strings.Settings_MonitorSource_ActiveWindow),
+        Option<ActiveMonitorSource>.Res(ActiveMonitorSource.Cursor, Strings.Settings_MonitorSource_Cursor),
     };
 
     public IReadOnlyList<Option<ScreenshotFileType>> FileTypes { get; } = new[]
@@ -118,18 +194,18 @@ public sealed partial class SettingsViewModel : ObservableObject
 
     public IReadOnlyList<Option<EditorDefaultElement>> EditorDefaults { get; } = new[]
     {
-        new Option<EditorDefaultElement>(EditorDefaultElement.None, "Перемещение рамки"),
-        new Option<EditorDefaultElement>(EditorDefaultElement.Arrow, "Стрелка"),
-        new Option<EditorDefaultElement>(EditorDefaultElement.LastUsed, "Запоминать последний выбор"),
+        Option<EditorDefaultElement>.Res(EditorDefaultElement.None, Strings.Settings_EditorDefault_None),
+        Option<EditorDefaultElement>.Res(EditorDefaultElement.Arrow, Strings.Editor_Tool_Arrow),
+        Option<EditorDefaultElement>.Res(EditorDefaultElement.LastUsed, Strings.Settings_EditorDefault_LastUsed),
     };
 
     public IReadOnlyList<Option<VideoQualityLevel>> VideoQualities { get; } = new[]
     {
-        new Option<VideoQualityLevel>(VideoQualityLevel.SD, "Низкое (SD/480p, 15 fps)"),
-        new Option<VideoQualityLevel>(VideoQualityLevel.HD, "Среднее (HD/720p, 25 fps)"),
-        new Option<VideoQualityLevel>(VideoQualityLevel.FullHD, "Высокое (FullHD/1080p, 30 fps)"),
-        new Option<VideoQualityLevel>(VideoQualityLevel.FullHD60fps, "Высокое+ (FullHD/1080p, 60 fps)"),
-        new Option<VideoQualityLevel>(VideoQualityLevel.UHD4K, "Максимальное (4K/2160p, 30 fps)"),
+        Option<VideoQualityLevel>.Res(VideoQualityLevel.SD, Strings.Settings_VideoQuality_SD),
+        Option<VideoQualityLevel>.Res(VideoQualityLevel.HD, Strings.Settings_VideoQuality_HD),
+        Option<VideoQualityLevel>.Res(VideoQualityLevel.FullHD, Strings.Settings_VideoQuality_FullHD),
+        Option<VideoQualityLevel>.Res(VideoQualityLevel.FullHD60fps, Strings.Settings_VideoQuality_FullHD60),
+        Option<VideoQualityLevel>.Res(VideoQualityLevel.UHD4K, Strings.Settings_VideoQuality_UHD4K),
     };
 
     // ---- Общие
@@ -147,13 +223,50 @@ public sealed partial class SettingsViewModel : ObservableObject
             catch (Exception ex)
             {
                 _logger.LogError(ex, "Не удалось изменить автозапуск");
-                _notify.Error("Не удалось изменить настройки автозапуска: " + ex.Message);
+                _notify.Error(Loc.Format(Strings.Notify_AutostartFailed, ex.Message));
                 Set(false, (s, v) => s.AutostartOn = v);
             }
         }
     }
 
     public bool SilentMode { get => S.SilentMode; set => Set(value, (s, v) => s.SilentMode = v); }
+
+    /// <summary>Язык интерфейса: "auto" или код из AppLanguage. Применяется сразу, без перезапуска.</summary>
+    public string Language
+    {
+        get => Loc.Normalize(S.Language);
+        set
+        {
+            Set(value, (s, v) => s.Language = v);
+            Loc.Apply(value);
+            FileNameDefaults.Apply(_store);
+            RefreshLanguage();
+        }
+    }
+
+    /// <summary>Перечитать подписи, собранные в модели: списки и строки, склеенные в коде.</summary>
+    private void RefreshLanguage()
+    {
+        foreach (var option in Languages) option.Refresh();
+        foreach (var option in TrayActions) option.Refresh();
+        foreach (var option in ActiveMonitorSources) option.Refresh();
+        foreach (var option in EditorDefaults) option.Refresh();
+        foreach (var option in VideoQualities) option.Refresh();
+        foreach (var option in MicrophoneDevices) option.Refresh();
+        foreach (var option in SystemAudioDevices) option.Refresh();
+        foreach (var option in CameraDevices) option.Refresh();
+        foreach (var row in EditorKeyRows) row.Refresh();
+        foreach (var row in ToolbarPanelItems) row.Refresh();
+        foreach (var row in ActionPanelItems) row.Refresh();
+        foreach (var row in FixedEditorKeys) row.Refresh();
+        OnPropertyChanged(nameof(LastUpdateCheckText));
+        OnPropertyChanged(nameof(TemplatePreview));
+        OnPropertyChanged(nameof(ShutterSoundDisplay));
+        OnPropertyChanged(nameof(RecordStartSoundDisplay));
+        OnPropertyChanged(nameof(RecordStopSoundDisplay));
+        OnPropertyChanged(nameof(ScreenshotFileNameTemplate));
+        OnPropertyChanged(nameof(VideoFileNameTemplate));
+    }
     public TrayClickAction TrayLeftClickAction { get => S.TrayLeftClickAction; set => Set(value, (s, v) => s.TrayLeftClickAction = v); }
 
     // ---- Обновления
@@ -161,8 +274,8 @@ public sealed partial class SettingsViewModel : ObservableObject
     public bool CheckForUpdates { get => S.CheckForUpdates; set => Set(value, (s, v) => s.CheckForUpdates = v); }
 
     public string LastUpdateCheckText => S.UpdateLastCheck is { } t
-        ? $"Последняя проверка: {t.ToLocalTime():dd.MM.yyyy HH:mm}. Установлена версия {UpdateService.CurrentVersion}."
-        : $"Обновления ещё не проверялись. Установлена версия {UpdateService.CurrentVersion}.";
+        ? Loc.Format(Strings.Settings_General_LastCheck, t.ToLocalTime().ToString("dd.MM.yyyy HH:mm"), UpdateService.CurrentVersion)
+        : Loc.Format(Strings.Settings_General_NeverChecked, UpdateService.CurrentVersion);
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(CanCheckUpdates))]
@@ -203,12 +316,12 @@ public sealed partial class SettingsViewModel : ObservableObject
         {
             WindowsKeyboardSettings.DisablePrintScreenForSnipping();
             _logger.LogInformation("Системный перехват PrtScr отключён");
-            _notify.Info("Перехват PrtScr «Ножницами» отключён. Если клавиша всё ещё открывает их, перезайдите в Windows.");
+            _notify.Info(Loc.Str(Strings.Notify_PrtScrDisabled));
         }
         catch (Exception ex)
         {
             _logger.LogError(ex, "Не удалось отключить перехват PrtScr");
-            _notify.Error("Не удалось изменить настройку Windows: " + ex.Message);
+            _notify.Error(Loc.Format(Strings.Notify_WindowsSettingFailed, ex.Message));
         }
         OnPropertyChanged(nameof(PrintScreenTakenBySystem));
     }
@@ -219,7 +332,7 @@ public sealed partial class SettingsViewModel : ObservableObject
         {
             if (EditorCommandFor(value) is { } editorCommand)
             {
-                _notify.Warning($"Сочетание {value} уже назначено в редакторе: «{EditorCommandInfo.Title(editorCommand)}».");
+                _notify.Warning(Loc.Format(Strings.Hotkey_TakenByEditor, value, EditorCommandInfo.Title(editorCommand)));
                 OnPropertyChanged(name);
                 return;
             }
@@ -230,7 +343,7 @@ public sealed partial class SettingsViewModel : ObservableObject
                                  probe.HotkeyDesktopScreenshot, probe.HotkeyVideoRecording, probe.HotkeyVideoPause };
             if (others.Contains(value))
             {
-                _notify.Warning($"Сочетание {value} уже используется другим действием.");
+                _notify.Warning(Loc.Format(Strings.Hotkey_TakenByOther, value));
                 OnPropertyChanged(name);
                 return;
             }
@@ -242,8 +355,8 @@ public sealed partial class SettingsViewModel : ObservableObject
 
     public IReadOnlyList<EditorKeyRow> EditorKeyRows { get; }
 
-    public IReadOnlyList<Option<string>> FixedEditorKeys { get; } =
-        EditorCommandInfo.FixedKeys.Select(k => new Option<string>(k.Action, k.Keys)).ToList();
+    public IReadOnlyList<FixedKeyRow> FixedEditorKeys { get; } =
+        EditorCommandInfo.FixedKeys.Select(k => new FixedKeyRow(k.ActionKey, k.Keys)).ToList();
 
     internal Hotkey GetEditorKey(EditorCommand command) => EditorKeys.Get(S, command);
 
@@ -265,13 +378,13 @@ public sealed partial class SettingsViewModel : ObservableObject
         if (!value.IsEmpty)
         {
             string? problem = null;
-            if (EditorKeys.IsReserved(value)) problem = "занято встроенным действием редактора (см. список ниже)";
-            else if (!EditorKeys.IsAssignable(value)) problem = "нельзя назначить";
-            else if (GlobalHotkeys().Contains(value)) problem = "уже назначено глобальному хоткею";
-            else if (EditorCommandFor(value, row.Command) is { } other) problem = $"уже назначено: «{EditorCommandInfo.Title(other)}»";
+            if (EditorKeys.IsReserved(value)) problem = Loc.Str(Strings.Hotkey_Problem_Reserved);
+            else if (!EditorKeys.IsAssignable(value)) problem = Loc.Str(Strings.Hotkey_Problem_NotAssignable);
+            else if (GlobalHotkeys().Contains(value)) problem = Loc.Str(Strings.Hotkey_Problem_GlobalHotkey);
+            else if (EditorCommandFor(value, row.Command) is { } other) problem = Loc.Format(Strings.Hotkey_Problem_Assigned, EditorCommandInfo.Title(other));
             if (problem is not null)
             {
-                _notify.Warning($"Сочетание {value} {problem}.");
+                _notify.Warning(Loc.Format(Strings.Hotkey_ProblemMessage, value, problem));
                 row.Refresh();
                 return;
             }
@@ -347,7 +460,7 @@ public sealed partial class SettingsViewModel : ObservableObject
         set
         {
             var error = FileNameTemplate.Validate(value);
-            TemplateError = error ?? "";
+            TemplateError = error is null ? "" : DescribeTemplateError(error.Value);
             if (error is null) Set(value, (s, v) => s.ScreenshotFileNameTemplate = v);
             else OnPropertyChanged();
         }
@@ -355,7 +468,13 @@ public sealed partial class SettingsViewModel : ObservableObject
 
     [ObservableProperty] private string _templateError = "";
 
-    public string TemplatePreview => FileNameTemplate.Resolve(S.ScreenshotFileNameTemplate, DateTime.Now, "Заголовок окна", 1)
+    private static string DescribeTemplateError(TemplateError error) => error.Problem switch
+    {
+        TemplateProblem.InvalidChar => Loc.Format(Strings.Template_InvalidChar, error.Character),
+        _ => Loc.Str(Strings.Template_Empty),
+    };
+
+    public string TemplatePreview => FileNameTemplate.Resolve(S.ScreenshotFileNameTemplate, DateTime.Now, Loc.Str(Strings.Settings_TemplatePreview_WindowTitle), 1)
                                      + (S.ScreenshotFileType == ScreenshotFileType.Jpeg ? ".jpg" : ".png");
 
     public ScreenshotFileType ScreenshotFileType
@@ -378,9 +497,9 @@ public sealed partial class SettingsViewModel : ObservableObject
     public string RecordStopSoundDisplay => Describe(S.SoundRecordStopPath);
 
     private static string Describe(string? path)
-        => string.IsNullOrWhiteSpace(path) ? "Встроенный звук"
+        => string.IsNullOrWhiteSpace(path) ? Loc.Str(Strings.Settings_Sound_BuiltIn)
            : File.Exists(path) ? Path.GetFileName(path)
-           : Path.GetFileName(path) + " (файл не найден)";
+           : Path.GetFileName(path) + Loc.Str(Strings.Settings_Sound_NotFound);
 
     private string GetSoundPath(string kind) => kind switch
     {
@@ -410,8 +529,8 @@ public sealed partial class SettingsViewModel : ObservableObject
     {
         var dlg = new OpenFileDialog
         {
-            Title = "Выберите звуковой файл",
-            Filter = "Звук WAV|*.wav",
+            Title = Loc.Str(Strings.Settings_Sound_DialogTitle),
+            Filter = Loc.Str(Strings.Settings_Sound_Filter),
             CheckFileExists = true,
         };
         var current = GetSoundPath(kind);
@@ -446,8 +565,13 @@ public sealed partial class SettingsViewModel : ObservableObject
 
     private static IReadOnlyList<Option<string>> BuildAudioList(bool input)
     {
-        var list = new List<Option<string>> { new(AppSettings.NoSound, input ? "Без микрофона" : "Без системного звука") };
-        list.Add(input ? new Option<string>(AppSettings.DefaultCommunications, "Микрофон по умолчанию") : new Option<string>(AppSettings.DefaultConsole, "Устройство вывода по умолчанию"));
+        var list = new List<Option<string>>
+        {
+            Option<string>.Res(AppSettings.NoSound, input ? Strings.Settings_Audio_NoMic : Strings.Settings_Audio_NoSystem),
+            input
+                ? Option<string>.Res(AppSettings.DefaultCommunications, Strings.Settings_Audio_DefaultMic)
+                : Option<string>.Res(AppSettings.DefaultConsole, Strings.Settings_Audio_DefaultOutput),
+        };
         foreach (var d in Kadr.Recording.AudioDevices.List(input)) list.Add(new Option<string>(d.Id, d.Name));
         return list;
     }
@@ -456,9 +580,9 @@ public sealed partial class SettingsViewModel : ObservableObject
 
     private static IReadOnlyList<Option<string>> BuildCameraList()
     {
-        var list = new List<Option<string>> { new(AppSettings.NoCamera, "Без камеры") };
+        var list = new List<Option<string>> { Option<string>.Res(AppSettings.NoCamera, Strings.Settings_Camera_None) };
         var cams = CameraCapture.List();
-        if (cams.Count > 0) list.Add(new Option<string>(AppSettings.DefaultCamera, "Камера по умолчанию"));
+        if (cams.Count > 0) list.Add(Option<string>.Res(AppSettings.DefaultCamera, Strings.Settings_Camera_Default));
         foreach (var c in cams) list.Add(new Option<string>(c.Id, c.Name));
         return list;
     }
@@ -506,14 +630,14 @@ public sealed partial class SettingsViewModel : ObservableObject
     [RelayCommand]
     private void BrowseScreenshotsFolder()
     {
-        var dlg = new OpenFolderDialog { Title = "Куда сохранять скриншоты", InitialDirectory = ScreenshotsPath };
+        var dlg = new OpenFolderDialog { Title = Loc.Str(Strings.Settings_Shots_SaveHeader), InitialDirectory = ScreenshotsPath };
         if (dlg.ShowDialog() == true) ScreenshotsPath = dlg.FolderName;
     }
 
     [RelayCommand]
     private void BrowseVideoFolder()
     {
-        var dlg = new OpenFolderDialog { Title = "Куда сохранять видео", InitialDirectory = VideoSavePath };
+        var dlg = new OpenFolderDialog { Title = Loc.Str(Strings.Settings_Video_SaveHeader), InitialDirectory = VideoSavePath };
         if (dlg.ShowDialog() == true) VideoSavePath = dlg.FolderName;
     }
 

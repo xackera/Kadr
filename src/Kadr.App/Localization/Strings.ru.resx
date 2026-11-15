@@ -1,0 +1,895 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="App_StartFailed" xml:space="preserve">
+    <value>Не удалось запустить Kadr: {0}</value>
+  </data>
+  <data name="Camera_Busy" xml:space="preserve">
+    <value>Камера используется другой программой</value>
+  </data>
+  <data name="Camera_Disabled" xml:space="preserve">
+    <value>Камера отключена</value>
+  </data>
+  <data name="Camera_Failed" xml:space="preserve">
+    <value>Ошибка подключения к камере</value>
+  </data>
+  <data name="Camera_Status" xml:space="preserve">
+    <value>Камера…</value>
+  </data>
+  <data name="Dialog_SaveScreenshot" xml:space="preserve">
+    <value>Сохранить скриншот</value>
+  </data>
+  <data name="Editor_Action_Close" xml:space="preserve">
+    <value>Закрыть (Esc)</value>
+  </data>
+  <data name="Editor_Action_Copy" xml:space="preserve">
+    <value>Копировать в буфер обмена (Ctrl+C, Ctrl+Insert)</value>
+    <comment>Имена клавиш не переводятся</comment>
+  </data>
+  <data name="Editor_Action_Done" xml:space="preserve">
+    <value>Готово: сохранить по настройкам (Enter)</value>
+  </data>
+  <data name="Editor_Action_Ocr" xml:space="preserve">
+    <value>Распознать текст</value>
+  </data>
+  <data name="Editor_Action_Print" xml:space="preserve">
+    <value>Распечатать на принтере (Ctrl+P)</value>
+  </data>
+  <data name="Editor_Action_Save" xml:space="preserve">
+    <value>Сохранить на диск (Ctrl+S)</value>
+  </data>
+  <data name="Editor_Fixed_Close" xml:space="preserve">
+    <value>Закрыть без сохранения</value>
+  </data>
+  <data name="Editor_Fixed_Copy" xml:space="preserve">
+    <value>Копировать в буфер обмена</value>
+  </data>
+  <data name="Editor_Fixed_Delete" xml:space="preserve">
+    <value>Удалить выбранный объект</value>
+  </data>
+  <data name="Editor_Fixed_Done" xml:space="preserve">
+    <value>Готово: сохранить или скопировать по настройкам</value>
+  </data>
+  <data name="Editor_Fixed_MoveRegion" xml:space="preserve">
+    <value>Сдвинуть область на пиксель</value>
+  </data>
+  <data name="Editor_Fixed_ResizeRegion" xml:space="preserve">
+    <value>Изменить размер области на пиксель</value>
+  </data>
+  <data name="Editor_Fixed_Save" xml:space="preserve">
+    <value>Сохранить в файл</value>
+  </data>
+  <data name="Editor_Fixed_SelectAll" xml:space="preserve">
+    <value>Выделить весь экран</value>
+  </data>
+  <data name="Editor_Fixed_Undo" xml:space="preserve">
+    <value>Отменить / повторить</value>
+  </data>
+  <data name="Editor_Hint_Invert" xml:space="preserve">
+    <value>. Меняет цвета снимка в области на противоположные.</value>
+  </data>
+  <data name="Editor_Hint_ShiftCircle" xml:space="preserve">
+    <value>. Удерживайте Shift для рисования круга.</value>
+  </data>
+  <data name="Editor_Hint_ShiftSquare" xml:space="preserve">
+    <value>. Удерживайте Shift для рисования квадрата.</value>
+  </data>
+  <data name="Editor_Hint_ShiftStraight" xml:space="preserve">
+    <value>. Удерживайте Shift для рисования по горизонтали или вертикали.</value>
+  </data>
+  <data name="Editor_Hint_ThicknessKeys" xml:space="preserve">
+    <value>, клавиши {0} и {1}</value>
+    <comment>Продолжение подсказки о толщине линии</comment>
+  </data>
+  <data name="Editor_Hint_ThicknessWithKeys" xml:space="preserve">
+    <value>Толщина линии (колесико мыши{0})</value>
+    <comment>{0} — перечисление клавиш или пусто</comment>
+  </data>
+  <data name="Editor_Keys_Arrows" xml:space="preserve">
+    <value>Стрелки</value>
+  </data>
+  <data name="Editor_Keys_MouseWheel" xml:space="preserve">
+    <value>Колесо мыши</value>
+  </data>
+  <data name="Editor_Keys_ShiftArrows" xml:space="preserve">
+    <value>Shift+стрелки</value>
+  </data>
+  <data name="Editor_Panel_Color" xml:space="preserve">
+    <value>Цвет</value>
+  </data>
+  <data name="Editor_Panel_Copy" xml:space="preserve">
+    <value>Копировать</value>
+  </data>
+  <data name="Editor_Panel_Print" xml:space="preserve">
+    <value>Печать</value>
+  </data>
+  <data name="Editor_Panel_Save" xml:space="preserve">
+    <value>Сохранить</value>
+  </data>
+  <data name="Editor_Panel_Undo" xml:space="preserve">
+    <value>Отмена и повтор</value>
+  </data>
+  <data name="Editor_Tool_Arrow" xml:space="preserve">
+    <value>Стрелка</value>
+  </data>
+  <data name="Editor_Tool_Blur" xml:space="preserve">
+    <value>Размытие</value>
+  </data>
+  <data name="Editor_Tool_FilledRectangle" xml:space="preserve">
+    <value>Прямоугольник с заливкой</value>
+  </data>
+  <data name="Editor_Tool_Invert" xml:space="preserve">
+    <value>Инвертор</value>
+  </data>
+  <data name="Editor_Tool_Line" xml:space="preserve">
+    <value>Линия</value>
+  </data>
+  <data name="Editor_Tool_Marker" xml:space="preserve">
+    <value>Маркер</value>
+  </data>
+  <data name="Editor_Tool_Number" xml:space="preserve">
+    <value>Числовая метка</value>
+  </data>
+  <data name="Editor_Tool_Oval" xml:space="preserve">
+    <value>Овал</value>
+  </data>
+  <data name="Editor_Tool_Pensil" xml:space="preserve">
+    <value>Карандаш</value>
+  </data>
+  <data name="Editor_Tool_Rectangle" xml:space="preserve">
+    <value>Прямоугольник</value>
+  </data>
+  <data name="Editor_Tool_Text" xml:space="preserve">
+    <value>Текст</value>
+  </data>
+  <data name="Editor_Tool_ThicknessDown" xml:space="preserve">
+    <value>Уменьшить толщину линии</value>
+  </data>
+  <data name="Editor_Tool_ThicknessUp" xml:space="preserve">
+    <value>Увеличить толщину линии</value>
+  </data>
+  <data name="Editor_Toolbar_Color" xml:space="preserve">
+    <value>Выбрать цвет</value>
+  </data>
+  <data name="Editor_Toolbar_CustomColor" xml:space="preserve">
+    <value>Свой цвет</value>
+  </data>
+  <data name="Editor_Toolbar_Thickness" xml:space="preserve">
+    <value>Толщина линии</value>
+  </data>
+  <data name="Editor_Toolbar_Undo" xml:space="preserve">
+    <value>Отменить действие (Ctrl+Z). Для повтора нажмите Ctrl+Y.</value>
+  </data>
+  <data name="FileName_ScreenshotPrefix" xml:space="preserve">
+    <value>Скриншот</value>
+    <comment>Начало имени файла по умолчанию: Скриншот-20261114-183000</comment>
+  </data>
+  <data name="FileName_VideoPrefix" xml:space="preserve">
+    <value>Видео</value>
+    <comment>Начало имени файла по умолчанию: Видео-20261114-183000</comment>
+  </data>
+  <data name="Hotkey_Clear" xml:space="preserve">
+    <value>Очистить</value>
+  </data>
+  <data name="Hotkey_Invalid" xml:space="preserve">
+    <value>Недопустимое сочетание</value>
+  </data>
+  <data name="Hotkey_NotSet" xml:space="preserve">
+    <value>Сочетание клавиш не задано</value>
+  </data>
+  <data name="Hotkey_ProblemMessage" xml:space="preserve">
+    <value>Сочетание {0} {1}.</value>
+  </data>
+  <data name="Hotkey_Problem_Assigned" xml:space="preserve">
+    <value>уже назначено: «{0}»</value>
+  </data>
+  <data name="Hotkey_Problem_GlobalHotkey" xml:space="preserve">
+    <value>уже назначено глобальному хоткею</value>
+  </data>
+  <data name="Hotkey_Problem_NotAssignable" xml:space="preserve">
+    <value>нельзя назначить</value>
+  </data>
+  <data name="Hotkey_Problem_Reserved" xml:space="preserve">
+    <value>занято встроенным действием редактора (см. список ниже)</value>
+  </data>
+  <data name="Hotkey_Prompt" xml:space="preserve">
+    <value>Введите сочетание клавиш</value>
+  </data>
+  <data name="Hotkey_TakenByEditor" xml:space="preserve">
+    <value>Сочетание {0} уже назначено в редакторе: «{1}».</value>
+  </data>
+  <data name="Hotkey_TakenByOther" xml:space="preserve">
+    <value>Сочетание {0} уже используется другим действием.</value>
+  </data>
+  <data name="Hotkey_TakenBySystem" xml:space="preserve">
+    <value>Сочетание {0} занято другой программой. Нажмите, чтобы выбрать другое.</value>
+  </data>
+  <data name="Notify_AutostartFailed" xml:space="preserve">
+    <value>Не удалось изменить настройки автозапуска: {0}</value>
+  </data>
+  <data name="Notify_BlackShot" xml:space="preserve">
+    <value>Снимок полностью чёрный: содержимое защищено от захвата.</value>
+  </data>
+  <data name="Notify_CameraFailed" xml:space="preserve">
+    <value>Ошибка подключения к камере: {0}</value>
+  </data>
+  <data name="Notify_CaptureUnsupported" xml:space="preserve">
+    <value>Захват экрана не поддерживается: нужна Windows 10 2004 или новее.</value>
+  </data>
+  <data name="Notify_DiskFullBeforeRecording" xml:space="preserve">
+    <value>На диске {0} закончилось место ({1} МБ). Запись не начата.</value>
+  </data>
+  <data name="Notify_DiskRunningOut" xml:space="preserve">
+    <value>На диске {0} заканчивается место ({1} МБ). Рекомендуем завершить запись.</value>
+  </data>
+  <data name="Notify_EncoderFailed" xml:space="preserve">
+    <value>Кодировщик видео не справился. Попробуйте более низкое качество записи.</value>
+  </data>
+  <data name="Notify_FolderUnavailableScreenshot" xml:space="preserve">
+    <value>Папка {0} недоступна. Скриншот сохранён на Рабочий стол.</value>
+  </data>
+  <data name="Notify_FolderUnavailableVideo" xml:space="preserve">
+    <value>Папка {0} недоступна. Видео будет сохранено на Рабочий стол.</value>
+  </data>
+  <data name="Notify_MicrophoneDenied" xml:space="preserve">
+    <value>Доступ к микрофону запрещён в настройках Windows. Нажмите, чтобы открыть настройки.</value>
+  </data>
+  <data name="Notify_OcrCopied" xml:space="preserve">
+    <value>Распознанный текст помещён в буфер обмена.</value>
+  </data>
+  <data name="Notify_OcrFailed" xml:space="preserve">
+    <value>Не удалось распознать текст: {0}</value>
+  </data>
+  <data name="Notify_OcrNoLanguages" xml:space="preserve">
+    <value>В Windows не установлены языки распознавания текста. Добавьте язык в Параметрах Windows.</value>
+  </data>
+  <data name="Notify_OcrNoText" xml:space="preserve">
+    <value>Текст на изображении не найден.</value>
+  </data>
+  <data name="Notify_PrtScrDisabled" xml:space="preserve">
+    <value>Перехват PrtScr «Ножницами» отключён. Если клавиша всё ещё открывает их, перезайдите в Windows.</value>
+  </data>
+  <data name="Notify_RecordingGenericError" xml:space="preserve">
+    <value>Ошибка записи видео.</value>
+  </data>
+  <data name="Notify_RecordingStartFailed" xml:space="preserve">
+    <value>Не удалось начать запись видео: {0}</value>
+  </data>
+  <data name="Notify_RecordingStopFailed" xml:space="preserve">
+    <value>Не удалось остановить запись: {0}</value>
+  </data>
+  <data name="Notify_RecordingStoppedDiskFull" xml:space="preserve">
+    <value>Запись остановлена: на диске закончилось место.</value>
+  </data>
+  <data name="Notify_RegionUnknown" xml:space="preserve">
+    <value>Не удалось определить область захвата.</value>
+  </data>
+  <data name="Notify_ScreenshotCopied" xml:space="preserve">
+    <value>Скриншот скопирован в буфер обмена.</value>
+  </data>
+  <data name="Notify_ScreenshotCopyFailed" xml:space="preserve">
+    <value>Не удалось скопировать скриншот в буфер обмена. Проверьте, не блокирует ли антивирус.</value>
+  </data>
+  <data name="Notify_ScreenshotFailed" xml:space="preserve">
+    <value>Не удалось сделать скриншот: {0}</value>
+  </data>
+  <data name="Notify_ScreenshotSaved" xml:space="preserve">
+    <value>Скриншот сохранён. Нажмите, чтобы открыть папку.</value>
+  </data>
+  <data name="Notify_ScrollFailed" xml:space="preserve">
+    <value>Не удалось сделать скриншот с прокруткой: {0}</value>
+  </data>
+  <data name="Notify_ScrollMaxHeight" xml:space="preserve">
+    <value>Достигнута максимальная высота скриншота. Создание скриншота завершено.</value>
+  </data>
+  <data name="Notify_ScrollRegionTooSmall" xml:space="preserve">
+    <value>Область для прокрутки слишком мала.</value>
+  </data>
+  <data name="Notify_UpToDate" xml:space="preserve">
+    <value>Установлена последняя версия Kadr {0}.</value>
+  </data>
+  <data name="Notify_UpdateAvailable" xml:space="preserve">
+    <value>Доступна новая версия Kadr {0}. Нажмите, чтобы посмотреть.</value>
+  </data>
+  <data name="Notify_UpdateCheckFailed" xml:space="preserve">
+    <value>Не удалось проверить обновления: {0}</value>
+  </data>
+  <data name="Notify_VideoRegionTooSmall" xml:space="preserve">
+    <value>Слишком маленькая область для записи.</value>
+  </data>
+  <data name="Notify_VideoSaved" xml:space="preserve">
+    <value>Видео сохранено. Нажмите, чтобы открыть папку.</value>
+  </data>
+  <data name="Notify_WindowsSettingFailed" xml:space="preserve">
+    <value>Не удалось изменить настройку Windows: {0}</value>
+  </data>
+  <data name="Overlay_Hint" xml:space="preserve">
+    <value>Выделите область</value>
+  </data>
+  <data name="Overlay_Hint_Screenshot" xml:space="preserve">
+    <value>Выделите область или щёлкните, чтобы взять весь экран</value>
+  </data>
+  <data name="Overlay_Hint_Scroll" xml:space="preserve">
+    <value>Выделите область для прокрутки или щёлкните для всего экрана</value>
+  </data>
+  <data name="Overlay_Hint_Video" xml:space="preserve">
+    <value>Выделите область для записи или щёлкните для всего экрана</value>
+  </data>
+  <data name="Progress_PausingRecording" xml:space="preserve">
+    <value>Пауза записи</value>
+  </data>
+  <data name="Progress_Recording" xml:space="preserve">
+    <value>Запись видео</value>
+  </data>
+  <data name="Progress_StoppingRecording" xml:space="preserve">
+    <value>Остановка записи</value>
+  </data>
+  <data name="Scroll_Copy" xml:space="preserve">
+    <value>Копировать в буфер обмена (Ctrl+C)</value>
+  </data>
+  <data name="Scroll_KeepPointerInside" xml:space="preserve">
+    <value>Для автопрокрутки держите курсор внутри области</value>
+  </data>
+  <data name="Scroll_PageEnd" xml:space="preserve">
+    <value>Конец страницы. Выберите действие на панели.</value>
+  </data>
+  <data name="Scroll_Start" xml:space="preserve">
+    <value>Начать захват</value>
+  </data>
+  <data name="Scroll_StartHint" xml:space="preserve">
+    <value>Начать захват скриншота с прокруткой (Enter)</value>
+  </data>
+  <data name="Settings_About_FilesHeader" xml:space="preserve">
+    <value>Файлы программы</value>
+  </data>
+  <data name="Settings_About_License" xml:space="preserve">
+    <value>© Mike Alimov. Kadr распространяется по лицензии PolyForm Noncommercial 1.0.0: только для некоммерческого использования, без гарантий. Сторонние библиотеки: CommunityToolkit.Mvvm, H.NotifyIcon, Microsoft.Extensions, NAudio, Vortice.Windows (MIT), NLog (BSD-3-Clause). Кодеки, OCR и захват экрана предоставляет Windows.</value>
+  </data>
+  <data name="Settings_About_LicenseHeader" xml:space="preserve">
+    <value>Лицензия</value>
+  </data>
+  <data name="Settings_About_OpenData" xml:space="preserve">
+    <value>Открыть папку данных</value>
+  </data>
+  <data name="Settings_About_OpenLogs" xml:space="preserve">
+    <value>Открыть папку логов</value>
+  </data>
+  <data name="Settings_About_Requirements" xml:space="preserve">
+    <value>Windows 10 (сборка 19041 и новее) и Windows 11, .NET 8.</value>
+  </data>
+  <data name="Settings_About_Tagline" xml:space="preserve">
+    <value>Скриншоты и запись экрана. Бесплатно, для личного использования.</value>
+  </data>
+  <data name="Settings_Audio_DefaultMic" xml:space="preserve">
+    <value>Микрофон по умолчанию</value>
+  </data>
+  <data name="Settings_Audio_DefaultOutput" xml:space="preserve">
+    <value>Устройство вывода по умолчанию</value>
+  </data>
+  <data name="Settings_Audio_NoMic" xml:space="preserve">
+    <value>Без микрофона</value>
+  </data>
+  <data name="Settings_Audio_NoSystem" xml:space="preserve">
+    <value>Без системного звука</value>
+  </data>
+  <data name="Settings_Camera_Default" xml:space="preserve">
+    <value>Камера по умолчанию</value>
+  </data>
+  <data name="Settings_Camera_None" xml:space="preserve">
+    <value>Без камеры</value>
+  </data>
+  <data name="Settings_Common_Browse" xml:space="preserve">
+    <value>Обзор…</value>
+  </data>
+  <data name="Settings_Common_FileName" xml:space="preserve">
+    <value>Имя файла</value>
+  </data>
+  <data name="Settings_Common_Folder" xml:space="preserve">
+    <value>Папка</value>
+  </data>
+  <data name="Settings_Common_Listen" xml:space="preserve">
+    <value>Прослушать</value>
+  </data>
+  <data name="Settings_Common_Other" xml:space="preserve">
+    <value>Прочее</value>
+  </data>
+  <data name="Settings_Common_Reset" xml:space="preserve">
+    <value>Сбросить</value>
+  </data>
+  <data name="Settings_Common_ResetShort" xml:space="preserve">
+    <value>Сброс</value>
+  </data>
+  <data name="Settings_Common_ShowCursor" xml:space="preserve">
+    <value>Показывать курсор мыши</value>
+  </data>
+  <data name="Settings_EditorDefault_LastUsed" xml:space="preserve">
+    <value>Запоминать последний выбор</value>
+  </data>
+  <data name="Settings_EditorDefault_None" xml:space="preserve">
+    <value>Перемещение рамки</value>
+  </data>
+  <data name="Settings_General_Autostart" xml:space="preserve">
+    <value>Запускать программу при старте Windows</value>
+  </data>
+  <data name="Settings_General_CheckDaily" xml:space="preserve">
+    <value>Проверять обновления раз в день</value>
+  </data>
+  <data name="Settings_General_CheckNow" xml:space="preserve">
+    <value>Проверить сейчас</value>
+  </data>
+  <data name="Settings_General_Header" xml:space="preserve">
+    <value>Общие настройки</value>
+  </data>
+  <data name="Settings_General_Language" xml:space="preserve">
+    <value>Язык интерфейса</value>
+  </data>
+  <data name="Settings_General_LastCheck" xml:space="preserve">
+    <value>Последняя проверка: {0}. Установлена версия {1}.</value>
+    <comment>{0} — дата и время, {1} — версия</comment>
+  </data>
+  <data name="Settings_General_NeverChecked" xml:space="preserve">
+    <value>Обновления ещё не проверялись. Установлена версия {0}.</value>
+    <comment>{0} — версия</comment>
+  </data>
+  <data name="Settings_General_SilentMode" xml:space="preserve">
+    <value>Тихий режим работы программы</value>
+  </data>
+  <data name="Settings_General_SilentMode_Hint" xml:space="preserve">
+    <value>Отключает звук, уведомления об успешных действиях, окна прогресса и вызов двумя кнопками мыши.</value>
+  </data>
+  <data name="Settings_General_TrayClick" xml:space="preserve">
+    <value>Действие по клику в трее</value>
+  </data>
+  <data name="Settings_General_Updates" xml:space="preserve">
+    <value>Обновления</value>
+  </data>
+  <data name="Settings_General_Updates_Hint" xml:space="preserve">
+    <value>Kadr обращается к GitHub, где выкладываются новые версии; передаётся только IP-адрес. Без галочки программа в сеть не ходит — проверить можно вручную.</value>
+  </data>
+  <data name="Settings_Hotkeys_DesktopScreenshot" xml:space="preserve">
+    <value>Скриншот рабочего стола</value>
+  </data>
+  <data name="Settings_Hotkeys_DisablePrtScr" xml:space="preserve">
+    <value>Отключить перехват PrtScr</value>
+  </data>
+  <data name="Settings_Hotkeys_EditorHeader" xml:space="preserve">
+    <value>Редактор скриншотов</value>
+  </data>
+  <data name="Settings_Hotkeys_EditorHint" xml:space="preserve">
+    <value>Работают, пока открыт редактор. Модификаторы не обязательны — хватит одной клавиши. Клавиши + и − на цифровом блоке всегда меняют толщину линии.</value>
+  </data>
+  <data name="Settings_Hotkeys_FixedHeader" xml:space="preserve">
+    <value>Встроенные клавиши редактора</value>
+  </data>
+  <data name="Settings_Hotkeys_FixedHint" xml:space="preserve">
+    <value>Копирование, сохранение, печать и отмена не работают и по клавишам, если их кнопки скрыты на вкладке «Скриншоты».</value>
+  </data>
+  <data name="Settings_Hotkeys_HiddenTooltip" xml:space="preserve">
+    <value>Скрыто в настройках панелей редактора (вкладка «Скриншоты»)</value>
+  </data>
+  <data name="Settings_Hotkeys_Hint" xml:space="preserve">
+    <value>Kadr перехватывает клавиши раньше других программ, поэтому занятые сочетания вроде PrtScr тоже работают. В тихом режиме вызов кнопками мыши отключён.</value>
+  </data>
+  <data name="Settings_Hotkeys_MonitorScreenshot" xml:space="preserve">
+    <value>Скриншот активного монитора</value>
+  </data>
+  <data name="Settings_Hotkeys_MouseScreenshot" xml:space="preserve">
+    <value>Две кнопки мыши одновременно для скриншота</value>
+  </data>
+  <data name="Settings_Hotkeys_MouseVideo" xml:space="preserve">
+    <value>Ctrl + Shift + две кнопки мыши одновременно для видео</value>
+  </data>
+  <data name="Settings_Hotkeys_PrtScrWarning" xml:space="preserve">
+    <value>В Windows клавиша PrtScr назначена на «Ножницы». Kadr забирает её себе, но можно отключить системный перехват совсем.</value>
+  </data>
+  <data name="Settings_Hotkeys_RegionScreenshot" xml:space="preserve">
+    <value>Скриншот области экрана</value>
+  </data>
+  <data name="Settings_Hotkeys_ResetEditorKeys" xml:space="preserve">
+    <value>Вернуть клавиши редактора по умолчанию</value>
+  </data>
+  <data name="Settings_Hotkeys_VideoPause" xml:space="preserve">
+    <value>Пауза видео</value>
+  </data>
+  <data name="Settings_Hotkeys_VideoToggle" xml:space="preserve">
+    <value>Запись/Стоп видео</value>
+  </data>
+  <data name="Settings_Hotkeys_WindowScreenshot" xml:space="preserve">
+    <value>Скриншот активного окна</value>
+  </data>
+  <data name="Settings_Language_Auto" xml:space="preserve">
+    <value>Как в системе</value>
+  </data>
+  <data name="Settings_MonitorSource_ActiveWindow" xml:space="preserve">
+    <value>Монитор с активным окном</value>
+  </data>
+  <data name="Settings_MonitorSource_Cursor" xml:space="preserve">
+    <value>Монитор под курсором мыши</value>
+  </data>
+  <data name="Settings_Shots_ActionPanel" xml:space="preserve">
+    <value>Панель действий</value>
+  </data>
+  <data name="Settings_Shots_ActiveMonitorSource" xml:space="preserve">
+    <value>Скриншот активного монитора снимает</value>
+  </data>
+  <data name="Settings_Shots_AlwaysEditor" xml:space="preserve">
+    <value>Всегда активировать редактор</value>
+  </data>
+  <data name="Settings_Shots_CopyToClipboard" xml:space="preserve">
+    <value>Копировать скриншот в буфер обмена</value>
+  </data>
+  <data name="Settings_Shots_DefaultElement" xml:space="preserve">
+    <value>Элемент редактора по умолчанию</value>
+  </data>
+  <data name="Settings_Shots_Dim" xml:space="preserve">
+    <value>Затемнение экрана вокруг области</value>
+  </data>
+  <data name="Settings_Shots_EditorHeader" xml:space="preserve">
+    <value>Редактор</value>
+  </data>
+  <data name="Settings_Shots_FormatHeader" xml:space="preserve">
+    <value>Формат и качество</value>
+  </data>
+  <data name="Settings_Shots_JpegQuality" xml:space="preserve">
+    <value>Качество JPEG</value>
+  </data>
+  <data name="Settings_Shots_OpenAfterSave" xml:space="preserve">
+    <value>Открывать файл после сохранения</value>
+  </data>
+  <data name="Settings_Shots_PanelsHeader" xml:space="preserve">
+    <value>Панели редактора</value>
+  </data>
+  <data name="Settings_Shots_PanelsHint" xml:space="preserve">
+    <value>Снимите галочку, чтобы убрать кнопку с панели. Скрытая команда отключается полностью — её клавиша тоже не работает. «Готово» и «Закрыть» есть всегда.</value>
+  </data>
+  <data name="Settings_Shots_PlaySound" xml:space="preserve">
+    <value>Проигрывать звук</value>
+  </data>
+  <data name="Settings_Shots_RememberRegion" xml:space="preserve">
+    <value>Запоминать выделенную область</value>
+  </data>
+  <data name="Settings_Shots_SaveAs" xml:space="preserve">
+    <value>Сохранять в формате</value>
+  </data>
+  <data name="Settings_Shots_SaveHeader" xml:space="preserve">
+    <value>Куда сохранять скриншоты</value>
+  </data>
+  <data name="Settings_Shots_SaveToFile" xml:space="preserve">
+    <value>Сохранять скриншот на компьютер</value>
+  </data>
+  <data name="Settings_Shots_Shadows" xml:space="preserve">
+    <value>Рисовать тени объектов</value>
+  </data>
+  <data name="Settings_Shots_ShowAll" xml:space="preserve">
+    <value>Показать все кнопки</value>
+  </data>
+  <data name="Settings_Shots_ShutterSound" xml:space="preserve">
+    <value>Звук затвора</value>
+  </data>
+  <data name="Settings_Shots_TemplateHint" xml:space="preserve">
+    <value>Подстановки: {YYYY} {MM} {DD} {hh} {mm} {ss}, {w} заголовок окна, {n} {nn} {nnn} порядковый номер.</value>
+    <comment>Фигурные скобки — часть формата имени файла, их не переводим</comment>
+  </data>
+  <data name="Settings_Shots_Toolbar" xml:space="preserve">
+    <value>Панель инструментов</value>
+  </data>
+  <data name="Settings_Sound_BuiltIn" xml:space="preserve">
+    <value>Встроенный звук</value>
+  </data>
+  <data name="Settings_Sound_DialogTitle" xml:space="preserve">
+    <value>Выберите звуковой файл</value>
+  </data>
+  <data name="Settings_Sound_Filter" xml:space="preserve">
+    <value>Звук WAV|*.wav</value>
+    <comment>Формат фильтра диалога: подпись|маска, вертикальную черту и маску не трогаем</comment>
+  </data>
+  <data name="Settings_Sound_NotFound" xml:space="preserve">
+    <value> (файл не найден)</value>
+  </data>
+  <data name="Settings_Tab_About" xml:space="preserve">
+    <value>О программе</value>
+    <comment>Вкладка настроек</comment>
+  </data>
+  <data name="Settings_Tab_General" xml:space="preserve">
+    <value>Общие</value>
+    <comment>Вкладка настроек</comment>
+  </data>
+  <data name="Settings_Tab_Hotkeys" xml:space="preserve">
+    <value>Горячие клавиши</value>
+    <comment>Вкладка настроек</comment>
+  </data>
+  <data name="Settings_Tab_Screenshots" xml:space="preserve">
+    <value>Скриншоты</value>
+    <comment>Вкладка настроек</comment>
+  </data>
+  <data name="Settings_Tab_Video" xml:space="preserve">
+    <value>Видео</value>
+    <comment>Вкладка настроек</comment>
+  </data>
+  <data name="Settings_TemplatePreview_WindowTitle" xml:space="preserve">
+    <value>Заголовок окна</value>
+  </data>
+  <data name="Settings_TrayAction_RecordVideo" xml:space="preserve">
+    <value>Запись видео</value>
+  </data>
+  <data name="Settings_TrayAction_RegionScreenshot" xml:space="preserve">
+    <value>Скриншот области экрана</value>
+  </data>
+  <data name="Settings_TrayAction_ScrollingCapture" xml:space="preserve">
+    <value>Скриншот с прокруткой</value>
+  </data>
+  <data name="Settings_TrayAction_ShowPanel" xml:space="preserve">
+    <value>Показать панель выбора</value>
+  </data>
+  <data name="Settings_VideoQuality_FullHD" xml:space="preserve">
+    <value>Высокое (FullHD/1080p, 30 fps)</value>
+  </data>
+  <data name="Settings_VideoQuality_FullHD60" xml:space="preserve">
+    <value>Высокое+ (FullHD/1080p, 60 fps)</value>
+  </data>
+  <data name="Settings_VideoQuality_HD" xml:space="preserve">
+    <value>Среднее (HD/720p, 25 fps)</value>
+  </data>
+  <data name="Settings_VideoQuality_SD" xml:space="preserve">
+    <value>Низкое (SD/480p, 15 fps)</value>
+  </data>
+  <data name="Settings_VideoQuality_UHD4K" xml:space="preserve">
+    <value>Максимальное (4K/2160p, 30 fps)</value>
+  </data>
+  <data name="Settings_Video_AudioHeader" xml:space="preserve">
+    <value>Источники звука</value>
+  </data>
+  <data name="Settings_Video_Camera" xml:space="preserve">
+    <value>Веб-камера</value>
+  </data>
+  <data name="Settings_Video_CameraHint" xml:space="preserve">
+    <value>Окно камеры можно перетаскивать внутри области, менять размер за правый нижний угол; двойной клик меняет форму.</value>
+  </data>
+  <data name="Settings_Video_HighlightClicks" xml:space="preserve">
+    <value>Показывать подсветку кликов мыши</value>
+  </data>
+  <data name="Settings_Video_HighlightPointer" xml:space="preserve">
+    <value>Показывать подсветку курсора мыши</value>
+  </data>
+  <data name="Settings_Video_MaxDuration" xml:space="preserve">
+    <value>Максимальная длительность, минут</value>
+  </data>
+  <data name="Settings_Video_Microphone" xml:space="preserve">
+    <value>Микрофон</value>
+  </data>
+  <data name="Settings_Video_QualityHeader" xml:space="preserve">
+    <value>Качество записи</value>
+  </data>
+  <data name="Settings_Video_SaveHeader" xml:space="preserve">
+    <value>Куда сохранять видео</value>
+  </data>
+  <data name="Settings_Video_ShowControlPanel" xml:space="preserve">
+    <value>Показывать панель управления во время записи</value>
+  </data>
+  <data name="Settings_Video_StartImmediately" xml:space="preserve">
+    <value>Начинать запись сразу после выделения области</value>
+  </data>
+  <data name="Settings_Video_StartSound" xml:space="preserve">
+    <value>Звук начала записи</value>
+  </data>
+  <data name="Settings_Video_StopSound" xml:space="preserve">
+    <value>Звук конца записи</value>
+  </data>
+  <data name="Settings_Video_SystemAudio" xml:space="preserve">
+    <value>Системный звук</value>
+  </data>
+  <data name="Template_Empty" xml:space="preserve">
+    <value>Пустой шаблон</value>
+  </data>
+  <data name="Template_InvalidChar" xml:space="preserve">
+    <value>Шаблон содержит недопустимый символ «{0}»</value>
+  </data>
+  <data name="Tray_Menu_About" xml:space="preserve">
+    <value>О программе</value>
+  </data>
+  <data name="Tray_Menu_CheckUpdates" xml:space="preserve">
+    <value>Проверить обновления</value>
+  </data>
+  <data name="Tray_Menu_Exit" xml:space="preserve">
+    <value>Выход</value>
+  </data>
+  <data name="Tray_Menu_InstallVersion" xml:space="preserve">
+    <value>Установить версию {0}</value>
+  </data>
+  <data name="Tray_Menu_Settings" xml:space="preserve">
+    <value>Настройки</value>
+  </data>
+  <data name="Tray_Menu_SilentMode" xml:space="preserve">
+    <value>Тихий режим</value>
+  </data>
+  <data name="Tray_Panel_Screenshot" xml:space="preserve">
+    <value>Сделать скриншот</value>
+  </data>
+  <data name="Tray_Panel_Video" xml:space="preserve">
+    <value>Записать видео</value>
+  </data>
+  <data name="Update_Button_Cancel" xml:space="preserve">
+    <value>Отмена</value>
+  </data>
+  <data name="Update_Button_Downloading" xml:space="preserve">
+    <value>Загрузка…</value>
+  </data>
+  <data name="Update_Button_Install" xml:space="preserve">
+    <value>Установить</value>
+  </data>
+  <data name="Update_Button_Later" xml:space="preserve">
+    <value>Позже</value>
+  </data>
+  <data name="Update_Button_Skip" xml:space="preserve">
+    <value>Пропустить эту версию</value>
+  </data>
+  <data name="Update_Cancelled" xml:space="preserve">
+    <value>Обновление отменено.</value>
+  </data>
+  <data name="Update_DownloadCancelled" xml:space="preserve">
+    <value>Загрузка отменена.</value>
+  </data>
+  <data name="Update_DownloadFailed" xml:space="preserve">
+    <value>Не удалось загрузить обновление: {0}</value>
+  </data>
+  <data name="Update_Downloading" xml:space="preserve">
+    <value>Загрузка: {0} из {1} МБ</value>
+  </data>
+  <data name="Update_DownloadingNoTotal" xml:space="preserve">
+    <value>Загрузка: {0} МБ</value>
+  </data>
+  <data name="Update_Error_NoConnection" xml:space="preserve">
+    <value>нет связи с GitHub.</value>
+  </data>
+  <data name="Update_Error_RateLimited" xml:space="preserve">
+    <value>GitHub временно ограничил запросы, попробуйте позже.</value>
+  </data>
+  <data name="Update_Error_Timeout" xml:space="preserve">
+    <value>сервер не ответил вовремя.</value>
+  </data>
+  <data name="Update_FinishRecordingFirst" xml:space="preserve">
+    <value>Сначала завершите запись видео.</value>
+  </data>
+  <data name="Update_Header" xml:space="preserve">
+    <value>Доступна новая версия Kadr</value>
+  </data>
+  <data name="Update_InstallFailed" xml:space="preserve">
+    <value>Обновление не установлено (код {0}). Нажмите, чтобы открыть журнал установки.</value>
+  </data>
+  <data name="Update_InstallFolderNotFound" xml:space="preserve">
+    <value>Не найдена папка установки Kadr.</value>
+  </data>
+  <data name="Update_Installed" xml:space="preserve">
+    <value>Kadr обновлён до версии {0}.</value>
+  </data>
+  <data name="Update_LaunchFailed" xml:space="preserve">
+    <value>Не удалось запустить установку.</value>
+  </data>
+  <data name="Update_NoNotes" xml:space="preserve">
+    <value>Описание изменений не указано.</value>
+  </data>
+  <data name="Update_OpenReleasePage" xml:space="preserve">
+    <value>Открыть страницу релиза</value>
+  </data>
+  <data name="Update_PortableNotice" xml:space="preserve">
+    <value>Эта копия Kadr запущена не из установленной программы, поэтому обновить её автоматически нельзя. Скачайте новую версию со страницы релиза.</value>
+  </data>
+  <data name="Update_ReleasePage" xml:space="preserve">
+    <value>Страница релиза</value>
+  </data>
+  <data name="Update_Title" xml:space="preserve">
+    <value>Обновление Kadr</value>
+  </data>
+  <data name="Update_Verified" xml:space="preserve">
+    <value>Файл проверен. Запуск установки…</value>
+  </data>
+  <data name="Update_VersionDate" xml:space="preserve">
+    <value> от {0}</value>
+  </data>
+  <data name="Update_VersionLine" xml:space="preserve">
+    <value>Установлена {0}, доступна {1}{2}</value>
+    <comment>{2} — « от дд.мм.гггг» или пусто</comment>
+  </data>
+  <data name="Update_WhatsNew" xml:space="preserve">
+    <value>Что нового</value>
+  </data>
+  <data name="Video_CameraNotFound" xml:space="preserve">
+    <value>Веб-камера не найдена</value>
+  </data>
+  <data name="Video_CancelPre" xml:space="preserve">
+    <value>Отменить (Esc)</value>
+  </data>
+  <data name="Video_CancelRec" xml:space="preserve">
+    <value>Отменить запись</value>
+  </data>
+  <data name="Video_CancelTitle" xml:space="preserve">
+    <value>Отмена записи</value>
+  </data>
+  <data name="Video_ConfirmCancel" xml:space="preserve">
+    <value>Вы уверены, что хотите отменить запись?</value>
+  </data>
+  <data name="Video_ModuleCrashed" xml:space="preserve">
+    <value>Видеомодуль неожиданно завершился</value>
+  </data>
+  <data name="Video_ModuleExited" xml:space="preserve">
+    <value>Видеомодуль завершился</value>
+  </data>
+  <data name="Video_ModuleLost" xml:space="preserve">
+    <value>Соединение с видеомодулем потеряно</value>
+  </data>
+  <data name="Video_Pause" xml:space="preserve">
+    <value>Пауза</value>
+  </data>
+  <data name="Video_Resume" xml:space="preserve">
+    <value>Продолжить запись</value>
+  </data>
+  <data name="Video_Start" xml:space="preserve">
+    <value>Старт</value>
+  </data>
+  <data name="Video_StartHint" xml:space="preserve">
+    <value>Начать запись (Enter)</value>
+  </data>
+  <data name="Video_Stop" xml:space="preserve">
+    <value>Завершить запись</value>
+  </data>
+  <data name="Window_ScreenshotTitle" xml:space="preserve">
+    <value>Скриншот экрана</value>
+  </data>
+</root>

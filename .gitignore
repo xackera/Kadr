@@ -16,3 +16,6 @@ assets/icons/icon.py
 # готовый установщик
 dist/
 *.msi
+
+# псевдоязык для проверки раскладки: создаётся по требованию, в релиз не идёт
+src/Kadr.App/Localization/Strings.qps-ploc.resx

@@ -12,6 +12,7 @@ using Kadr.App.Views;
 using Kadr.Common.Settings;
 using Microsoft.Extensions.Logging;
 using Microsoft.Win32;
+using Kadr.App.Localization;
 
 namespace Kadr.App.Services;
 
@@ -90,7 +91,7 @@ public sealed class UpdateService : IDisposable
             {
                 _logger.LogInformation("Обновлений нет: последняя версия {Latest}, установлена {Current}", info?.Version, CurrentVersion);
                 SetAvailable(null);
-                if (manual) _notify.Info($"Установлена последняя версия Kadr {CurrentVersion}.");
+                if (manual) _notify.Info(Loc.Format(Strings.Notify_UpToDate, CurrentVersion));
                 return;
             }
             bool skipped = _store.Current.UpdateSkippedVersion == info.Version.ToString();
@@ -98,12 +99,12 @@ public sealed class UpdateService : IDisposable
             if (!manual && skipped) { SetAvailable(null); return; }
             SetAvailable(info);
             if (manual) ShowWindow();
-            else _notify.Info($"Доступна новая версия Kadr {info.Version}. Нажмите, чтобы посмотреть.", ShowWindow, respectSilentMode: true);
+            else _notify.Info(Loc.Format(Strings.Notify_UpdateAvailable, info.Version), ShowWindow, respectSilentMode: true);
         }
         catch (Exception ex)
         {
             _logger.LogWarning(ex, "Не удалось проверить обновления");
-            if (manual) _notify.Error("Не удалось проверить обновления: " + Describe(ex));
+            if (manual) _notify.Error(Loc.Format(Strings.Notify_UpdateCheckFailed, Describe(ex)));
         }
         finally
         {
@@ -226,7 +227,7 @@ public sealed class UpdateService : IDisposable
             throw new InvalidDataException("Контрольная сумма не совпадает: файл повреждён при загрузке или подменён.");
         }
         _logger.LogInformation("Установщик {File} загружен и проверен ({Source}): {Size} байт за {Ms} мс",
-            info.Msi.Name, info.Msi.Sha256 is not null ? "сумма от GitHub" : "сумма из .sha256", size, sw.ElapsedMilliseconds);
+            info.Msi.Name, info.Msi.Sha256 is not null ? "сумма от GitHub" : "сумма из .sha256", size, sw.ElapsedMilliseconds);   // i18n-skip
         return msiPath;
     }
 
@@ -274,8 +275,8 @@ public sealed class UpdateService : IDisposable
     public bool StartInstall(string msiPath, out string? error)
     {
         error = null;
-        if (_state.IsRecording) { error = "Сначала завершите запись видео."; return false; }
-        if (InstallFolder() is not { } folder) { error = "Не найдена папка установки Kadr."; return false; }
+        if (_state.IsRecording) { error = Loc.Str(Strings.Update_FinishRecordingFirst); return false; }
+        if (InstallFolder() is not { } folder) { error = Loc.Str(Strings.Update_InstallFolderNotFound); return false; }
 
         var script = Path.Combine(UpdateDirectory, "install.ps1");
         File.WriteAllText(script, InstallScript, Encoding.ASCII);
@@ -313,13 +314,13 @@ public sealed class UpdateService : IDisposable
         switch (code)
         {
             case 0 or 3010:
-                _notify.Info($"Kadr обновлён до версии {CurrentVersion}.");
+                _notify.Info(Loc.Format(Strings.Update_Installed, CurrentVersion));
                 break;
             case 1602 or 1625:
-                _notify.Warning("Обновление отменено.");
+                _notify.Warning(Loc.Str(Strings.Update_Cancelled));
                 break;
             default:
-                _notify.Error($"Обновление не установлено (код {code}). Нажмите, чтобы открыть журнал установки.",
+                _notify.Error(Loc.Format(Strings.Update_InstallFailed, code),
                     () => { if (File.Exists(log)) Process.Start(new ProcessStartInfo("notepad.exe", $"\"{log}\"")); });
                 break;
         }
@@ -338,9 +339,9 @@ public sealed class UpdateService : IDisposable
     private static string Describe(Exception ex) => ex switch
     {
         HttpRequestException { StatusCode: System.Net.HttpStatusCode.Forbidden or (System.Net.HttpStatusCode)429 }
-            => "GitHub временно ограничил запросы, попробуйте позже.",
-        HttpRequestException => "нет связи с GitHub.",
-        TaskCanceledException => "сервер не ответил вовремя.",
+            => Loc.Str(Strings.Update_Error_RateLimited),
+        HttpRequestException => Loc.Str(Strings.Update_Error_NoConnection),
+        TaskCanceledException => Loc.Str(Strings.Update_Error_Timeout),
         _ => ex.Message,
     };
 

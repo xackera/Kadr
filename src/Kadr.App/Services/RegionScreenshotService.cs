@@ -5,6 +5,7 @@ using Kadr.App.Editor;
 using Kadr.Capture;
 using Kadr.Common.Settings;
 using Microsoft.Extensions.Logging;
+using Kadr.App.Localization;
 
 namespace Kadr.App.Services;
 
@@ -67,24 +68,24 @@ public sealed class RegionScreenshotService
                     try
                     {
                         ClipboardService.SetImage(image, null);
-                        _notify.Info("Скриншот скопирован в буфер обмена.", null, respectSilentMode: true);
+                        _notify.Info(Loc.Str(Strings.Notify_ScreenshotCopied), null, respectSilentMode: true);
                     }
                     catch (Exception ex)
                     {
                         _logger.LogError(ex, "Буфер обмена");
-                        _notify.Error("Не удалось скопировать скриншот в буфер обмена. Проверьте, не блокирует ли антивирус.");
+                        _notify.Error(Loc.Str(Strings.Notify_ScreenshotCopyFailed));
                     }
                     break;
 
                 case EditorActionKind.SaveToFile when result.SaveFilePath is { } path:
                     SaveAs(image, path, settings.JpegQuality);
                     var p = path;
-                    _notify.Info("Скриншот сохранён. Нажмите, чтобы открыть папку.", () => ScreenshotService.OpenFolderWithFile(p), respectSilentMode: true);
+                    _notify.Info(Loc.Str(Strings.Notify_ScreenshotSaved), () => ScreenshotService.OpenFolderWithFile(p), respectSilentMode: true);
                     break;
 
                 case EditorActionKind.Print:
                     var dialog = OverlaySessionPrintDialog(result);
-                    if (dialog is not null) PrintService.Print(dialog, image, "Скриншот экрана");
+                    if (dialog is not null) PrintService.Print(dialog, image, Loc.Str(Strings.Window_ScreenshotTitle));
                     break;
 
                 case EditorActionKind.DoOcr:
@@ -95,7 +96,7 @@ public sealed class RegionScreenshotService
         catch (Exception ex)
         {
             _logger.LogError(ex, "Ошибка скриншота области");
-            _notify.Error("Не удалось сделать скриншот: " + ex.Message);
+            _notify.Error(Loc.Format(Strings.Notify_ScreenshotFailed, ex.Message));
         }
         finally
         {
@@ -110,7 +111,7 @@ public sealed class RegionScreenshotService
     {
         if (!OcrService.IsAvailable)
         {
-            _notify.Error("В Windows не установлены языки распознавания текста. Добавьте язык в Параметрах Windows.");
+            _notify.Error(Loc.Str(Strings.Notify_OcrNoLanguages));
             return;
         }
         try
@@ -118,16 +119,16 @@ public sealed class RegionScreenshotService
             var text = await OcrService.RecognizeAsync(image);
             if (string.IsNullOrWhiteSpace(text))
             {
-                _notify.Info("Текст на изображении не найден.");
+                _notify.Info(Loc.Str(Strings.Notify_OcrNoText));
                 return;
             }
             ClipboardService.SetText(text);
-            _notify.Info("Распознанный текст помещён в буфер обмена.", null, respectSilentMode: true);
+            _notify.Info(Loc.Str(Strings.Notify_OcrCopied), null, respectSilentMode: true);
         }
         catch (Exception ex)
         {
             _logger.LogError(ex, "OCR");
-            _notify.Error("Не удалось распознать текст: " + ex.Message);
+            _notify.Error(Loc.Format(Strings.Notify_OcrFailed, ex.Message));
         }
     }
 

@@ -2,6 +2,7 @@ using System.Diagnostics;
 using System.Windows;
 using Kadr.App.Services;
 using Microsoft.Extensions.DependencyInjection;
+using Kadr.App.Localization;
 
 namespace Kadr.App.Views;
 
@@ -18,14 +19,13 @@ public partial class UpdateWindow : Window
         _service = service;
         _info = info;
         InitializeComponent();
-        var date = info.PublishedAt is { } d ? $" от {d.LocalDateTime:dd.MM.yyyy}" : "";
-        Versions.Text = $"Установлена {UpdateService.CurrentVersion}, доступна {info.Version}{date}";
-        Notes.Text = string.IsNullOrWhiteSpace(info.Notes) ? "Описание изменений не указано." : info.Notes.Trim();
+        var date = info.PublishedAt is { } d ? Loc.Format(Strings.Update_VersionDate, d.LocalDateTime.ToString("dd.MM.yyyy")) : "";
+        Versions.Text = Loc.Format(Strings.Update_VersionLine, UpdateService.CurrentVersion, info.Version, date);
+        Notes.Text = string.IsNullOrWhiteSpace(info.Notes) ? Loc.Str(Strings.Update_NoNotes) : info.Notes.Trim();
         if (!service.CanInstall)
         {
-            BtnInstall.Content = "Открыть страницу релиза";
-            ShowMessage("Эта копия Kadr запущена не из установленной программы, поэтому обновить её автоматически нельзя. "
-                        + "Скачайте новую версию со страницы релиза.", error: false);
+            BtnInstall.Content = Loc.Str(Strings.Update_OpenReleasePage);
+            ShowMessage(Loc.Str(Strings.Update_PortableNotice), error: false);
         }
         Closed += (_, _) => { _download?.Cancel(); if (_current == this) _current = null; };
     }
@@ -51,16 +51,18 @@ public partial class UpdateWindow : Window
         var progress = new Progress<(long Done, long Total)>(p =>
         {
             Progress.Value = p.Total > 0 ? (double)p.Done / p.Total : 0;
-            ProgressText.Text = p.Total > 0 ? $"Загрузка: {Mb(p.Done)} из {Mb(p.Total)} МБ" : $"Загрузка: {Mb(p.Done)} МБ";
+            ProgressText.Text = p.Total > 0
+                ? Loc.Format(Strings.Update_Downloading, Mb(p.Done), Mb(p.Total))
+                : Loc.Format(Strings.Update_DownloadingNoTotal, Mb(p.Done));
         });
         try
         {
             var msi = await _service.DownloadAsync(_info, progress, _download.Token);
-            ProgressText.Text = "Файл проверен. Запуск установки…";
+            ProgressText.Text = Loc.Str(Strings.Update_Verified);
             if (!_service.StartInstall(msi, out var error))
             {
                 SetBusy(false);
-                ShowMessage(error ?? "Не удалось запустить установку.", error: true);
+                ShowMessage(error ?? Loc.Str(Strings.Update_LaunchFailed), error: true);
                 return;
             }
             App.Services?.GetRequiredService<AppCommands>().Exit();
@@ -68,12 +70,12 @@ public partial class UpdateWindow : Window
         catch (OperationCanceledException)
         {
             SetBusy(false);
-            ShowMessage("Загрузка отменена.", error: false);
+            ShowMessage(Loc.Str(Strings.Update_DownloadCancelled), error: false);
         }
         catch (Exception ex)
         {
             SetBusy(false);
-            ShowMessage("Не удалось загрузить обновление: " + ex.Message, error: true);
+            ShowMessage(Loc.Format(Strings.Update_DownloadFailed, ex.Message), error: true);
         }
         finally
         {
@@ -108,8 +110,8 @@ public partial class UpdateWindow : Window
         Message.Visibility = Visibility.Collapsed;
         BtnInstall.IsEnabled = !busy;
         BtnSkip.IsEnabled = !busy;
-        BtnLater.Content = busy ? "Отмена" : "Позже";
-        if (busy) { Progress.Value = 0; ProgressText.Text = "Загрузка…"; }
+        BtnLater.Content = Loc.Str(busy ? Strings.Update_Button_Cancel : Strings.Update_Button_Later);
+        if (busy) { Progress.Value = 0; ProgressText.Text = Loc.Str(Strings.Update_Button_Downloading); }
     }
 
     private void ShowMessage(string text, bool error)

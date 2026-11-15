@@ -78,7 +78,7 @@ try
                 case "start":
                 {
                     if (engine is not null && engine.State is RecorderState.Recording or RecorderState.Paused)
-                    { Send("response|start|error|General|Запись уже идёт"); break; }
+                    { Send("response|start|error|General|Запись уже идёт"   /* текст идёт только в лог приложения: i18n-skip */); break; }
                     var options = RecordingOptions.FromJson(arg);
                     engine?.Dispose();
                     engine = new RecorderEngine(options, log);
@@ -105,7 +105,7 @@ try
                     // Ждём фактического старта или ошибки, но не дольше 10 с.
                     var deadline = DateTime.UtcNow.AddSeconds(10);
                     while (current.State == RecorderState.Idle && !runTask.IsCompleted && DateTime.UtcNow < deadline) await Task.Delay(50);
-                    Send(current.State is RecorderState.Recording ? "response|start|ok" : runTask.IsCompleted ? "response|start|error|General|Запись не запустилась" : "response|start|error|General|Таймаут запуска");
+                    Send(current.State is RecorderState.Recording ? "response|start|ok" : runTask.IsCompleted ? "response|start|error|General|Запись не запустилась"   /* i18n-skip */ : "response|start|error|General|Таймаут запуска");
                     break;
                 }
                 case "stop": engine?.Stop(); Send("response|stop|ok"); break;
@@ -119,7 +119,7 @@ try
                     if (runTask is not null) await Task.WhenAny(runTask, Task.Delay(5000));
                     Send("response|terminate|ok");
                     return 0;
-                default: Send($"response|{name}|error|General|Неизвестная команда"); break;
+                default: Send($"response|{name}|error|General|Неизвестная команда"   /* i18n-skip */); break;
             }
         }
         catch (Exception ex)

@@ -4,6 +4,7 @@ using System.IO.Pipes;
 using Kadr.App.Startup;
 using Kadr.Common.Ipc;
 using Microsoft.Extensions.Logging;
+using Kadr.App.Localization;
 
 namespace Kadr.App.Services;
 
@@ -135,17 +136,17 @@ public sealed class VideoModuleClient : IDisposable
         {
             _logger.LogWarning(ex, "Чтение из видеомодуля прервано");
         }
-        FailPending("Соединение с видеомодулем потеряно");
+        FailPending(Loc.Str(Strings.Video_ModuleLost));
     }
 
     private void OnProcessExited(object? sender, EventArgs e)
     {
         _logger.LogWarning("Видеомодуль завершился с кодом {Code}", _process?.ExitCode);
-        FailPending("Видеомодуль завершился");
+        FailPending(Loc.Str(Strings.Video_ModuleExited));
         if (_recordingActive)
         {
             _recordingActive = false;
-            Finished?.Invoke("error", "General", "Видеомодуль неожиданно завершился");
+            Finished?.Invoke("error", "General", "Видеомодуль неожиданно завершился");   // только в лог: i18n-skip
         }
     }
 

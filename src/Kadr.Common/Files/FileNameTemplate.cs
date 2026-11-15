@@ -7,10 +7,34 @@ namespace Kadr.Common.Files;
 /// Шаблон имени файла: {YYYY} {MM} {DD} {hh} {mm} {ss}, {w} заголовок окна, {n}..{nnnnnnnnn} порядковый номер
 /// (число букв = минимальное число цифр). Гарантирует уникальность имени в папке.
 /// </summary>
+/// <summary>Что не так с шаблоном имени файла.</summary>
+public enum TemplateProblem
+{
+    /// <summary>Шаблон пуст или состоит из пробелов.</summary>
+    Empty,
+
+    /// <summary>В шаблоне есть символ, недопустимый в имени файла.</summary>
+    InvalidChar,
+}
+
+/// <summary>Ошибка шаблона: что именно не так и на каком символе.</summary>
+public readonly record struct TemplateError(TemplateProblem Problem, char Character);
+
 public static partial class FileNameTemplate
 {
-    public const string DefaultScreenshot = "Скриншот-{YYYY}{MM}{DD}-{hh}{mm}{ss}";
-    public const string DefaultVideo = "Видео-{YYYY}{MM}{DD}-{hh}{mm}{ss}";
+    /// <summary>
+    /// Начало имени файла по умолчанию. Приложение ставит сюда перевод при выборе языка
+    /// (см. FileNameDefaults): в самой библиотеке языка нет, поэтому значение здесь английское.
+    /// </summary>
+    public static string ScreenshotPrefix { get; set; } = "Screenshot";
+
+    public static string VideoPrefix { get; set; } = "Video";
+
+    /// <summary>Шаблон по умолчанию для заданного начала имени.</summary>
+    public static string DefaultFor(string prefix) => prefix + "-{YYYY}{MM}{DD}-{hh}{mm}{ss}";
+
+    public static string DefaultScreenshot => DefaultFor(ScreenshotPrefix);
+    public static string DefaultVideo => DefaultFor(VideoPrefix);
     public const int MaxPathLength = 260;
 
     private static readonly char[] InvalidChars = Path.GetInvalidFileNameChars();
@@ -26,15 +50,18 @@ public static partial class FileNameTemplate
     [GeneratedRegex(@"\{(YYYY|MM|DD|hh|mm|ss|w|n+)\}")]
     private static partial Regex Placeholder();
 
-    /// <summary>Возвращает текст ошибки или null, если шаблон корректен.</summary>
-    public static string? Validate(string? template)
+    /// <summary>
+    /// Возвращает описание ошибки или null, если шаблон корректен.
+    /// Текст сообщения собирает приложение: в библиотеке нет ресурсов интерфейса.
+    /// </summary>
+    public static TemplateError? Validate(string? template)
     {
-        if (string.IsNullOrWhiteSpace(template)) return "Пустой шаблон";
+        if (string.IsNullOrWhiteSpace(template)) return new TemplateError(TemplateProblem.Empty, '\0');
         var stripped = Placeholder().Replace(template, "");
         foreach (var c in stripped)
         {
             if (Array.IndexOf(InvalidChars, c) >= 0 || c == '{' || c == '}')
-                return $"Шаблон содержит недопустимый символ '{c}'";
+                return new TemplateError(TemplateProblem.InvalidChar, c);
         }
         return null;
     }

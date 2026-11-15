@@ -6,6 +6,7 @@ using Kadr.Capture;
 using Kadr.Common.Files;
 using Kadr.Common.Settings;
 using Microsoft.Extensions.Logging;
+using Kadr.App.Localization;
 
 namespace Kadr.App.Services;
 
@@ -42,14 +43,14 @@ public sealed class ScreenshotService
             var rect = ResolveRectangle(mode, hwnd, _store.Current.ActiveMonitorSource);
             if (rect is null || rect.Value.Width <= 0 || rect.Value.Height <= 0)
             {
-                _notify.Error("Не удалось определить область захвата.");
+                _notify.Error(Loc.Str(Strings.Notify_RegionUnknown));
                 return;
             }
 
             using var bitmap = ScreenCapture.CaptureRectangle(rect.Value, _store.Current.CaptureCursor);
             _logger.LogInformation("Скриншот {Mode}: {Rect} за {Ms} мс", mode, rect, sw.ElapsedMilliseconds);
             if (ScreenCapture.IsBlack(bitmap))
-                _notify.Warning("Снимок полностью чёрный: содержимое защищено от захвата.");
+                _notify.Warning(Loc.Str(Strings.Notify_BlackShot));
 
             if (_store.Current.PlaySound && !_store.Current.SilentMode) SoundService.PlayShutter(_store.Current.SoundShutterPath);
             Publish(bitmap, title);
@@ -57,7 +58,7 @@ public sealed class ScreenshotService
         catch (Exception ex)
         {
             _logger.LogError(ex, "Ошибка скриншота {Mode}", mode);
-            _notify.Error("Не удалось сделать скриншот: " + ex.Message);
+            _notify.Error(Loc.Format(Strings.Notify_ScreenshotFailed, ex.Message));
         }
         finally
         {
@@ -107,7 +108,7 @@ public sealed class ScreenshotService
                 _logger.LogWarning(ex, "Папка {Dir} недоступна", dir);
                 dir = AppSettings.DefaultFolder();
                 Directory.CreateDirectory(dir);
-                _notify.Warning($"Папка {s.ScreenshotsPath} недоступна. Скриншот сохранён на Рабочий стол.");
+                _notify.Warning(Loc.Format(Strings.Notify_FolderUnavailableScreenshot, s.ScreenshotsPath));
             }
 
             var ext = s.ScreenshotFileType == ScreenshotFileType.Jpeg ? ".jpg" : ".png";
@@ -125,20 +126,20 @@ public sealed class ScreenshotService
             catch (Exception ex)
             {
                 _logger.LogError(ex, "Не удалось скопировать в буфер обмена");
-                _notify.Error("Не удалось скопировать скриншот в буфер обмена. Проверьте, не блокирует ли антивирус.");
+                _notify.Error(Loc.Str(Strings.Notify_ScreenshotCopyFailed));
             }
         }
 
         if (path is not null)
         {
             var p = path;
-            _notify.Info("Скриншот сохранён. Нажмите, чтобы открыть папку.", () => OpenFolderWithFile(p), respectSilentMode: true);
+            _notify.Info(Loc.Str(Strings.Notify_ScreenshotSaved), () => OpenFolderWithFile(p), respectSilentMode: true);
             if (s.OpenFileAfterSave && !s.SilentMode)
                 Process.Start(new ProcessStartInfo(path) { UseShellExecute = true });
         }
         else
         {
-            _notify.Info("Скриншот скопирован в буфер обмена.", null, respectSilentMode: true);
+            _notify.Info(Loc.Str(Strings.Notify_ScreenshotCopied), null, respectSilentMode: true);
         }
         return path;
     }

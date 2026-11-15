@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Снимает окна Kadr в файл без экрана: XAML грузится как есть, рисуется в RenderTargetBitmap.
+    Нужен для проверки переводов — текст и раскладку видно на всех языках, ничего не нажимая.
+    Запуск: dotnet run с ключом project и путём tools\i18n\UiShots, конфигурация Release.
+    Аргументы приложения: язык и папка для картинок.
+  -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows10.0.22621.0</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+    <AssemblyName>UiShots</AssemblyName>
+    <RootNamespace>Kadr.Tools.UiShots</RootNamespace>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\src\Kadr.App\Kadr.App.csproj" />
+  </ItemGroup>
+
+</Project>

@@ -153,7 +153,8 @@
                 <ControlTemplate TargetType="TabControl">
                     <Grid>
                         <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="230" />
+                            <!-- Колонка вкладок подстраивается под длину подписей: перевод длиннее русского -->
+                            <ColumnDefinition Width="Auto" MinWidth="230" MaxWidth="340" />
                             <ColumnDefinition Width="*" />
                         </Grid.ColumnDefinitions>
                         <Border Grid.Column="0" BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,0,1,0" Padding="8,16">

@@ -5,6 +5,7 @@ using System.Windows.Media;
 using System.Windows.Shapes;
 using Kadr.Common.Hotkeys;
 using Kadr.Common.Settings;
+using Kadr.App.Localization;
 
 namespace Kadr.App.Editor;
 
@@ -64,8 +65,10 @@ public partial class EditorToolbar : UserControl
         }
         var up = keyOf(EditorCommand.ThicknessUp);
         var down = keyOf(EditorCommand.ThicknessDown);
-        var keys = up.IsEmpty && down.IsEmpty ? "" : $", клавиши {(up.IsEmpty ? "—" : up)} и {(down.IsEmpty ? "—" : down)}";
-        BtnThickness.ToolTip = $"Толщина линии (колесико мыши{keys})";
+        var keys = up.IsEmpty && down.IsEmpty
+            ? ""
+            : Loc.Format(Strings.Editor_Hint_ThicknessKeys, up.IsEmpty ? "—" : up.ToString(), down.IsEmpty ? "—" : down.ToString());
+        BtnThickness.ToolTip = Loc.Format(Strings.Editor_Hint_ThicknessWithKeys, keys);
     }
 
     private static string WithKey(string title, Hotkey key) => key.IsEmpty ? title : $"{title} ({key})";
@@ -73,10 +76,10 @@ public partial class EditorToolbar : UserControl
     private static string ToolHint(DrawingTool tool) => tool switch
     {
         DrawingTool.Arrow or DrawingTool.Line or DrawingTool.Pensil or DrawingTool.Marker
-            => ". Удерживайте Shift для рисования по горизонтали или вертикали.",
-        DrawingTool.Rectangle or DrawingTool.FilledRectangle => ". Удерживайте Shift для рисования квадрата.",
-        DrawingTool.Oval => ". Удерживайте Shift для рисования круга.",
-        DrawingTool.Invert => ". Меняет цвета снимка в области на противоположные.",
+            => Loc.Str(Strings.Editor_Hint_ShiftStraight),
+        DrawingTool.Rectangle or DrawingTool.FilledRectangle => Loc.Str(Strings.Editor_Hint_ShiftSquare),
+        DrawingTool.Oval => Loc.Str(Strings.Editor_Hint_ShiftCircle),
+        DrawingTool.Invert => Loc.Str(Strings.Editor_Hint_Invert),
         _ => "",
     };
 

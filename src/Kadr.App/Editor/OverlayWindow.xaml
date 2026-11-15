@@ -1,6 +1,7 @@
 <Window x:Class="Kadr.App.Editor.OverlayWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:loc="clr-namespace:Kadr.App.Localization"
         Title="Kadr" WindowStyle="None" ResizeMode="NoResize" ShowInTaskbar="False" Topmost="True"
         ShowActivated="False" Background="Black" Cursor="Cross" Focusable="True" SnapsToDevicePixels="True"
         UseLayoutRounding="True">
@@ -34,7 +35,7 @@
             <Border x:Name="Hint" Background="#DD202020" CornerRadius="6" Padding="12,7">
                 <StackPanel Orientation="Horizontal">
                     <TextBlock x:Name="HintIcon" FontFamily="Segoe MDL2 Assets" Text="&#xE722;" Foreground="White" FontSize="18" Margin="0,0,10,0" VerticalAlignment="Center" />
-                    <TextBlock x:Name="HintText" Text="Выделите область" Foreground="White" FontFamily="Verdana" FontSize="16" VerticalAlignment="Center" />
+                    <TextBlock x:Name="HintText" Text="{loc:Str Overlay_Hint}" Foreground="White" FontFamily="Verdana" FontSize="16" VerticalAlignment="Center" />
                 </StackPanel>
             </Border>
         </Canvas>

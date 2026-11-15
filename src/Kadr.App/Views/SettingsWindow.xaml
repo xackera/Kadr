@@ -2,6 +2,7 @@
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:c="clr-namespace:Kadr.App.Controls"
+        xmlns:loc="clr-namespace:Kadr.App.Localization"
         xmlns:vm="clr-namespace:Kadr.App.ViewModels"
         mc:Ignorable="d" xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
@@ -13,24 +14,27 @@
     <TabControl x:Name="Tabs" Style="{StaticResource NavTabControl}">
 
         <!-- ================= Общие ================= -->
-        <TabItem Header="Общие" Style="{StaticResource NavTabItem}">
+        <TabItem Header="{loc:Str Settings_Tab_General}" Style="{StaticResource NavTabItem}">
             <StackPanel MaxWidth="640" HorizontalAlignment="Left">
-                <TextBlock Text="Общие настройки" Style="{StaticResource SectionHeader}" />
-                <CheckBox Content="Запускать программу при старте Windows" IsChecked="{Binding AutostartOn}" />
-                <CheckBox Content="Тихий режим работы программы" IsChecked="{Binding SilentMode}" />
-                <TextBlock Style="{StaticResource Hint}"
-                           Text="Отключает звук, уведомления об успешных действиях, окна прогресса и вызов двумя кнопками мыши." />
+                <TextBlock Text="{loc:Str Settings_General_Header}" Style="{StaticResource SectionHeader}" />
 
-                <TextBlock Text="Действие по клику в трее" Style="{StaticResource SubHeader}" />
+                <TextBlock Text="{loc:Str Settings_General_Language}" Style="{StaticResource SubHeader}" Margin="0,0,0,6" />
+                <ComboBox ItemsSource="{Binding Languages}" SelectedValuePath="Key" DisplayMemberPath="Value"
+                          SelectedValue="{Binding Language}" MinWidth="260" Margin="0,0,0,14" />
+
+                <CheckBox Content="{loc:Str Settings_General_Autostart}" IsChecked="{Binding AutostartOn}" />
+                <CheckBox Content="{loc:Str Settings_General_SilentMode}" IsChecked="{Binding SilentMode}" />
+                <TextBlock Style="{StaticResource Hint}" Text="{loc:Str Settings_General_SilentMode_Hint}" />
+
+                <TextBlock Text="{loc:Str Settings_General_TrayClick}" Style="{StaticResource SubHeader}" />
                 <ComboBox ItemsSource="{Binding TrayActions}" SelectedValuePath="Key" DisplayMemberPath="Value"
                           SelectedValue="{Binding TrayLeftClickAction}" MinWidth="260" />
 
-                <TextBlock Text="Обновления" Style="{StaticResource SubHeader}" />
-                <CheckBox Content="Проверять обновления раз в день" IsChecked="{Binding CheckForUpdates}" />
-                <TextBlock Style="{StaticResource Hint}"
-                           Text="Kadr обращается к GitHub, где выкладываются новые версии; передаётся только IP-адрес. Без галочки программа в сеть не ходит — проверить можно вручную." />
+                <TextBlock Text="{loc:Str Settings_General_Updates}" Style="{StaticResource SubHeader}" />
+                <CheckBox Content="{loc:Str Settings_General_CheckDaily}" IsChecked="{Binding CheckForUpdates}" />
+                <TextBlock Style="{StaticResource Hint}" Text="{loc:Str Settings_General_Updates_Hint}" />
                 <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
-                    <Button Content="Проверить сейчас" Style="{StaticResource FlatButton}" Margin="0,0,12,0"
+                    <Button Content="{loc:Str Settings_General_CheckNow}" Style="{StaticResource FlatButton}" Margin="0,0,12,0"
                             Command="{Binding CheckUpdatesNowCommand}" IsEnabled="{Binding CanCheckUpdates}" />
                     <TextBlock Text="{Binding LastUpdateCheckText}" Foreground="{StaticResource TextMutedBrush}" VerticalAlignment="Center" />
                 </StackPanel>
@@ -38,9 +42,9 @@
         </TabItem>
 
         <!-- ================= Горячие клавиши ================= -->
-        <TabItem Header="Горячие клавиши" Style="{StaticResource NavTabItem}">
+        <TabItem Header="{loc:Str Settings_Tab_Hotkeys}" Style="{StaticResource NavTabItem}">
             <StackPanel MaxWidth="640" HorizontalAlignment="Left">
-                <TextBlock Text="Горячие клавиши" Style="{StaticResource SectionHeader}" />
+                <TextBlock Text="{loc:Str Settings_Tab_Hotkeys}" Style="{StaticResource SectionHeader}" />
                 <Grid>
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="Auto" MinWidth="240" />
@@ -50,36 +54,36 @@
                         <RowDefinition Height="46" /><RowDefinition Height="46" /><RowDefinition Height="46" />
                         <RowDefinition Height="46" /><RowDefinition Height="46" /><RowDefinition Height="46" />
                     </Grid.RowDefinitions>
-                    <TextBlock Grid.Row="0" Text="Скриншот области экрана" Style="{StaticResource Label}" />
+                    <TextBlock Grid.Row="0" Text="{loc:Str Settings_Hotkeys_RegionScreenshot}" Style="{StaticResource Label}" />
                     <c:HotkeyBox Grid.Row="0" Grid.Column="1" Hotkey="{Binding HotkeyRegion}" />
-                    <TextBlock Grid.Row="1" Text="Скриншот активного окна" Style="{StaticResource Label}" />
+                    <TextBlock Grid.Row="1" Text="{loc:Str Settings_Hotkeys_WindowScreenshot}" Style="{StaticResource Label}" />
                     <c:HotkeyBox Grid.Row="1" Grid.Column="1" Hotkey="{Binding HotkeyActiveWindow}" />
-                    <TextBlock Grid.Row="2" Text="Скриншот активного монитора" Style="{StaticResource Label}" />
+                    <TextBlock Grid.Row="2" Text="{loc:Str Settings_Hotkeys_MonitorScreenshot}" Style="{StaticResource Label}" />
                     <c:HotkeyBox Grid.Row="2" Grid.Column="1" Hotkey="{Binding HotkeyActiveMonitor}" />
-                    <TextBlock Grid.Row="3" Text="Скриншот рабочего стола" Style="{StaticResource Label}" />
+                    <TextBlock Grid.Row="3" Text="{loc:Str Settings_Hotkeys_DesktopScreenshot}" Style="{StaticResource Label}" />
                     <c:HotkeyBox Grid.Row="3" Grid.Column="1" Hotkey="{Binding HotkeyDesktop}" />
-                    <TextBlock Grid.Row="4" Text="Запись/Стоп видео" Style="{StaticResource Label}" />
+                    <TextBlock Grid.Row="4" Text="{loc:Str Settings_Hotkeys_VideoToggle}" Style="{StaticResource Label}" />
                     <c:HotkeyBox Grid.Row="4" Grid.Column="1" Hotkey="{Binding HotkeyVideo}" />
-                    <TextBlock Grid.Row="5" Text="Пауза видео" Style="{StaticResource Label}" />
+                    <TextBlock Grid.Row="5" Text="{loc:Str Settings_Hotkeys_VideoPause}" Style="{StaticResource Label}" />
                     <c:HotkeyBox Grid.Row="5" Grid.Column="1" Hotkey="{Binding HotkeyPause}" />
                 </Grid>
-                <CheckBox Margin="0,16,0,10" Content="Две кнопки мыши одновременно для скриншота" IsChecked="{Binding UseMouseButtonsForScreenshot}" />
-                <CheckBox Content="Ctrl + Shift + две кнопки мыши одновременно для видео" IsChecked="{Binding UseMouseButtonsForVideo}" />
-                <TextBlock Style="{StaticResource Hint}" Text="Kadr перехватывает клавиши раньше других программ, поэтому занятые сочетания вроде PrtScr тоже работают. В тихом режиме вызов кнопками мыши отключён." />
+                <CheckBox Margin="0,16,0,10" Content="{loc:Str Settings_Hotkeys_MouseScreenshot}" IsChecked="{Binding UseMouseButtonsForScreenshot}" />
+                <CheckBox Content="{loc:Str Settings_Hotkeys_MouseVideo}" IsChecked="{Binding UseMouseButtonsForVideo}" />
+                <TextBlock Style="{StaticResource Hint}" Text="{loc:Str Settings_Hotkeys_Hint}" />
 
                 <Border Margin="0,10,0,0" Padding="12,10" CornerRadius="6" Background="#FFF6E5" BorderBrush="#F6A623" BorderThickness="1"
                         Visibility="{Binding PrintScreenTakenBySystem, Converter={StaticResource BoolToVisibility}}">
                     <StackPanel>
                         <TextBlock TextWrapping="Wrap" Foreground="{StaticResource TextBrush}"
-                                   Text="В Windows клавиша PrtScr назначена на «Ножницы». Kadr забирает её себе, но можно отключить системный перехват совсем." />
-                        <Button Content="Отключить перехват PrtScr" Style="{StaticResource FlatButton}" HorizontalAlignment="Left" Margin="0,10,0,0"
+                                   Text="{loc:Str Settings_Hotkeys_PrtScrWarning}" />
+                        <Button Content="{loc:Str Settings_Hotkeys_DisablePrtScr}" Style="{StaticResource FlatButton}" HorizontalAlignment="Left" Margin="0,10,0,0"
                                 Command="{Binding DisableSystemPrintScreenCommand}" />
                     </StackPanel>
                 </Border>
 
-                <TextBlock Text="Редактор скриншотов" Style="{StaticResource SubHeader}" />
+                <TextBlock Text="{loc:Str Settings_Hotkeys_EditorHeader}" Style="{StaticResource SubHeader}" />
                 <TextBlock Style="{StaticResource Hint}" Margin="0,0,0,8"
-                           Text="Работают, пока открыт редактор. Модификаторы не обязательны — хватит одной клавиши. Клавиши + и − на цифровом блоке всегда меняют толщину линии." />
+                           Text="{loc:Str Settings_Hotkeys_EditorHint}" />
                 <ItemsControl ItemsSource="{Binding EditorKeyRows}" Grid.IsSharedSizeScope="True" Focusable="False">
                     <ItemsControl.ItemTemplate>
                         <DataTemplate>
@@ -89,7 +93,7 @@
                                         <Style.Triggers>
                                             <DataTrigger Binding="{Binding IsActive}" Value="False">
                                                 <Setter Property="Opacity" Value="0.45" />
-                                                <Setter Property="ToolTip" Value="Скрыто в настройках панелей редактора (вкладка «Скриншоты»)" />
+                                                <Setter Property="ToolTip" Value="{loc:Str Settings_Hotkeys_HiddenTooltip}" />
                                                 <Setter Property="ToolTipService.ShowOnDisabled" Value="True" />
                                             </DataTrigger>
                                         </Style.Triggers>
@@ -105,12 +109,12 @@
                         </DataTemplate>
                     </ItemsControl.ItemTemplate>
                 </ItemsControl>
-                <Button Content="Вернуть клавиши редактора по умолчанию" Style="{StaticResource FlatButton}" HorizontalAlignment="Left" Margin="0,10,0,0"
+                <Button Content="{loc:Str Settings_Hotkeys_ResetEditorKeys}" Style="{StaticResource FlatButton}" HorizontalAlignment="Left" Margin="0,10,0,0"
                         Command="{Binding ResetEditorKeysCommand}" />
 
-                <TextBlock Text="Встроенные клавиши редактора" Style="{StaticResource SubHeader}" />
+                <TextBlock Text="{loc:Str Settings_Hotkeys_FixedHeader}" Style="{StaticResource SubHeader}" />
                 <TextBlock Style="{StaticResource Hint}" Margin="0,0,0,8"
-                           Text="Копирование, сохранение, печать и отмена не работают и по клавишам, если их кнопки скрыты на вкладке «Скриншоты»." />
+                           Text="{loc:Str Settings_Hotkeys_FixedHint}" />
                 <ItemsControl ItemsSource="{Binding FixedEditorKeys}" Grid.IsSharedSizeScope="True" Focusable="False">
                     <ItemsControl.ItemTemplate>
                         <DataTemplate>
@@ -119,8 +123,8 @@
                                     <ColumnDefinition Width="Auto" MinWidth="240" SharedSizeGroup="FixedKeyTitle" />
                                     <ColumnDefinition Width="Auto" />
                                 </Grid.ColumnDefinitions>
-                                <TextBlock Text="{Binding Key}" Style="{StaticResource Label}" />
-                                <TextBlock Grid.Column="1" Text="{Binding Value}" Foreground="{StaticResource TextMutedBrush}" VerticalAlignment="Center" />
+                                <TextBlock Text="{Binding Title}" Style="{StaticResource Label}" />
+                                <TextBlock Grid.Column="1" Text="{Binding Keys}" Foreground="{StaticResource TextMutedBrush}" VerticalAlignment="Center" />
                             </Grid>
                         </DataTemplate>
                     </ItemsControl.ItemTemplate>
@@ -129,11 +133,11 @@
         </TabItem>
 
         <!-- ================= Скриншоты ================= -->
-        <TabItem Header="Скриншоты" Style="{StaticResource NavTabItem}">
+        <TabItem Header="{loc:Str Settings_Tab_Screenshots}" Style="{StaticResource NavTabItem}">
             <StackPanel MaxWidth="640" HorizontalAlignment="Left">
-                <TextBlock Text="Куда сохранять скриншоты" Style="{StaticResource SectionHeader}" />
-                <CheckBox Content="Сохранять скриншот на компьютер" IsChecked="{Binding SaveToFile}" />
-                <CheckBox Content="Копировать скриншот в буфер обмена" IsChecked="{Binding CopyToClipboard}" />
+                <TextBlock Text="{loc:Str Settings_Shots_SaveHeader}" Style="{StaticResource SectionHeader}" />
+                <CheckBox Content="{loc:Str Settings_Shots_SaveToFile}" IsChecked="{Binding SaveToFile}" />
+                <CheckBox Content="{loc:Str Settings_Shots_CopyToClipboard}" IsChecked="{Binding CopyToClipboard}" />
 
                 <Grid Margin="0,6,0,0" IsEnabled="{Binding SaveToFile}">
                     <Grid.ColumnDefinitions>
@@ -144,48 +148,48 @@
                     <Grid.RowDefinitions>
                         <RowDefinition /><RowDefinition /><RowDefinition />
                     </Grid.RowDefinitions>
-                    <TextBlock Grid.Row="0" Text="Папка" Style="{StaticResource Label}" Margin="0,0,12,10" />
+                    <TextBlock Grid.Row="0" Text="{loc:Str Settings_Common_Folder}" Style="{StaticResource Label}" Margin="0,0,12,10" />
                     <TextBox Grid.Row="0" Grid.Column="1" Text="{Binding ScreenshotsPath, UpdateSourceTrigger=LostFocus}" />
-                    <Button Grid.Row="0" Grid.Column="2" Content="Обзор…" Style="{StaticResource FlatButton}" Margin="8,0,0,10"
+                    <Button Grid.Row="0" Grid.Column="2" Content="{loc:Str Settings_Common_Browse}" Style="{StaticResource FlatButton}" Margin="8,0,0,10"
                             Command="{Binding BrowseScreenshotsFolderCommand}" />
-                    <TextBlock Grid.Row="1" Text="Имя файла" Style="{StaticResource Label}" Margin="0,0,12,10" />
+                    <TextBlock Grid.Row="1" Text="{loc:Str Settings_Common_FileName}" Style="{StaticResource Label}" Margin="0,0,12,10" />
                     <TextBox Grid.Row="1" Grid.Column="1" Text="{Binding ScreenshotFileNameTemplate, UpdateSourceTrigger=PropertyChanged}" />
-                    <Button Grid.Row="1" Grid.Column="2" Content="Сбросить" Style="{StaticResource FlatButton}" Margin="8,0,0,10"
+                    <Button Grid.Row="1" Grid.Column="2" Content="{loc:Str Settings_Common_Reset}" Style="{StaticResource FlatButton}" Margin="8,0,0,10"
                             Command="{Binding ResetTemplateCommand}" />
                     <StackPanel Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="2">
                         <TextBlock Text="{Binding TemplateError}" Foreground="{StaticResource RecordBrush}" FontSize="12" Margin="0,-4,0,4" />
                         <TextBlock Style="{StaticResource Hint}" Margin="0,0,0,10"
-                                   Text="Подстановки: {YYYY} {MM} {DD} {hh} {mm} {ss}, {w} заголовок окна, {n} {nn} {nnn} порядковый номер." />
+                                   Text="{loc:Str Settings_Shots_TemplateHint}" />
                     </StackPanel>
                 </Grid>
 
-                <TextBlock Text="Формат и качество" Style="{StaticResource SubHeader}" />
+                <TextBlock Text="{loc:Str Settings_Shots_FormatHeader}" Style="{StaticResource SubHeader}" />
                 <StackPanel Orientation="Horizontal">
-                    <TextBlock Text="Сохранять в формате" Style="{StaticResource Label}" Margin="0,0,12,10" />
+                    <TextBlock Text="{loc:Str Settings_Shots_SaveAs}" Style="{StaticResource Label}" Margin="0,0,12,10" />
                     <ComboBox ItemsSource="{Binding FileTypes}" SelectedValuePath="Key" DisplayMemberPath="Value" SelectedValue="{Binding ScreenshotFileType}" MinWidth="120" />
-                    <TextBlock Text="Качество JPEG" Style="{StaticResource Label}" Margin="24,0,12,10" Visibility="{Binding IsJpeg, Converter={StaticResource BoolToVisibility}}" />
+                    <TextBlock Text="{loc:Str Settings_Shots_JpegQuality}" Style="{StaticResource Label}" Margin="24,0,12,10" Visibility="{Binding IsJpeg, Converter={StaticResource BoolToVisibility}}" />
                     <ComboBox ItemsSource="{Binding JpegQualities}" SelectedValuePath="Key" DisplayMemberPath="Value" SelectedValue="{Binding JpegQuality}" MinWidth="80"
                               Visibility="{Binding IsJpeg, Converter={StaticResource BoolToVisibility}}" />
                 </StackPanel>
 
-                <TextBlock Text="Редактор" Style="{StaticResource SubHeader}" />
-                <CheckBox Content="Всегда активировать редактор" IsChecked="{Binding ShowEditor}" />
-                <CheckBox Content="Рисовать тени объектов" IsChecked="{Binding DrawObjectShadows}" />
+                <TextBlock Text="{loc:Str Settings_Shots_EditorHeader}" Style="{StaticResource SubHeader}" />
+                <CheckBox Content="{loc:Str Settings_Shots_AlwaysEditor}" IsChecked="{Binding ShowEditor}" />
+                <CheckBox Content="{loc:Str Settings_Shots_Shadows}" IsChecked="{Binding DrawObjectShadows}" />
                 <StackPanel Orientation="Horizontal">
-                    <TextBlock Text="Элемент редактора по умолчанию" Style="{StaticResource Label}" Margin="0,0,12,10" />
+                    <TextBlock Text="{loc:Str Settings_Shots_DefaultElement}" Style="{StaticResource Label}" Margin="0,0,12,10" />
                     <ComboBox ItemsSource="{Binding EditorDefaults}" SelectedValuePath="Key" DisplayMemberPath="Value" SelectedValue="{Binding EditorDefaultElement}" MinWidth="240" />
                 </StackPanel>
                 <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
-                    <TextBlock Text="Затемнение экрана вокруг области" Style="{StaticResource Label}" />
+                    <TextBlock Text="{loc:Str Settings_Shots_Dim}" Style="{StaticResource Label}" />
                     <Slider Width="200" Minimum="0" Maximum="90" TickFrequency="5" IsSnapToTickEnabled="True" VerticalAlignment="Center"
                             Value="{Binding OverlayDimPercent}" />
                     <TextBlock Text="{Binding OverlayDimPercent, StringFormat={}{0} %}" Style="{StaticResource Label}" Margin="12,0,0,0" MinWidth="40" />
                 </StackPanel>
 
-                <TextBlock Text="Панели редактора" Style="{StaticResource SubHeader}" />
+                <TextBlock Text="{loc:Str Settings_Shots_PanelsHeader}" Style="{StaticResource SubHeader}" />
                 <TextBlock Style="{StaticResource Hint}" Margin="0,0,0,8"
-                           Text="Снимите галочку, чтобы убрать кнопку с панели. Скрытая команда отключается полностью — её клавиша тоже не работает. «Готово» и «Закрыть» есть всегда." />
-                <TextBlock Text="Панель инструментов" Style="{StaticResource Label}" FontWeight="SemiBold" Margin="0,4,0,6" />
+                           Text="{loc:Str Settings_Shots_PanelsHint}" />
+                <TextBlock Text="{loc:Str Settings_Shots_Toolbar}" Style="{StaticResource Label}" FontWeight="SemiBold" Margin="0,4,0,6" />
                 <ItemsControl ItemsSource="{Binding ToolbarPanelItems}" Focusable="False">
                     <ItemsControl.ItemsPanel>
                         <ItemsPanelTemplate><WrapPanel /></ItemsPanelTemplate>
@@ -196,7 +200,7 @@
                         </DataTemplate>
                     </ItemsControl.ItemTemplate>
                 </ItemsControl>
-                <TextBlock Text="Панель действий" Style="{StaticResource Label}" FontWeight="SemiBold" Margin="0,8,0,6" />
+                <TextBlock Text="{loc:Str Settings_Shots_ActionPanel}" Style="{StaticResource Label}" FontWeight="SemiBold" Margin="0,8,0,6" />
                 <ItemsControl ItemsSource="{Binding ActionPanelItems}" Focusable="False">
                     <ItemsControl.ItemsPanel>
                         <ItemsPanelTemplate><WrapPanel /></ItemsPanelTemplate>
@@ -207,37 +211,39 @@
                         </DataTemplate>
                     </ItemsControl.ItemTemplate>
                 </ItemsControl>
-                <Button Content="Показать все кнопки" Style="{StaticResource FlatButton}" HorizontalAlignment="Left" Margin="0,6,0,0"
+                <Button Content="{loc:Str Settings_Shots_ShowAll}" Style="{StaticResource FlatButton}" HorizontalAlignment="Left" Margin="0,6,0,0"
                         Command="{Binding ShowAllPanelItemsCommand}" />
 
-                <TextBlock Text="Прочее" Style="{StaticResource SubHeader}" />
+                <TextBlock Text="{loc:Str Settings_Common_Other}" Style="{StaticResource SubHeader}" />
                 <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
-                    <TextBlock Text="Скриншот активного монитора снимает" Style="{StaticResource Label}" />
+                    <TextBlock Text="{loc:Str Settings_Shots_ActiveMonitorSource}" Style="{StaticResource Label}" />
                     <ComboBox ItemsSource="{Binding ActiveMonitorSources}" SelectedValuePath="Key" DisplayMemberPath="Value"
                               SelectedValue="{Binding ActiveMonitorSource}" MinWidth="240" Margin="0" VerticalAlignment="Center" />
                 </StackPanel>
-                <CheckBox Content="Показывать курсор мыши" IsChecked="{Binding CaptureCursor}" />
-                <CheckBox Content="Запоминать выделенную область" IsChecked="{Binding UsePreviouslySelectedRegion}" />
-                <CheckBox Content="Проигрывать звук" IsChecked="{Binding PlaySound}" />
-                <StackPanel Orientation="Horizontal" Margin="26,0,0,10" IsEnabled="{Binding PlaySound}">
-                    <TextBlock Text="Звук затвора" Style="{StaticResource Label}" Margin="0,0,12,0" />
-                    <TextBlock Text="{Binding ShutterSoundDisplay}" VerticalAlignment="Center" MinWidth="150"
-                               Foreground="{StaticResource TextMutedBrush}" TextTrimming="CharacterEllipsis" MaxWidth="220" />
-                    <Button Content="Обзор…" Style="{StaticResource FlatButton}" Margin="10,0,0,0"
-                            Command="{Binding BrowseSoundCommand}" CommandParameter="shutter" />
-                    <Button Content="Прослушать" Style="{StaticResource FlatButton}" Margin="8,0,0,0"
-                            Command="{Binding TestSoundCommand}" CommandParameter="shutter" />
-                    <Button Content="Сброс" Style="{StaticResource FlatButton}" Margin="8,0,0,0"
+                <CheckBox Content="{loc:Str Settings_Common_ShowCursor}" IsChecked="{Binding CaptureCursor}" />
+                <CheckBox Content="{loc:Str Settings_Shots_RememberRegion}" IsChecked="{Binding UsePreviouslySelectedRegion}" />
+                <CheckBox Content="{loc:Str Settings_Shots_PlaySound}" IsChecked="{Binding PlaySound}" />
+                <!-- Кнопки прибиты вправо, имя файла забирает остаток и обрезается: длинный перевод ряд не ломает -->
+                <DockPanel Margin="26,0,0,10" MaxWidth="614" HorizontalAlignment="Left" IsEnabled="{Binding PlaySound}">
+                    <TextBlock DockPanel.Dock="Left" Text="{loc:Str Settings_Shots_ShutterSound}" Style="{StaticResource Label}"
+                               Margin="0,0,12,0" MaxWidth="220" TextTrimming="CharacterEllipsis" />
+                    <Button DockPanel.Dock="Right" Content="{loc:Str Settings_Common_ResetShort}" Style="{StaticResource FlatButton}" Margin="8,0,0,0"
                             Command="{Binding ClearSoundCommand}" CommandParameter="shutter" />
-                </StackPanel>
-                <CheckBox Content="Открывать файл после сохранения" IsChecked="{Binding OpenFileAfterSave}" />
+                    <Button DockPanel.Dock="Right" Content="{loc:Str Settings_Common_Listen}" Style="{StaticResource FlatButton}" Margin="8,0,0,0"
+                            Command="{Binding TestSoundCommand}" CommandParameter="shutter" />
+                    <Button DockPanel.Dock="Right" Content="{loc:Str Settings_Common_Browse}" Style="{StaticResource FlatButton}" Margin="8,0,0,0"
+                            Command="{Binding BrowseSoundCommand}" CommandParameter="shutter" />
+                    <TextBlock Text="{Binding ShutterSoundDisplay}" VerticalAlignment="Center"
+                               Foreground="{StaticResource TextMutedBrush}" TextTrimming="CharacterEllipsis" />
+                </DockPanel>
+                <CheckBox Content="{loc:Str Settings_Shots_OpenAfterSave}" IsChecked="{Binding OpenFileAfterSave}" />
             </StackPanel>
         </TabItem>
 
         <!-- ================= Видео ================= -->
-        <TabItem Header="Видео" Style="{StaticResource NavTabItem}">
+        <TabItem Header="{loc:Str Settings_Tab_Video}" Style="{StaticResource NavTabItem}">
             <StackPanel MaxWidth="640" HorizontalAlignment="Left">
-                <TextBlock Text="Куда сохранять видео" Style="{StaticResource SectionHeader}" />
+                <TextBlock Text="{loc:Str Settings_Video_SaveHeader}" Style="{StaticResource SectionHeader}" />
                 <Grid>
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="Auto" MinWidth="110" />
@@ -245,82 +251,84 @@
                         <ColumnDefinition Width="Auto" />
                     </Grid.ColumnDefinitions>
                     <Grid.RowDefinitions><RowDefinition /><RowDefinition /></Grid.RowDefinitions>
-                    <TextBlock Grid.Row="0" Text="Папка" Style="{StaticResource Label}" Margin="0,0,12,10" />
+                    <TextBlock Grid.Row="0" Text="{loc:Str Settings_Common_Folder}" Style="{StaticResource Label}" Margin="0,0,12,10" />
                     <TextBox Grid.Row="0" Grid.Column="1" Text="{Binding VideoSavePath, UpdateSourceTrigger=LostFocus}" />
-                    <Button Grid.Row="0" Grid.Column="2" Content="Обзор…" Style="{StaticResource FlatButton}" Margin="8,0,0,10" Command="{Binding BrowseVideoFolderCommand}" />
-                    <TextBlock Grid.Row="1" Text="Имя файла" Style="{StaticResource Label}" Margin="0,0,12,10" />
+                    <Button Grid.Row="0" Grid.Column="2" Content="{loc:Str Settings_Common_Browse}" Style="{StaticResource FlatButton}" Margin="8,0,0,10" Command="{Binding BrowseVideoFolderCommand}" />
+                    <TextBlock Grid.Row="1" Text="{loc:Str Settings_Common_FileName}" Style="{StaticResource Label}" Margin="0,0,12,10" />
                     <TextBox Grid.Row="1" Grid.Column="1" Text="{Binding VideoFileNameTemplate, UpdateSourceTrigger=LostFocus}" />
                 </Grid>
 
-                <TextBlock Text="Качество записи" Style="{StaticResource SubHeader}" />
+                <TextBlock Text="{loc:Str Settings_Video_QualityHeader}" Style="{StaticResource SubHeader}" />
                 <ComboBox ItemsSource="{Binding VideoQualities}" SelectedValuePath="Key" DisplayMemberPath="Value" SelectedValue="{Binding VideoQualityLevel}" MinWidth="300" />
                 <StackPanel Orientation="Horizontal">
-                    <TextBlock Text="Максимальная длительность, минут" Style="{StaticResource Label}" Margin="0,0,12,10" />
+                    <TextBlock Text="{loc:Str Settings_Video_MaxDuration}" Style="{StaticResource Label}" Margin="0,0,12,10" />
                     <TextBox Text="{Binding MaxVideoDurationMinutes, UpdateSourceTrigger=LostFocus}" Width="80" />
                 </StackPanel>
 
-                <TextBlock Text="Источники звука" Style="{StaticResource SubHeader}" />
+                <TextBlock Text="{loc:Str Settings_Video_AudioHeader}" Style="{StaticResource SubHeader}" />
                 <Grid>
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="Auto" MinWidth="150" />
                         <ColumnDefinition Width="*" />
                     </Grid.ColumnDefinitions>
                     <Grid.RowDefinitions><RowDefinition /><RowDefinition /><RowDefinition /></Grid.RowDefinitions>
-                    <TextBlock Grid.Row="0" Text="Микрофон" Style="{StaticResource Label}" Margin="0,0,12,10" />
+                    <TextBlock Grid.Row="0" Text="{loc:Str Settings_Video_Microphone}" Style="{StaticResource Label}" Margin="0,0,12,10" />
                     <ComboBox Grid.Row="0" Grid.Column="1" ItemsSource="{Binding MicrophoneDevices}" SelectedValuePath="Key" DisplayMemberPath="Value" SelectedValue="{Binding InputAudioDeviceId}" MinWidth="320" />
-                    <TextBlock Grid.Row="1" Text="Системный звук" Style="{StaticResource Label}" Margin="0,0,12,10" />
+                    <TextBlock Grid.Row="1" Text="{loc:Str Settings_Video_SystemAudio}" Style="{StaticResource Label}" Margin="0,0,12,10" />
                     <ComboBox Grid.Row="1" Grid.Column="1" ItemsSource="{Binding SystemAudioDevices}" SelectedValuePath="Key" DisplayMemberPath="Value" SelectedValue="{Binding OutputAudioDeviceId}" MinWidth="320" />
-                    <TextBlock Grid.Row="2" Text="Веб-камера" Style="{StaticResource Label}" Margin="0,0,12,10" />
+                    <TextBlock Grid.Row="2" Text="{loc:Str Settings_Video_Camera}" Style="{StaticResource Label}" Margin="0,0,12,10" />
                     <ComboBox Grid.Row="2" Grid.Column="1" ItemsSource="{Binding CameraDevices}" SelectedValuePath="Key" DisplayMemberPath="Value" SelectedValue="{Binding CameraDeviceId}" MinWidth="320" />
                 </Grid>
 
-                <TextBlock Text="Прочее" Style="{StaticResource SubHeader}" />
-                <CheckBox Content="Показывать курсор мыши" IsChecked="{Binding CaptureCursorVideo}" />
-                <CheckBox Content="Показывать подсветку курсора мыши" IsChecked="{Binding HighlightMousePointer}" />
-                <CheckBox Content="Показывать подсветку кликов мыши" IsChecked="{Binding HighlightMouseClicks}" />
-                <CheckBox Content="Показывать панель управления во время записи" IsChecked="{Binding ShowVideoControlPanel}" />
-                <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
-                    <TextBlock Text="Звук начала записи" Style="{StaticResource Label}" Margin="0,0,12,0" MinWidth="150" />
-                    <TextBlock Text="{Binding RecordStartSoundDisplay}" VerticalAlignment="Center" MinWidth="140"
-                               Foreground="{StaticResource TextMutedBrush}" TextTrimming="CharacterEllipsis" MaxWidth="200" />
-                    <Button Content="Обзор…" Style="{StaticResource FlatButton}" Margin="10,0,0,0" Command="{Binding BrowseSoundCommand}" CommandParameter="start" />
-                    <Button Content="Прослушать" Style="{StaticResource FlatButton}" Margin="8,0,0,0" Command="{Binding TestSoundCommand}" CommandParameter="start" />
-                    <Button Content="Сброс" Style="{StaticResource FlatButton}" Margin="8,0,0,0" Command="{Binding ClearSoundCommand}" CommandParameter="start" />
-                </StackPanel>
-                <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
-                    <TextBlock Text="Звук конца записи" Style="{StaticResource Label}" Margin="0,0,12,0" MinWidth="150" />
-                    <TextBlock Text="{Binding RecordStopSoundDisplay}" VerticalAlignment="Center" MinWidth="140"
-                               Foreground="{StaticResource TextMutedBrush}" TextTrimming="CharacterEllipsis" MaxWidth="200" />
-                    <Button Content="Обзор…" Style="{StaticResource FlatButton}" Margin="10,0,0,0" Command="{Binding BrowseSoundCommand}" CommandParameter="stop" />
-                    <Button Content="Прослушать" Style="{StaticResource FlatButton}" Margin="8,0,0,0" Command="{Binding TestSoundCommand}" CommandParameter="stop" />
-                    <Button Content="Сброс" Style="{StaticResource FlatButton}" Margin="8,0,0,0" Command="{Binding ClearSoundCommand}" CommandParameter="stop" />
-                </StackPanel>
-                <CheckBox Content="Начинать запись сразу после выделения области" IsChecked="{Binding StartRecordingImmediately}" />
-                <TextBlock Style="{StaticResource Hint}" Margin="0,8,0,0" Text="Окно камеры можно перетаскивать внутри области, менять размер за правый нижний угол; двойной клик меняет форму." />
+                <TextBlock Text="{loc:Str Settings_Common_Other}" Style="{StaticResource SubHeader}" />
+                <CheckBox Content="{loc:Str Settings_Common_ShowCursor}" IsChecked="{Binding CaptureCursorVideo}" />
+                <CheckBox Content="{loc:Str Settings_Video_HighlightPointer}" IsChecked="{Binding HighlightMousePointer}" />
+                <CheckBox Content="{loc:Str Settings_Video_HighlightClicks}" IsChecked="{Binding HighlightMouseClicks}" />
+                <CheckBox Content="{loc:Str Settings_Video_ShowControlPanel}" IsChecked="{Binding ShowVideoControlPanel}" />
+                <DockPanel Margin="0,0,0,8" MaxWidth="640" HorizontalAlignment="Left">
+                    <TextBlock DockPanel.Dock="Left" Text="{loc:Str Settings_Video_StartSound}" Style="{StaticResource Label}"
+                               Margin="0,0,12,0" MinWidth="150" MaxWidth="220" TextTrimming="CharacterEllipsis" />
+                    <Button DockPanel.Dock="Right" Content="{loc:Str Settings_Common_ResetShort}" Style="{StaticResource FlatButton}" Margin="8,0,0,0" Command="{Binding ClearSoundCommand}" CommandParameter="start" />
+                    <Button DockPanel.Dock="Right" Content="{loc:Str Settings_Common_Listen}" Style="{StaticResource FlatButton}" Margin="8,0,0,0" Command="{Binding TestSoundCommand}" CommandParameter="start" />
+                    <Button DockPanel.Dock="Right" Content="{loc:Str Settings_Common_Browse}" Style="{StaticResource FlatButton}" Margin="8,0,0,0" Command="{Binding BrowseSoundCommand}" CommandParameter="start" />
+                    <TextBlock Text="{Binding RecordStartSoundDisplay}" VerticalAlignment="Center"
+                               Foreground="{StaticResource TextMutedBrush}" TextTrimming="CharacterEllipsis" />
+                </DockPanel>
+                <DockPanel Margin="0,0,0,8" MaxWidth="640" HorizontalAlignment="Left">
+                    <TextBlock DockPanel.Dock="Left" Text="{loc:Str Settings_Video_StopSound}" Style="{StaticResource Label}"
+                               Margin="0,0,12,0" MinWidth="150" MaxWidth="220" TextTrimming="CharacterEllipsis" />
+                    <Button DockPanel.Dock="Right" Content="{loc:Str Settings_Common_ResetShort}" Style="{StaticResource FlatButton}" Margin="8,0,0,0" Command="{Binding ClearSoundCommand}" CommandParameter="stop" />
+                    <Button DockPanel.Dock="Right" Content="{loc:Str Settings_Common_Listen}" Style="{StaticResource FlatButton}" Margin="8,0,0,0" Command="{Binding TestSoundCommand}" CommandParameter="stop" />
+                    <Button DockPanel.Dock="Right" Content="{loc:Str Settings_Common_Browse}" Style="{StaticResource FlatButton}" Margin="8,0,0,0" Command="{Binding BrowseSoundCommand}" CommandParameter="stop" />
+                    <TextBlock Text="{Binding RecordStopSoundDisplay}" VerticalAlignment="Center"
+                               Foreground="{StaticResource TextMutedBrush}" TextTrimming="CharacterEllipsis" />
+                </DockPanel>
+                <CheckBox Content="{loc:Str Settings_Video_StartImmediately}" IsChecked="{Binding StartRecordingImmediately}" />
+                <TextBlock Style="{StaticResource Hint}" Margin="0,8,0,0" Text="{loc:Str Settings_Video_CameraHint}" />
             </StackPanel>
         </TabItem>
 
         <!-- ================= О программе ================= -->
-        <TabItem Header="О программе" Style="{StaticResource NavTabItem}">
+        <TabItem Header="{loc:Str Settings_Tab_About}" Style="{StaticResource NavTabItem}">
             <StackPanel MaxWidth="640" HorizontalAlignment="Left">
                 <StackPanel Orientation="Horizontal" Margin="0,0,0,16">
                     <Image Source="pack://application:,,,/Assets/kadr-logo.png" Width="48" Height="48" Margin="0,0,16,0"
                            RenderOptions.BitmapScalingMode="HighQuality" />
                     <StackPanel VerticalAlignment="Center">
                         <TextBlock Text="{Binding Version}" FontSize="22" FontWeight="SemiBold" Foreground="{StaticResource TextBrush}" />
-                        <TextBlock Text="Скриншоты и запись экрана. Бесплатно, для личного использования." Foreground="{StaticResource TextMutedBrush}" />
+                        <TextBlock Text="{loc:Str Settings_About_Tagline}" Foreground="{StaticResource TextMutedBrush}" />
                     </StackPanel>
                 </StackPanel>
-                <TextBlock Text="Файлы программы" Style="{StaticResource SubHeader}" />
+                <TextBlock Text="{loc:Str Settings_About_FilesHeader}" Style="{StaticResource SubHeader}" />
                 <TextBlock Text="{Binding SettingsFile}" Foreground="{StaticResource TextMutedBrush}" Margin="0,0,0,10" TextWrapping="Wrap" />
                 <StackPanel Orientation="Horizontal">
-                    <Button Content="Открыть папку логов" Style="{StaticResource FlatButton}" Margin="0,0,8,0" Command="{Binding OpenLogFolderCommand}" />
-                    <Button Content="Открыть папку данных" Style="{StaticResource FlatButton}" Command="{Binding OpenDataFolderCommand}" />
+                    <Button Content="{loc:Str Settings_About_OpenLogs}" Style="{StaticResource FlatButton}" Margin="0,0,8,0" Command="{Binding OpenLogFolderCommand}" />
+                    <Button Content="{loc:Str Settings_About_OpenData}" Style="{StaticResource FlatButton}" Command="{Binding OpenDataFolderCommand}" />
                 </StackPanel>
-                <TextBlock Text="Windows 10 (сборка 19041 и новее) и Windows 11, .NET 8." Style="{StaticResource Hint}" Margin="0,8,0,0" />
-                <TextBlock Text="Лицензия" Style="{StaticResource SubHeader}" />
+                <TextBlock Text="{loc:Str Settings_About_Requirements}" Style="{StaticResource Hint}" Margin="0,8,0,0" />
+                <TextBlock Text="{loc:Str Settings_About_LicenseHeader}" Style="{StaticResource SubHeader}" />
                 <TextBlock Style="{StaticResource Hint}" Margin="0"
-                           Text="© Mike Alimov. Kadr распространяется по лицензии PolyForm Noncommercial 1.0.0: только для некоммерческого использования, без гарантий. Сторонние библиотеки: CommunityToolkit.Mvvm, H.NotifyIcon, Microsoft.Extensions, NAudio, Vortice.Windows (MIT), NLog (BSD-3-Clause). Кодеки, OCR и захват экрана предоставляет Windows." />
+                           Text="{loc:Str Settings_About_License}" />
             </StackPanel>
         </TabItem>
     </TabControl>
