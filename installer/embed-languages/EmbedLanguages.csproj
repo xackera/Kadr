@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Складывает языковые трансформы внутрь базового MSI. Отдельная программа, а не скрипт:
+    автоматизация Windows Installer из PowerShell на записи потока ведёт себя непредсказуемо,
+    а типизированный API WiX (DTF) делает то же самое однозначно.
+  -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>EmbedLanguages</AssemblyName>
+    <RootNamespace>Kadr.Installer.EmbedLanguages</RootNamespace>
+    <!-- Папка вне src: в решение программы этот инструмент не входит -->
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="WixToolset.Dtf.WindowsInstaller" Version="5.0.2" />
+  </ItemGroup>
+
+</Project>

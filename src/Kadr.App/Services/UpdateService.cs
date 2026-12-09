@@ -11,7 +11,6 @@ using Kadr.App.Startup;
 using Kadr.App.Views;
 using Kadr.Common.Settings;
 using Microsoft.Extensions.Logging;
-using Microsoft.Win32;
 using Kadr.App.Localization;
 
 namespace Kadr.App.Services;
@@ -29,7 +28,6 @@ public sealed class UpdateService : IDisposable
 {
     public const string DefaultSource = "https://api.github.com/repos/xackera/Kadr/releases/latest";
     public const string ReleasesPage = "https://github.com/xackera/Kadr/releases/latest";
-    private const string InstallRegistryKey = @"Software\Mike Alimov\Kadr";
     private static readonly TimeSpan CheckInterval = TimeSpan.FromHours(24);
 
     private readonly SettingsStore _store;
@@ -178,20 +176,10 @@ public sealed class UpdateService : IDisposable
     /// <summary>Обновить установщиком можно только копию, установленную из MSI и запущенную из папки установки.</summary>
     public bool CanInstall => !_paths.IsPortable && InstallFolder() is { } folder && SamePath(folder, AppContext.BaseDirectory);
 
-    private static string? InstallFolder() => ReadInstallValue("InstallFolder") as string;
+    private static string? InstallFolder() => InstallRegistry.Read("InstallFolder") as string;
 
     /// <summary>Ярлык на рабочем столе ставится компонентом, ключ которого — это значение реестра.</summary>
-    private static bool HasDesktopShortcut() => ReadInstallValue("desktopShortcut") is not null;
-
-    private static object? ReadInstallValue(string name)
-    {
-        try
-        {
-            using var key = RegistryKey.OpenBaseKey(RegistryHive.LocalMachine, RegistryView.Registry64).OpenSubKey(InstallRegistryKey);
-            return key?.GetValue(name);
-        }
-        catch { return null; }
-    }
+    private static bool HasDesktopShortcut() => InstallRegistry.Read("desktopShortcut") is not null;
 
     // ---- Загрузка
 

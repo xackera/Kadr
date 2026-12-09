@@ -28,6 +28,9 @@ public sealed class SettingsStore
     private string _lastSavedJson = "";
 
     public string FilePath { get; }
+
+    /// <summary>Файла настроек не было: запуск первый, можно взять значения, выбранные при установке.</summary>
+    public bool FirstRun { get; private set; }
     public AppSettings Current { get; private set; } = new();
 
     /// <summary>Вызывается после сохранения, если JSON изменился. Аргументы: старые и новые настройки.</summary>
@@ -47,7 +50,8 @@ public sealed class SettingsStore
             AppSettings loaded;
             try
             {
-                if (File.Exists(FilePath))
+                FirstRun = !File.Exists(FilePath);
+                if (!FirstRun)
                 {
                     var json = File.ReadAllText(FilePath);
                     loaded = JsonSerializer.Deserialize<AppSettings>(json, JsonOptions) ?? new AppSettings();

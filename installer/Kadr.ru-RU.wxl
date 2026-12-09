@@ -11,4 +11,10 @@
   <String Id="ShortcutsSubtitle" Value="Выберите, что сделать после установки" />
   <String Id="DesktopShortcutText" Value="Создать ярлык на рабочем столе" />
 
+  <String Id="LanguageLabel" Value="Язык программы" />
+  <String Id="LanguageAuto" Value="Как в Windows" />
+  <String Id="LanguageRussian" Value="Русский" />
+  <String Id="LanguageEnglish" Value="Английский" />
+  <String Id="LanguageUzbekLatin" Value="Узбекский (латиница)" />
+  <String Id="LanguageUzbekCyrillic" Value="Узбекский (кириллица)" />
 </WixLocalization>

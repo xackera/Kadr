@@ -70,6 +70,13 @@
     <Property Id="WIXUI_EXITDIALOGOPTIONALCHECKBOX" Value="1" />
     <Property Id="INSTALLDESKTOPSHORTCUT" Value="1" Secure="yes" />
 
+    <!--
+      Язык самой программы. "auto" — как в Windows: программа сама разберёт культуру системы,
+      а незнакомой системе достанется английский. Выбор уходит в реестр и читается один раз,
+      при первом запуске, пока settings.json ещё нет.
+    -->
+    <Property Id="KADRLANGUAGE" Value="auto" Secure="yes" />
+
     <SetProperty Id="WixShellExecTarget" Value="[INSTALLFOLDER]Kadr.exe" After="CostFinalize" Sequence="ui" />
     <CustomAction Id="LaunchApplication" DllEntry="WixShellExec" Impersonate="yes" BinaryRef="$(UtilCA)" />
 
@@ -82,7 +89,19 @@
         <Control Id="Description" Type="Text" X="25" Y="23" Width="320" Height="15" Transparent="yes" NoPrefix="yes"
                  Text="!(loc.ShortcutsSubtitle)" />
         <Control Id="BannerLine" Type="Line" X="0" Y="44" Width="370" Height="0" />
-        <Control Id="DesktopCheckBox" Type="CheckBox" X="20" Y="80" Width="330" Height="17"
+        <Control Id="LanguageLabel" Type="Text" X="20" Y="66" Width="330" Height="12" NoPrefix="yes"
+                 Text="!(loc.LanguageLabel)" />
+        <Control Id="LanguageCombo" Type="ComboBox" X="20" Y="80" Width="200" Height="17" ComboList="yes"
+                 Property="KADRLANGUAGE" Sorted="yes">
+          <ComboBox Property="KADRLANGUAGE">
+            <ListItem Value="auto" Text="!(loc.LanguageAuto)" />
+            <ListItem Value="ru" Text="!(loc.LanguageRussian)" />
+            <ListItem Value="en" Text="!(loc.LanguageEnglish)" />
+            <ListItem Value="uz" Text="!(loc.LanguageUzbekLatin)" />
+            <ListItem Value="uz-Cyrl" Text="!(loc.LanguageUzbekCyrillic)" />
+          </ComboBox>
+        </Control>
+        <Control Id="DesktopCheckBox" Type="CheckBox" X="20" Y="112" Width="330" Height="17"
                  Property="INSTALLDESKTOPSHORTCUT" CheckBoxValue="1" Text="!(loc.DesktopShortcutText)" />
         <Control Id="BottomLine" Type="Line" X="0" Y="234" Width="370" Height="0" />
         <Control Id="Back" Type="PushButton" X="180" Y="243" Width="56" Height="17" Text="!(loc.WixUIBack)" />
@@ -130,6 +149,7 @@
         <RegistryValue Root="HKLM" Key="Software\$(Manufacturer)\$(ProductName)" Name="installed" Type="integer" Value="1" KeyPath="yes" />
         <!-- По этой папке программа отличает установленную копию (её можно обновить установщиком) от портативной -->
         <RegistryValue Root="HKLM" Key="Software\$(Manufacturer)\$(ProductName)" Name="InstallFolder" Type="string" Value="[INSTALLFOLDER]" />
+        <RegistryValue Root="HKLM" Key="Software\$(Manufacturer)\$(ProductName)" Name="SetupLanguage" Type="string" Value="[KADRLANGUAGE]" />
       </Component>
 
       <Component Id="DesktopShortcut" Directory="DesktopFolder" Guid="2f8e6c14-9a37-4d51-b0c2-5e93a7d61b48"

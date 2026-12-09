@@ -11,4 +11,10 @@
   <String Id="ShortcutsSubtitle" Value="Choose what to do after the installation" />
   <String Id="DesktopShortcutText" Value="Create a desktop shortcut" />
 
+  <String Id="LanguageLabel" Value="Program language" />
+  <String Id="LanguageAuto" Value="Same as Windows" />
+  <String Id="LanguageRussian" Value="Russian" />
+  <String Id="LanguageEnglish" Value="English" />
+  <String Id="LanguageUzbekLatin" Value="Uzbek (Latin)" />
+  <String Id="LanguageUzbekCyrillic" Value="Uzbek (Cyrillic)" />
 </WixLocalization>

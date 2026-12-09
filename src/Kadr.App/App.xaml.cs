@@ -73,6 +73,13 @@ public partial class App : Application
             store.Load();
             _logger.LogInformation("Настройки загружены из {Path}", store.FilePath);
 
+            // Первый запуск после установки: язык, выбранный в установщике, важнее языка Windows.
+            if (store.FirstRun && InstallRegistry.SetupLanguage() is { } chosen)
+            {
+                store.Update(s => s.Language = chosen);
+                _logger.LogInformation("Язык выбран при установке: {Language}", chosen);
+            }
+
             // Язык ставим до первого окна и меню трея.
             Loc.Apply(store.Current.Language);
             FileNameDefaults.Apply(store);
