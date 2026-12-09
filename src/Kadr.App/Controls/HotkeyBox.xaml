@@ -11,7 +11,7 @@
             </Grid.ColumnDefinitions>
             <TextBlock x:Name="Text" Margin="12,0" VerticalAlignment="Center" FontSize="14" Foreground="{StaticResource TextBrush}" />
             <Button x:Name="ClearButton" Grid.Column="1" Width="26" Height="26" Margin="0,0,4,0" Cursor="Hand"
-                    Background="Transparent" BorderThickness="0" ToolTip="{loc:Str Hotkey_Clear}" Focusable="False" Click="Clear_Click">
+                    Background="Transparent" BorderThickness="0" ToolTip="{loc:Str Hotkey_Clear}" AutomationProperties.Name="{loc:Str Hotkey_Clear}" Focusable="False" Click="Clear_Click">
                 <Button.Template>
                     <ControlTemplate TargetType="Button">
                         <Grid Background="Transparent">

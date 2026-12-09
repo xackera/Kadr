@@ -4,7 +4,7 @@
         xmlns:loc="clr-namespace:Kadr.App.Localization"
              Focusable="False">
     <UserControl.Resources>
-        <Style x:Key="ActionButton" TargetType="Button">
+        <Style x:Key="ActionButton" TargetType="Button" BasedOn="{StaticResource IconControl}">
             <Setter Property="Width" Value="36" />
             <Setter Property="Height" Value="36" />
             <Setter Property="Margin" Value="0,1" />

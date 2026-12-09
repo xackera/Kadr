@@ -5,7 +5,7 @@
         Title="Kadr" WindowStyle="None" AllowsTransparency="True" Background="Transparent"
         ResizeMode="NoResize" ShowInTaskbar="False" Topmost="True" SizeToContent="WidthAndHeight" ShowActivated="True">
     <Window.Resources>
-        <Style x:Key="PanelButton" TargetType="Button">
+        <Style x:Key="PanelButton" TargetType="Button" BasedOn="{StaticResource IconControl}">
             <Setter Property="Height" Value="34" />
             <Setter Property="MinWidth" Value="36" />
             <Setter Property="Padding" Value="8,0" />
@@ -29,7 +29,7 @@
                 </Setter.Value>
             </Setter>
         </Style>
-        <Style x:Key="ToggleIcon" TargetType="ToggleButton">
+        <Style x:Key="ToggleIcon" TargetType="ToggleButton" BasedOn="{StaticResource IconControl}">
             <Setter Property="Width" Value="36" />
             <Setter Property="Height" Value="34" />
             <Setter Property="Cursor" Value="Hand" />

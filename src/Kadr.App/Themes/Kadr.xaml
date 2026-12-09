@@ -17,6 +17,12 @@
     <SolidColorBrush x:Key="RecordBrush" Color="{StaticResource RecordColor}" />
     <SolidColorBrush x:Key="PanelBrush" Color="White" />
 
+    <!-- Доступность: у кнопки с иконкой вместо подписи диктор прочитал бы глиф шрифта
+         или ничего. Имя берётся из подсказки: она уже переведена и меняется с языком. -->
+    <Style x:Key="IconControl" TargetType="Control">
+        <Setter Property="AutomationProperties.Name" Value="{Binding RelativeSource={RelativeSource Self}, Path=ToolTip}" />
+    </Style>
+
     <Style x:Key="SectionHeader" TargetType="TextBlock">
         <Setter Property="FontSize" Value="20" />
         <Setter Property="FontWeight" Value="SemiBold" />

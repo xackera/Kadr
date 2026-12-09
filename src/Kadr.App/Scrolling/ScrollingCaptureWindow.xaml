@@ -5,7 +5,7 @@
         Title="Kadr" WindowStyle="None" AllowsTransparency="True" Background="Transparent"
         ResizeMode="NoResize" ShowInTaskbar="False" Topmost="True" ShowActivated="True" Focusable="True">
     <Window.Resources>
-        <Style x:Key="PanelButton" TargetType="Button">
+        <Style x:Key="PanelButton" TargetType="Button" BasedOn="{StaticResource IconControl}">
             <Setter Property="Height" Value="36" />
             <Setter Property="MinWidth" Value="36" />
             <Setter Property="Padding" Value="8,0" />

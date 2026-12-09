@@ -19,7 +19,7 @@
                 <TextBlock Text="{loc:Str Settings_General_Header}" Style="{StaticResource SectionHeader}" />
 
                 <TextBlock Text="{loc:Str Settings_General_Language}" Style="{StaticResource SubHeader}" Margin="0,0,0,6" />
-                <ComboBox ItemsSource="{Binding Languages}" SelectedValuePath="Key" DisplayMemberPath="Value"
+                <ComboBox AutomationProperties.Name="{loc:Str Settings_General_Language}" ItemsSource="{Binding Languages}" SelectedValuePath="Key" DisplayMemberPath="Value"
                           SelectedValue="{Binding Language}" MinWidth="260" Margin="0,0,0,14" />
 
                 <CheckBox Content="{loc:Str Settings_General_Autostart}" IsChecked="{Binding AutostartOn}" />
@@ -27,7 +27,7 @@
                 <TextBlock Style="{StaticResource Hint}" Text="{loc:Str Settings_General_SilentMode_Hint}" />
 
                 <TextBlock Text="{loc:Str Settings_General_TrayClick}" Style="{StaticResource SubHeader}" />
-                <ComboBox ItemsSource="{Binding TrayActions}" SelectedValuePath="Key" DisplayMemberPath="Value"
+                <ComboBox AutomationProperties.Name="{loc:Str Settings_General_TrayClick}" ItemsSource="{Binding TrayActions}" SelectedValuePath="Key" DisplayMemberPath="Value"
                           SelectedValue="{Binding TrayLeftClickAction}" MinWidth="260" />
 
                 <TextBlock Text="{loc:Str Settings_General_Updates}" Style="{StaticResource SubHeader}" />
@@ -55,17 +55,17 @@
                         <RowDefinition Height="46" /><RowDefinition Height="46" /><RowDefinition Height="46" />
                     </Grid.RowDefinitions>
                     <TextBlock Grid.Row="0" Text="{loc:Str Settings_Hotkeys_RegionScreenshot}" Style="{StaticResource Label}" />
-                    <c:HotkeyBox Grid.Row="0" Grid.Column="1" Hotkey="{Binding HotkeyRegion}" />
+                    <c:HotkeyBox Grid.Row="0" Grid.Column="1" Hotkey="{Binding HotkeyRegion}" AutomationProperties.Name="{loc:Str Settings_Hotkeys_RegionScreenshot}" />
                     <TextBlock Grid.Row="1" Text="{loc:Str Settings_Hotkeys_WindowScreenshot}" Style="{StaticResource Label}" />
-                    <c:HotkeyBox Grid.Row="1" Grid.Column="1" Hotkey="{Binding HotkeyActiveWindow}" />
+                    <c:HotkeyBox Grid.Row="1" Grid.Column="1" Hotkey="{Binding HotkeyActiveWindow}" AutomationProperties.Name="{loc:Str Settings_Hotkeys_WindowScreenshot}" />
                     <TextBlock Grid.Row="2" Text="{loc:Str Settings_Hotkeys_MonitorScreenshot}" Style="{StaticResource Label}" />
-                    <c:HotkeyBox Grid.Row="2" Grid.Column="1" Hotkey="{Binding HotkeyActiveMonitor}" />
+                    <c:HotkeyBox Grid.Row="2" Grid.Column="1" Hotkey="{Binding HotkeyActiveMonitor}" AutomationProperties.Name="{loc:Str Settings_Hotkeys_MonitorScreenshot}" />
                     <TextBlock Grid.Row="3" Text="{loc:Str Settings_Hotkeys_DesktopScreenshot}" Style="{StaticResource Label}" />
-                    <c:HotkeyBox Grid.Row="3" Grid.Column="1" Hotkey="{Binding HotkeyDesktop}" />
+                    <c:HotkeyBox Grid.Row="3" Grid.Column="1" Hotkey="{Binding HotkeyDesktop}" AutomationProperties.Name="{loc:Str Settings_Hotkeys_DesktopScreenshot}" />
                     <TextBlock Grid.Row="4" Text="{loc:Str Settings_Hotkeys_VideoToggle}" Style="{StaticResource Label}" />
-                    <c:HotkeyBox Grid.Row="4" Grid.Column="1" Hotkey="{Binding HotkeyVideo}" />
+                    <c:HotkeyBox Grid.Row="4" Grid.Column="1" Hotkey="{Binding HotkeyVideo}" AutomationProperties.Name="{loc:Str Settings_Hotkeys_VideoToggle}" />
                     <TextBlock Grid.Row="5" Text="{loc:Str Settings_Hotkeys_VideoPause}" Style="{StaticResource Label}" />
-                    <c:HotkeyBox Grid.Row="5" Grid.Column="1" Hotkey="{Binding HotkeyPause}" />
+                    <c:HotkeyBox Grid.Row="5" Grid.Column="1" Hotkey="{Binding HotkeyPause}" AutomationProperties.Name="{loc:Str Settings_Hotkeys_VideoPause}" />
                 </Grid>
                 <CheckBox Margin="0,16,0,10" Content="{loc:Str Settings_Hotkeys_MouseScreenshot}" IsChecked="{Binding UseMouseButtonsForScreenshot}" />
                 <CheckBox Content="{loc:Str Settings_Hotkeys_MouseVideo}" IsChecked="{Binding UseMouseButtonsForVideo}" />
@@ -104,7 +104,7 @@
                                     <ColumnDefinition Width="Auto" />
                                 </Grid.ColumnDefinitions>
                                 <TextBlock Text="{Binding Title}" Style="{StaticResource Label}" />
-                                <c:HotkeyBox Grid.Column="1" AllowPlainKeys="True" Hotkey="{Binding Hotkey}" />
+                                <c:HotkeyBox Grid.Column="1" AllowPlainKeys="True" Hotkey="{Binding Hotkey}" AutomationProperties.Name="{Binding Title}" />
                             </Grid>
                         </DataTemplate>
                     </ItemsControl.ItemTemplate>
@@ -149,11 +149,11 @@
                         <RowDefinition /><RowDefinition /><RowDefinition />
                     </Grid.RowDefinitions>
                     <TextBlock Grid.Row="0" Text="{loc:Str Settings_Common_Folder}" Style="{StaticResource Label}" Margin="0,0,12,10" />
-                    <TextBox Grid.Row="0" Grid.Column="1" Text="{Binding ScreenshotsPath, UpdateSourceTrigger=LostFocus}" />
-                    <Button Grid.Row="0" Grid.Column="2" Content="{loc:Str Settings_Common_Browse}" Style="{StaticResource FlatButton}" Margin="8,0,0,10"
+                    <TextBox Grid.Row="0" Grid.Column="1" Text="{Binding ScreenshotsPath, UpdateSourceTrigger=LostFocus}" AutomationProperties.Name="{loc:Str Settings_Common_Folder}" />
+                    <Button AutomationProperties.HelpText="{loc:Str Settings_Shots_SaveHeader}" Grid.Row="0" Grid.Column="2" Content="{loc:Str Settings_Common_Browse}" Style="{StaticResource FlatButton}" Margin="8,0,0,10"
                             Command="{Binding BrowseScreenshotsFolderCommand}" />
                     <TextBlock Grid.Row="1" Text="{loc:Str Settings_Common_FileName}" Style="{StaticResource Label}" Margin="0,0,12,10" />
-                    <TextBox Grid.Row="1" Grid.Column="1" Text="{Binding ScreenshotFileNameTemplate, UpdateSourceTrigger=PropertyChanged}" />
+                    <TextBox Grid.Row="1" Grid.Column="1" Text="{Binding ScreenshotFileNameTemplate, UpdateSourceTrigger=PropertyChanged}" AutomationProperties.Name="{loc:Str Settings_Common_FileName}" />
                     <Button Grid.Row="1" Grid.Column="2" Content="{loc:Str Settings_Common_Reset}" Style="{StaticResource FlatButton}" Margin="8,0,0,10"
                             Command="{Binding ResetTemplateCommand}" />
                     <StackPanel Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="2">
@@ -166,9 +166,9 @@
                 <TextBlock Text="{loc:Str Settings_Shots_FormatHeader}" Style="{StaticResource SubHeader}" />
                 <StackPanel Orientation="Horizontal">
                     <TextBlock Text="{loc:Str Settings_Shots_SaveAs}" Style="{StaticResource Label}" Margin="0,0,12,10" />
-                    <ComboBox ItemsSource="{Binding FileTypes}" SelectedValuePath="Key" DisplayMemberPath="Value" SelectedValue="{Binding ScreenshotFileType}" MinWidth="120" />
+                    <ComboBox AutomationProperties.Name="{loc:Str Settings_Shots_SaveAs}" ItemsSource="{Binding FileTypes}" SelectedValuePath="Key" DisplayMemberPath="Value" SelectedValue="{Binding ScreenshotFileType}" MinWidth="120" />
                     <TextBlock Text="{loc:Str Settings_Shots_JpegQuality}" Style="{StaticResource Label}" Margin="24,0,12,10" Visibility="{Binding IsJpeg, Converter={StaticResource BoolToVisibility}}" />
-                    <ComboBox ItemsSource="{Binding JpegQualities}" SelectedValuePath="Key" DisplayMemberPath="Value" SelectedValue="{Binding JpegQuality}" MinWidth="80"
+                    <ComboBox AutomationProperties.Name="{loc:Str Settings_Shots_JpegQuality}" ItemsSource="{Binding JpegQualities}" SelectedValuePath="Key" DisplayMemberPath="Value" SelectedValue="{Binding JpegQuality}" MinWidth="80"
                               Visibility="{Binding IsJpeg, Converter={StaticResource BoolToVisibility}}" />
                 </StackPanel>
 
@@ -177,11 +177,11 @@
                 <CheckBox Content="{loc:Str Settings_Shots_Shadows}" IsChecked="{Binding DrawObjectShadows}" />
                 <StackPanel Orientation="Horizontal">
                     <TextBlock Text="{loc:Str Settings_Shots_DefaultElement}" Style="{StaticResource Label}" Margin="0,0,12,10" />
-                    <ComboBox ItemsSource="{Binding EditorDefaults}" SelectedValuePath="Key" DisplayMemberPath="Value" SelectedValue="{Binding EditorDefaultElement}" MinWidth="240" />
+                    <ComboBox AutomationProperties.Name="{loc:Str Settings_Shots_DefaultElement}" ItemsSource="{Binding EditorDefaults}" SelectedValuePath="Key" DisplayMemberPath="Value" SelectedValue="{Binding EditorDefaultElement}" MinWidth="240" />
                 </StackPanel>
                 <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
                     <TextBlock Text="{loc:Str Settings_Shots_Dim}" Style="{StaticResource Label}" />
-                    <Slider Width="200" Minimum="0" Maximum="90" TickFrequency="5" IsSnapToTickEnabled="True" VerticalAlignment="Center"
+                    <Slider AutomationProperties.Name="{loc:Str Settings_Shots_Dim}" Width="200" Minimum="0" Maximum="90" TickFrequency="5" IsSnapToTickEnabled="True" VerticalAlignment="Center"
                             Value="{Binding OverlayDimPercent}" />
                     <TextBlock Text="{Binding OverlayDimPercent, StringFormat={}{0} %}" Style="{StaticResource Label}" Margin="12,0,0,0" MinWidth="40" />
                 </StackPanel>
@@ -217,7 +217,7 @@
                 <TextBlock Text="{loc:Str Settings_Common_Other}" Style="{StaticResource SubHeader}" />
                 <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
                     <TextBlock Text="{loc:Str Settings_Shots_ActiveMonitorSource}" Style="{StaticResource Label}" />
-                    <ComboBox ItemsSource="{Binding ActiveMonitorSources}" SelectedValuePath="Key" DisplayMemberPath="Value"
+                    <ComboBox AutomationProperties.Name="{loc:Str Settings_Shots_ActiveMonitorSource}" ItemsSource="{Binding ActiveMonitorSources}" SelectedValuePath="Key" DisplayMemberPath="Value"
                               SelectedValue="{Binding ActiveMonitorSource}" MinWidth="240" Margin="0" VerticalAlignment="Center" />
                 </StackPanel>
                 <CheckBox Content="{loc:Str Settings_Common_ShowCursor}" IsChecked="{Binding CaptureCursor}" />
@@ -227,11 +227,11 @@
                 <DockPanel Margin="26,0,0,10" MaxWidth="614" HorizontalAlignment="Left" IsEnabled="{Binding PlaySound}">
                     <TextBlock DockPanel.Dock="Left" Text="{loc:Str Settings_Shots_ShutterSound}" Style="{StaticResource Label}"
                                Margin="0,0,12,0" MaxWidth="220" TextTrimming="CharacterEllipsis" />
-                    <Button DockPanel.Dock="Right" Content="{loc:Str Settings_Common_ResetShort}" Style="{StaticResource FlatButton}" Margin="8,0,0,0"
+                    <Button AutomationProperties.HelpText="{loc:Str Settings_Shots_ShutterSound}" DockPanel.Dock="Right" Content="{loc:Str Settings_Common_ResetShort}" Style="{StaticResource FlatButton}" Margin="8,0,0,0"
                             Command="{Binding ClearSoundCommand}" CommandParameter="shutter" />
-                    <Button DockPanel.Dock="Right" Content="{loc:Str Settings_Common_Listen}" Style="{StaticResource FlatButton}" Margin="8,0,0,0"
+                    <Button AutomationProperties.HelpText="{loc:Str Settings_Shots_ShutterSound}" DockPanel.Dock="Right" Content="{loc:Str Settings_Common_Listen}" Style="{StaticResource FlatButton}" Margin="8,0,0,0"
                             Command="{Binding TestSoundCommand}" CommandParameter="shutter" />
-                    <Button DockPanel.Dock="Right" Content="{loc:Str Settings_Common_Browse}" Style="{StaticResource FlatButton}" Margin="8,0,0,0"
+                    <Button AutomationProperties.HelpText="{loc:Str Settings_Shots_ShutterSound}" DockPanel.Dock="Right" Content="{loc:Str Settings_Common_Browse}" Style="{StaticResource FlatButton}" Margin="8,0,0,0"
                             Command="{Binding BrowseSoundCommand}" CommandParameter="shutter" />
                     <TextBlock Text="{Binding ShutterSoundDisplay}" VerticalAlignment="Center"
                                Foreground="{StaticResource TextMutedBrush}" TextTrimming="CharacterEllipsis" />
@@ -252,17 +252,17 @@
                     </Grid.ColumnDefinitions>
                     <Grid.RowDefinitions><RowDefinition /><RowDefinition /></Grid.RowDefinitions>
                     <TextBlock Grid.Row="0" Text="{loc:Str Settings_Common_Folder}" Style="{StaticResource Label}" Margin="0,0,12,10" />
-                    <TextBox Grid.Row="0" Grid.Column="1" Text="{Binding VideoSavePath, UpdateSourceTrigger=LostFocus}" />
-                    <Button Grid.Row="0" Grid.Column="2" Content="{loc:Str Settings_Common_Browse}" Style="{StaticResource FlatButton}" Margin="8,0,0,10" Command="{Binding BrowseVideoFolderCommand}" />
+                    <TextBox Grid.Row="0" Grid.Column="1" Text="{Binding VideoSavePath, UpdateSourceTrigger=LostFocus}" AutomationProperties.Name="{loc:Str Settings_Common_Folder}" />
+                    <Button AutomationProperties.HelpText="{loc:Str Settings_Video_SaveHeader}" Grid.Row="0" Grid.Column="2" Content="{loc:Str Settings_Common_Browse}" Style="{StaticResource FlatButton}" Margin="8,0,0,10" Command="{Binding BrowseVideoFolderCommand}" />
                     <TextBlock Grid.Row="1" Text="{loc:Str Settings_Common_FileName}" Style="{StaticResource Label}" Margin="0,0,12,10" />
-                    <TextBox Grid.Row="1" Grid.Column="1" Text="{Binding VideoFileNameTemplate, UpdateSourceTrigger=LostFocus}" />
+                    <TextBox Grid.Row="1" Grid.Column="1" Text="{Binding VideoFileNameTemplate, UpdateSourceTrigger=LostFocus}" AutomationProperties.Name="{loc:Str Settings_Common_FileName}" />
                 </Grid>
 
                 <TextBlock Text="{loc:Str Settings_Video_QualityHeader}" Style="{StaticResource SubHeader}" />
-                <ComboBox ItemsSource="{Binding VideoQualities}" SelectedValuePath="Key" DisplayMemberPath="Value" SelectedValue="{Binding VideoQualityLevel}" MinWidth="300" />
+                <ComboBox AutomationProperties.Name="{loc:Str Settings_Video_QualityHeader}" ItemsSource="{Binding VideoQualities}" SelectedValuePath="Key" DisplayMemberPath="Value" SelectedValue="{Binding VideoQualityLevel}" MinWidth="300" />
                 <StackPanel Orientation="Horizontal">
                     <TextBlock Text="{loc:Str Settings_Video_MaxDuration}" Style="{StaticResource Label}" Margin="0,0,12,10" />
-                    <TextBox Text="{Binding MaxVideoDurationMinutes, UpdateSourceTrigger=LostFocus}" Width="80" />
+                    <TextBox Text="{Binding MaxVideoDurationMinutes, UpdateSourceTrigger=LostFocus}" AutomationProperties.Name="{loc:Str Settings_Video_MaxDuration}" Width="80" />
                 </StackPanel>
 
                 <TextBlock Text="{loc:Str Settings_Video_AudioHeader}" Style="{StaticResource SubHeader}" />
@@ -273,11 +273,11 @@
                     </Grid.ColumnDefinitions>
                     <Grid.RowDefinitions><RowDefinition /><RowDefinition /><RowDefinition /></Grid.RowDefinitions>
                     <TextBlock Grid.Row="0" Text="{loc:Str Settings_Video_Microphone}" Style="{StaticResource Label}" Margin="0,0,12,10" />
-                    <ComboBox Grid.Row="0" Grid.Column="1" ItemsSource="{Binding MicrophoneDevices}" SelectedValuePath="Key" DisplayMemberPath="Value" SelectedValue="{Binding InputAudioDeviceId}" MinWidth="320" />
+                    <ComboBox AutomationProperties.Name="{loc:Str Settings_Video_Microphone}" Grid.Row="0" Grid.Column="1" ItemsSource="{Binding MicrophoneDevices}" SelectedValuePath="Key" DisplayMemberPath="Value" SelectedValue="{Binding InputAudioDeviceId}" MinWidth="320" />
                     <TextBlock Grid.Row="1" Text="{loc:Str Settings_Video_SystemAudio}" Style="{StaticResource Label}" Margin="0,0,12,10" />
-                    <ComboBox Grid.Row="1" Grid.Column="1" ItemsSource="{Binding SystemAudioDevices}" SelectedValuePath="Key" DisplayMemberPath="Value" SelectedValue="{Binding OutputAudioDeviceId}" MinWidth="320" />
+                    <ComboBox AutomationProperties.Name="{loc:Str Settings_Video_SystemAudio}" Grid.Row="1" Grid.Column="1" ItemsSource="{Binding SystemAudioDevices}" SelectedValuePath="Key" DisplayMemberPath="Value" SelectedValue="{Binding OutputAudioDeviceId}" MinWidth="320" />
                     <TextBlock Grid.Row="2" Text="{loc:Str Settings_Video_Camera}" Style="{StaticResource Label}" Margin="0,0,12,10" />
-                    <ComboBox Grid.Row="2" Grid.Column="1" ItemsSource="{Binding CameraDevices}" SelectedValuePath="Key" DisplayMemberPath="Value" SelectedValue="{Binding CameraDeviceId}" MinWidth="320" />
+                    <ComboBox AutomationProperties.Name="{loc:Str Settings_Video_Camera}" Grid.Row="2" Grid.Column="1" ItemsSource="{Binding CameraDevices}" SelectedValuePath="Key" DisplayMemberPath="Value" SelectedValue="{Binding CameraDeviceId}" MinWidth="320" />
                 </Grid>
 
                 <TextBlock Text="{loc:Str Settings_Common_Other}" Style="{StaticResource SubHeader}" />
@@ -288,18 +288,18 @@
                 <DockPanel Margin="0,0,0,8" MaxWidth="640" HorizontalAlignment="Left">
                     <TextBlock DockPanel.Dock="Left" Text="{loc:Str Settings_Video_StartSound}" Style="{StaticResource Label}"
                                Margin="0,0,12,0" MinWidth="150" MaxWidth="220" TextTrimming="CharacterEllipsis" />
-                    <Button DockPanel.Dock="Right" Content="{loc:Str Settings_Common_ResetShort}" Style="{StaticResource FlatButton}" Margin="8,0,0,0" Command="{Binding ClearSoundCommand}" CommandParameter="start" />
-                    <Button DockPanel.Dock="Right" Content="{loc:Str Settings_Common_Listen}" Style="{StaticResource FlatButton}" Margin="8,0,0,0" Command="{Binding TestSoundCommand}" CommandParameter="start" />
-                    <Button DockPanel.Dock="Right" Content="{loc:Str Settings_Common_Browse}" Style="{StaticResource FlatButton}" Margin="8,0,0,0" Command="{Binding BrowseSoundCommand}" CommandParameter="start" />
+                    <Button AutomationProperties.HelpText="{loc:Str Settings_Video_StartSound}" DockPanel.Dock="Right" Content="{loc:Str Settings_Common_ResetShort}" Style="{StaticResource FlatButton}" Margin="8,0,0,0" Command="{Binding ClearSoundCommand}" CommandParameter="start" />
+                    <Button AutomationProperties.HelpText="{loc:Str Settings_Video_StartSound}" DockPanel.Dock="Right" Content="{loc:Str Settings_Common_Listen}" Style="{StaticResource FlatButton}" Margin="8,0,0,0" Command="{Binding TestSoundCommand}" CommandParameter="start" />
+                    <Button AutomationProperties.HelpText="{loc:Str Settings_Video_StartSound}" DockPanel.Dock="Right" Content="{loc:Str Settings_Common_Browse}" Style="{StaticResource FlatButton}" Margin="8,0,0,0" Command="{Binding BrowseSoundCommand}" CommandParameter="start" />
                     <TextBlock Text="{Binding RecordStartSoundDisplay}" VerticalAlignment="Center"
                                Foreground="{StaticResource TextMutedBrush}" TextTrimming="CharacterEllipsis" />
                 </DockPanel>
                 <DockPanel Margin="0,0,0,8" MaxWidth="640" HorizontalAlignment="Left">
                     <TextBlock DockPanel.Dock="Left" Text="{loc:Str Settings_Video_StopSound}" Style="{StaticResource Label}"
                                Margin="0,0,12,0" MinWidth="150" MaxWidth="220" TextTrimming="CharacterEllipsis" />
-                    <Button DockPanel.Dock="Right" Content="{loc:Str Settings_Common_ResetShort}" Style="{StaticResource FlatButton}" Margin="8,0,0,0" Command="{Binding ClearSoundCommand}" CommandParameter="stop" />
-                    <Button DockPanel.Dock="Right" Content="{loc:Str Settings_Common_Listen}" Style="{StaticResource FlatButton}" Margin="8,0,0,0" Command="{Binding TestSoundCommand}" CommandParameter="stop" />
-                    <Button DockPanel.Dock="Right" Content="{loc:Str Settings_Common_Browse}" Style="{StaticResource FlatButton}" Margin="8,0,0,0" Command="{Binding BrowseSoundCommand}" CommandParameter="stop" />
+                    <Button AutomationProperties.HelpText="{loc:Str Settings_Video_StopSound}" DockPanel.Dock="Right" Content="{loc:Str Settings_Common_ResetShort}" Style="{StaticResource FlatButton}" Margin="8,0,0,0" Command="{Binding ClearSoundCommand}" CommandParameter="stop" />
+                    <Button AutomationProperties.HelpText="{loc:Str Settings_Video_StopSound}" DockPanel.Dock="Right" Content="{loc:Str Settings_Common_Listen}" Style="{StaticResource FlatButton}" Margin="8,0,0,0" Command="{Binding TestSoundCommand}" CommandParameter="stop" />
+                    <Button AutomationProperties.HelpText="{loc:Str Settings_Video_StopSound}" DockPanel.Dock="Right" Content="{loc:Str Settings_Common_Browse}" Style="{StaticResource FlatButton}" Margin="8,0,0,0" Command="{Binding BrowseSoundCommand}" CommandParameter="stop" />
                     <TextBlock Text="{Binding RecordStopSoundDisplay}" VerticalAlignment="Center"
                                Foreground="{StaticResource TextMutedBrush}" TextTrimming="CharacterEllipsis" />
                 </DockPanel>
