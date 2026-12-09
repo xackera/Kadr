@@ -161,7 +161,9 @@
                             <TabPanel IsItemsHost="True" />
                         </Border>
                         <ScrollViewer Grid.Column="1" VerticalScrollBarVisibility="Auto" Padding="40,28,40,20">
-                            <ContentPresenter ContentSource="SelectedContent" />
+                            <!-- Имя PART_SelectedContentHost обязательно: без него WPF не отдаёт
+                                 содержимое вкладки в дерево доступности, и экранный диктор видит пустое окно -->
+                            <ContentPresenter x:Name="PART_SelectedContentHost" ContentSource="SelectedContent" />
                         </ScrollViewer>
                     </Grid>
                 </ControlTemplate>

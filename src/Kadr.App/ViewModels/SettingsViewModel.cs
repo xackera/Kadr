@@ -51,6 +51,9 @@ public sealed class Option<T> : ObservableObject, IRefreshable
     {
         if (_resourceKey is not null) OnPropertyChanged(nameof(Value));
     }
+
+    /// <summary>Пункт списка в дереве доступности: диктор должен читать подпись, а не имя типа.</summary>
+    public override string ToString() => Value;
 }
 
 /// <summary>Строка справочника встроенных клавиш: и подпись, и сочетание берутся из ресурсов.</summary>
