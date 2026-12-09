@@ -87,12 +87,12 @@ WiX is required: `dotnet tool install --global wix --version 5.0.2`, then the ex
 `wix extension add -g WixToolset.UI.wixext/5.0.2` and `wix extension add -g WixToolset.Util.wixext/5.0.2`.
 
 ```bash
-powershell -ExecutionPolicy Bypass -File installer\build.ps1 -Version 1.4.0
+powershell -ExecutionPolicy Bypass -File installer\build.ps1 -Version 1.4.1
 ```
 
 Windows Installer picks the language of the setup window itself, by the language of the system: language
 transforms are embedded in the package, and English is the base one — it is what systems without a translation
-get. The only way to force a language is at launch: `msiexec /i Kadr-1.4.0-x64.msi TRANSFORMS=":1033"`. Once the
+get. The only way to force a language is at launch: `msiexec /i Kadr-1.4.1-x64.msi TRANSFORMS=":1033"`. Once the
 window is open there is nothing to switch: Windows Installer reads the interface strings from the package
 before the window appears.
 
@@ -103,7 +103,7 @@ The transforms are embedded by `installer\embed-languages`, a separate program b
 WiX 5 itself has no such step, and Windows Installer automation from PowerShell behaves unpredictably when
 writing the stream.
 
-The result is `dist\Kadr-1.4.0-x64.msi`, about 58 MB. The installer puts the program into `Program Files\Kadr`,
+The result is `dist\Kadr-1.4.1-x64.msi`, about 58 MB. The installer puts the program into `Program Files\Kadr`,
 creates a Start menu shortcut and an entry in "Programs and Features", closes the running program before an
 update, and checks the Windows version. Settings in `%LocalAppData%\Kadr` survive uninstallation.
 A `<name>.msi.sha256` file is created next to every MSI. Attaching it to a release is optional: GitHub itself
@@ -112,10 +112,10 @@ reports the checksum of release files, and the program verifies the downloaded u
 An ARM64 build (Windows on Snapdragon) is made on an ordinary x64 computer, with nothing extra to install:
 
 ```bash
-powershell -ExecutionPolicy Bypass -File installer\build.ps1 -Version 1.4.0 -Arch arm64
+powershell -ExecutionPolicy Bypass -File installer\build.ps1 -Version 1.4.1 -Arch arm64
 ```
 
-The result is `dist\Kadr-1.4.0-arm64.msi`. Publishing goes to `publish-arm64`; the x64 build in `publish` is left
+The result is `dist\Kadr-1.4.1-arm64.msi`. Publishing goes to `publish-arm64`; the x64 build in `publish` is left
 alone. The x64 version also works on Windows 11 ARM, through emulation; the native build is faster and kinder to
 the battery.
 

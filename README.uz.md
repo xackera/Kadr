@@ -89,12 +89,12 @@ WiX kerak: `dotnet tool install --global wix --version 5.0.2`, söng kengaytmala
 `wix extension add -g WixToolset.UI.wixext/5.0.2` va `wix extension add -g WixToolset.Util.wixext/5.0.2`.
 
 ```bash
-powershell -ExecutionPolicy Bypass -File installer\build.ps1 -Version 1.4.0
+powershell -ExecutionPolicy Bypass -File installer\build.ps1 -Version 1.4.1
 ```
 
 Örnatiş oynasining tilini Windows Installer özi tanlaydi, tizim tiliga köra: paket içiga til transformalari
 joylaştirilgan, asos esa ingliz tili — tarjimasi yöq tizimlarga u tegadi. Tilni majburan faqat işga
-tuşirişda beriş mumkin: `msiexec /i Kadr-1.4.0-x64.msi TRANSFORMS=":1033"`. Oyna oçilgandan keyin tilni
+tuşirişda beriş mumkin: `msiexec /i Kadr-1.4.1-x64.msi TRANSFORMS=":1033"`. Oyna oçilgandan keyin tilni
 özgartirişning yöli yöq: Windows Installer interfeys satrlarini oyna körinişidan oldin paketdan öqiydi.
 
 Dasturning öz tili qöşimça vazifalar varağida söraladi va registrga yoziladi, dastur esa uni birinçi işga
@@ -104,7 +104,7 @@ Transformalarni `installer\embed-languages` joylaştiradi — WiX ning tipli API
 dastur: WiX 5 ning özida bunday qadam yöq, PowerShell'dan Windows Installer avtomatizatsiyasi esa oqim
 yozişda kutilmagança işlaydi.
 
-Natija: `dist\Kadr-1.4.0-x64.msi`, taxminan 58 MB. Örnatuvçi dasturni `Program Files\Kadr` ga qöyadi, «Start»
+Natija: `dist\Kadr-1.4.1-x64.msi`, taxminan 58 MB. Örnatuvçi dasturni `Program Files\Kadr` ga qöyadi, «Start»
 menyusida yorliq va «Dasturlar va komponentlar» da yozuv yaratadi, yangilaşdan oldin işlab turgan dasturni
 yopadi va Windows versiyasini tekşiradi. `%LocalAppData%\Kadr` dagi sozlamalar öçirişda saqlanadi.
 Har bir MSI yonida `<nom>.msi.sha256` yaratiladi. Uni relizga ilaş şart emas: reliz fayllarining nazorat
@@ -113,10 +113,10 @@ summasini GitHub özi beradi va dastur yuklangan yangilanişni şu summa bilan t
 ARM64 uçun yiğma (Snapdragon'li Windows) oddiy x64 kompyuterda qilinadi, qöşimça heç nima örnatmaydi:
 
 ```bash
-powershell -ExecutionPolicy Bypass -File installer\build.ps1 -Version 1.4.0 -Arch arm64
+powershell -ExecutionPolicy Bypass -File installer\build.ps1 -Version 1.4.1 -Arch arm64
 ```
 
-Natija: `dist\Kadr-1.4.0-arm64.msi`. Publikatsiya `publish-arm64` ga boradi, `publish` dagi x64 yiğma
+Natija: `dist\Kadr-1.4.1-arm64.msi`. Publikatsiya `publish-arm64` ga boradi, `publish` dagi x64 yiğma
 tegilmaydi. x64 versiyasi Windows 11 ARM da ham işlaydi — emulyatsiya orqali; nativ yiğma tezroq va
 batareyani tejaydi.
 
