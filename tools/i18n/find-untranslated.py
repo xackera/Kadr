@@ -7,6 +7,10 @@
 сообщений логгера и текстов исключений: первое — диагностика автора, второе в интерфейс не попадает.
 Строку, которая только выглядит как подпись, помечают комментарием `i18n-skip` — она пропускается.
 
+Отдельно ищет показ текста исключения: Loc.Format(..., ex.Message) подставит в переведённую строку
+сообщение исключения, а у своих исключений оно русское. Правильно — Loc.Describe(ex, ключ): у
+LocalizedException он возьмёт перевод по ключу, у чужих исключений оставит текст как есть.
+
 Запуск:  python tools/i18n/find-untranslated.py [--list]
 Код возврата 1, если что-то найдено: годится как тест.
 """
@@ -33,6 +37,9 @@ SKIP_LINE = re.compile(
 
 SKIP_DIRS = ("bin", "obj", "Localization")
 
+# Текст исключения внутри переведённой строки: нужен Loc.Describe, а не Loc.Format.
+EXCEPTION_TEXT = re.compile(r"Loc\.Format\([^;]*(ex|error|exception)\.Message", re.I)
+
 
 def files():
     for base, dirs, names in os.walk(SRC):
@@ -45,10 +52,13 @@ def files():
 def main():
     show = "--list" in sys.argv
     found = []
+    shown = []
     for path in files():
         with io.open(path, encoding="utf-8") as f:
             lines = f.read().split("\n")
         for number, line in enumerate(lines, 1):
+            if EXCEPTION_TEXT.search(line):
+                shown.append((os.path.relpath(path, ROOT), number, line.strip()))
             if not CYRILLIC.search(line) or SKIP_LINE.search(line):
                 continue
             if path.endswith(".xaml"):
@@ -64,7 +74,11 @@ def main():
         for path, number, text in found:
             print("%s:%d: %s" % (path, number, text))
     print("не вынесено строк: %d" % len(found))
-    return 1 if found else 0
+
+    for path, number, text in shown:
+        print("%s:%d: текст исключения показан через Loc.Format, нужен Loc.Describe: %s" % (path, number, text))
+    print("показов текста исключения: %d" % len(shown))
+    return 1 if found or shown else 0
 
 
 if __name__ == "__main__":

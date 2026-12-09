@@ -75,7 +75,7 @@ public partial class UpdateWindow : Window
         catch (Exception ex)
         {
             SetBusy(false);
-            ShowMessage(Loc.Format(Strings.Update_DownloadFailed, ex.Message), error: true);
+            ShowMessage(Loc.Describe(ex, Strings.Update_DownloadFailed), error: true);
         }
         finally
         {

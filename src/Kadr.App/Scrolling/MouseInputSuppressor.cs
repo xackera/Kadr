@@ -2,6 +2,8 @@ using System.Diagnostics;
 using System.Runtime.InteropServices;
 using Kadr.Capture;
 
+using Kadr.App.Localization;
+
 namespace Kadr.App.Scrolling;
 
 /// <summary>
@@ -40,7 +42,9 @@ public sealed class MouseInputSuppressor : IDisposable
         _monitor = monitor;
         _proc = Hook;
         _hook = SetWindowsHookEx(WH_MOUSE_LL, _proc, GetModuleHandle(null), 0);
-        if (_hook == 0) throw new System.ComponentModel.Win32Exception(Marshal.GetLastWin32Error(), "Не удалось установить хук мыши");
+        if (_hook == 0)
+            throw new LocalizedException(Strings.Notify_MouseHookFailed, "Не удалось установить хук мыши",
+                new System.ComponentModel.Win32Exception(Marshal.GetLastWin32Error()));
     }
 
     private nint Hook(int code, nint wParam, nint lParam)

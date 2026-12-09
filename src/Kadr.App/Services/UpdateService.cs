@@ -202,9 +202,9 @@ public sealed class UpdateService : IDisposable
     public async Task<string> DownloadAsync(UpdateInfo info, IProgress<(long Done, long Total)> progress, CancellationToken ct)
     {
         if (info.Msi is null)
-            throw new InvalidOperationException($"В релизе нет установщика для {ArchSuffix}.");
+            throw new LocalizedException(Strings.Update_NoInstaller, $"В релизе нет установщика для {ArchSuffix}.");
         if (info.Msi.Sha256 is null && info.Checksum is null)
-            throw new InvalidOperationException("Для установщика не указана контрольная сумма, проверить файл нельзя.");
+            throw new LocalizedException(Strings.Update_NoChecksum, "Для установщика не указана контрольная сумма, проверить файл нельзя.");
 
         CleanDirectory();
         Directory.CreateDirectory(UpdateDirectory);
@@ -217,14 +217,14 @@ public sealed class UpdateService : IDisposable
                            .Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries).FirstOrDefault()?.ToLowerInvariant() ?? "";
         var size = new FileInfo(msiPath).Length;
         if (info.Msi.Size > 0 && size != info.Msi.Size)
-            throw new InvalidDataException($"Размер файла {size} байт не совпадает с ожидаемым {info.Msi.Size}.");
+            throw new LocalizedException(Strings.Update_FileCorrupted, $"Размер файла {size} байт не совпадает с ожидаемым {info.Msi.Size}.");
         string actual;
         await using (var stream = File.OpenRead(msiPath))
             actual = Convert.ToHexString(await SHA256.HashDataAsync(stream, ct)).ToLowerInvariant();
         if (actual != expected)
         {
             _logger.LogWarning("SHA-256 не совпадает: ожидалось {Expected}, получено {Actual}", expected, actual);
-            throw new InvalidDataException("Контрольная сумма не совпадает: файл повреждён при загрузке или подменён.");
+            throw new LocalizedException(Strings.Update_FileCorrupted, "Контрольная сумма не совпадает: файл повреждён при загрузке или подменён.");
         }
         _logger.LogInformation("Установщик {File} загружен и проверен ({Source}): {Size} байт за {Ms} мс",
             info.Msi.Name, info.Msi.Sha256 is not null ? "сумма от GitHub" : "сумма из .sha256", size, sw.ElapsedMilliseconds);   // i18n-skip

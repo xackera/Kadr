@@ -264,14 +264,30 @@
   <data name="Notify_AutostartFailed" xml:space="preserve">
     <value>Автоишга тушириш созламасини ўзгартириб бўлмади: {0}</value>
   </data>
+  <data name="Notify_AutostartRegistryFailed" xml:space="preserve">
+    <value>Автоматик ишга тушишни ўзгартириб бўлмади: Windows регистрга рухсат бермади.</value>
+    <comment>The autostart registry key could not be opened for writing.</comment>
+  </data>
   <data name="Notify_BlackShot" xml:space="preserve">
     <value>Тасвир бутунлай қора: таркиб олишдан ҳимояланган.</value>
   </data>
   <data name="Notify_CameraFailed" xml:space="preserve">
     <value>Камерага уланишда хатолик: {0}</value>
   </data>
+  <data name="Notify_CameraNoStream" xml:space="preserve">
+    <value>Камерада видео оқими йўқ.</value>
+    <comment>The device was found but exposes no colour video stream.</comment>
+  </data>
+  <data name="Notify_CameraStartFailed" xml:space="preserve">
+    <value>Камерани ишга тушириб бўлмади.</value>
+    <comment>The frame reader refused to start; the status code goes to the log.</comment>
+  </data>
   <data name="Notify_CaptureUnsupported" xml:space="preserve">
     <value>Экрандан олиш қўллаб-қувватланмайди: Windows 10 2004 ёки янгироғи керак.</value>
+  </data>
+  <data name="Notify_ClipboardBusy" xml:space="preserve">
+    <value>Алмашиш буфери бошқа дастур томонидан банд. Қайтадан синаб кўринг.</value>
+    <comment>Windows kept the clipboard locked for all retries.</comment>
   </data>
   <data name="Notify_DiskFullBeforeRecording" xml:space="preserve">
     <value>{0} дискида жой тугади ({1} MB). Ёзиш бошланмади.</value>
@@ -291,6 +307,10 @@
   <data name="Notify_MicrophoneDenied" xml:space="preserve">
     <value>Микрофонга кириш Windows созламаларида тақиқланган. Созламаларни очиш учун босинг.</value>
   </data>
+  <data name="Notify_MouseHookFailed" xml:space="preserve">
+    <value>Сичқонни бошқариб бўлмади.</value>
+    <comment>The low-level mouse hook could not be installed during a scrolling capture.</comment>
+  </data>
   <data name="Notify_OcrCopied" xml:space="preserve">
     <value>Таниб олинган матн алмашиш буферига жойланди.</value>
   </data>
@@ -305,6 +325,10 @@
   </data>
   <data name="Notify_PrtScrDisabled" xml:space="preserve">
     <value>«Қайчи» энди PrtScr'ни олмайди. Агар тугма ҳамон уни очса, Windows'дан чиқиб қайта киринг.</value>
+  </data>
+  <data name="Notify_PrtScrRegistryFailed" xml:space="preserve">
+    <value>PrtScr созламасини ўзгартириб бўлмади: Windows регистрга рухсат бермади.</value>
+    <comment>The keyboard registry key could not be opened for writing.</comment>
   </data>
   <data name="Notify_RecordingGenericError" xml:space="preserve">
     <value>Видео ёзишда хатолик.</value>
@@ -350,6 +374,10 @@
   </data>
   <data name="Notify_UpdateCheckFailed" xml:space="preserve">
     <value>Янгиланишларни текшириб бўлмади: {0}</value>
+  </data>
+  <data name="Notify_VideoModuleUnavailable" xml:space="preserve">
+    <value>Видео модул жавоб бермайди. Ёзишни қайтадан бошланг.</value>
+    <comment>Kadr.Recorder.exe is missing, will not start or stopped answering. Details go to the log.</comment>
   </data>
   <data name="Notify_VideoRegionTooSmall" xml:space="preserve">
     <value>Ёзиб олиш учун соҳа жуда кичик.</value>
@@ -795,6 +823,10 @@
   <data name="Update_Error_Timeout" xml:space="preserve">
     <value>сервер вақтида жавоб бермади.</value>
   </data>
+  <data name="Update_FileCorrupted" xml:space="preserve">
+    <value>Юкланган файл бузилган: назорат суммаси тўғри келмади.</value>
+    <comment>Covers both a wrong size and a wrong SHA-256; the numbers go to the log.</comment>
+  </data>
   <data name="Update_FinishRecordingFirst" xml:space="preserve">
     <value>Аввал видео ёзишни тугатинг.</value>
   </data>
@@ -812,6 +844,14 @@
   </data>
   <data name="Update_LaunchFailed" xml:space="preserve">
     <value>Ўрнатишни бошлаб бўлмади.</value>
+  </data>
+  <data name="Update_NoChecksum" xml:space="preserve">
+    <value>Ўрнатувчи файлнинг назорат суммаси йўқ, файлни текшириб бўлмайди.</value>
+    <comment>Neither the GitHub digest nor a .sha256 file is available.</comment>
+  </data>
+  <data name="Update_NoInstaller" xml:space="preserve">
+    <value>Релизда сизнинг тизимингиз учун ўрнатувчи файл йўқ.</value>
+    <comment>No MSI for this architecture among the release assets.</comment>
   </data>
   <data name="Update_NoNotes" xml:space="preserve">
     <value>Ўзгаришлар тавсифи кўрсатилмаган.</value>

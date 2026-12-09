@@ -6,6 +6,8 @@ using Windows.Graphics.Imaging;
 using Windows.Media.Ocr;
 using Windows.Storage.Streams;
 
+using Kadr.App.Localization;
+
 namespace Kadr.App.Services;
 
 /// <summary>Локальное распознавание текста через Windows.Media.Ocr (языки из установленных в Windows).</summary>
@@ -17,7 +19,7 @@ public static class OcrService
     {
         var engine = OcrEngine.TryCreateFromUserProfileLanguages()
                      ?? (OcrEngine.AvailableRecognizerLanguages.Count > 0 ? OcrEngine.TryCreateFromLanguage(OcrEngine.AvailableRecognizerLanguages[0]) : null)
-                     ?? throw new InvalidOperationException("В Windows не установлены языки распознавания текста");
+                     ?? throw new LocalizedException(Strings.Notify_OcrNoLanguages, "В Windows не установлены языки распознавания текста");
 
         // Ограничение движка по размеру изображения.
         var max = (int)OcrEngine.MaxImageDimension;

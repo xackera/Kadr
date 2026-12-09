@@ -226,7 +226,7 @@ public sealed partial class SettingsViewModel : ObservableObject
             catch (Exception ex)
             {
                 _logger.LogError(ex, "Не удалось изменить автозапуск");
-                _notify.Error(Loc.Format(Strings.Notify_AutostartFailed, ex.Message));
+                _notify.Error(Loc.Describe(ex, Strings.Notify_AutostartFailed));
                 Set(false, (s, v) => s.AutostartOn = v);
             }
         }
@@ -310,7 +310,7 @@ public sealed partial class SettingsViewModel : ObservableObject
         catch (Exception ex)
         {
             _logger.LogError(ex, "Не удалось отключить перехват PrtScr");
-            _notify.Error(Loc.Format(Strings.Notify_WindowsSettingFailed, ex.Message));
+            _notify.Error(Loc.Describe(ex, Strings.Notify_WindowsSettingFailed));
         }
         OnPropertyChanged(nameof(PrintScreenTakenBySystem));
     }

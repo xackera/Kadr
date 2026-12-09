@@ -96,7 +96,7 @@ public sealed class RegionScreenshotService
         catch (Exception ex)
         {
             _logger.LogError(ex, "Ошибка скриншота области");
-            _notify.Error(Loc.Format(Strings.Notify_ScreenshotFailed, ex.Message));
+            _notify.Error(Loc.Describe(ex, Strings.Notify_ScreenshotFailed));
         }
         finally
         {
@@ -128,7 +128,7 @@ public sealed class RegionScreenshotService
         catch (Exception ex)
         {
             _logger.LogError(ex, "OCR");
-            _notify.Error(Loc.Format(Strings.Notify_OcrFailed, ex.Message));
+            _notify.Error(Loc.Describe(ex, Strings.Notify_OcrFailed));
         }
     }
 

@@ -171,7 +171,7 @@ public sealed class ScrollingCaptureService
         catch (Exception ex)
         {
             _logger.LogError(ex, "Ошибка скриншота с прокруткой");
-            _notify.Error(Loc.Format(Strings.Notify_ScrollFailed, ex.Message));
+            _notify.Error(Loc.Describe(ex, Strings.Notify_ScrollFailed));
         }
         finally
         {

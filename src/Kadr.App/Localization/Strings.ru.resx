@@ -264,14 +264,30 @@
   <data name="Notify_AutostartFailed" xml:space="preserve">
     <value>Не удалось изменить настройки автозапуска: {0}</value>
   </data>
+  <data name="Notify_AutostartRegistryFailed" xml:space="preserve">
+    <value>Не удалось изменить автозапуск: Windows не дал доступ к реестру.</value>
+    <comment>The autostart registry key could not be opened for writing.</comment>
+  </data>
   <data name="Notify_BlackShot" xml:space="preserve">
     <value>Снимок полностью чёрный: содержимое защищено от захвата.</value>
   </data>
   <data name="Notify_CameraFailed" xml:space="preserve">
     <value>Ошибка подключения к камере: {0}</value>
   </data>
+  <data name="Notify_CameraNoStream" xml:space="preserve">
+    <value>У камеры нет видеопотока.</value>
+    <comment>The device was found but exposes no colour video stream.</comment>
+  </data>
+  <data name="Notify_CameraStartFailed" xml:space="preserve">
+    <value>Не удалось запустить камеру.</value>
+    <comment>The frame reader refused to start; the status code goes to the log.</comment>
+  </data>
   <data name="Notify_CaptureUnsupported" xml:space="preserve">
     <value>Захват экрана не поддерживается: нужна Windows 10 2004 или новее.</value>
+  </data>
+  <data name="Notify_ClipboardBusy" xml:space="preserve">
+    <value>Буфер обмена занят другим приложением. Попробуйте ещё раз.</value>
+    <comment>Windows kept the clipboard locked for all retries.</comment>
   </data>
   <data name="Notify_DiskFullBeforeRecording" xml:space="preserve">
     <value>На диске {0} закончилось место ({1} МБ). Запись не начата.</value>
@@ -291,6 +307,10 @@
   <data name="Notify_MicrophoneDenied" xml:space="preserve">
     <value>Доступ к микрофону запрещён в настройках Windows. Нажмите, чтобы открыть настройки.</value>
   </data>
+  <data name="Notify_MouseHookFailed" xml:space="preserve">
+    <value>Не удалось перехватить управление мышью.</value>
+    <comment>The low-level mouse hook could not be installed during a scrolling capture.</comment>
+  </data>
   <data name="Notify_OcrCopied" xml:space="preserve">
     <value>Распознанный текст помещён в буфер обмена.</value>
   </data>
@@ -305,6 +325,10 @@
   </data>
   <data name="Notify_PrtScrDisabled" xml:space="preserve">
     <value>Перехват PrtScr «Ножницами» отключён. Если клавиша всё ещё открывает их, перезайдите в Windows.</value>
+  </data>
+  <data name="Notify_PrtScrRegistryFailed" xml:space="preserve">
+    <value>Не удалось изменить настройку PrtScr: Windows не дал доступ к реестру.</value>
+    <comment>The keyboard registry key could not be opened for writing.</comment>
   </data>
   <data name="Notify_RecordingGenericError" xml:space="preserve">
     <value>Ошибка записи видео.</value>
@@ -350,6 +374,10 @@
   </data>
   <data name="Notify_UpdateCheckFailed" xml:space="preserve">
     <value>Не удалось проверить обновления: {0}</value>
+  </data>
+  <data name="Notify_VideoModuleUnavailable" xml:space="preserve">
+    <value>Видеомодуль не отвечает. Попробуйте начать запись заново.</value>
+    <comment>Kadr.Recorder.exe is missing, will not start or stopped answering. Details go to the log.</comment>
   </data>
   <data name="Notify_VideoRegionTooSmall" xml:space="preserve">
     <value>Слишком маленькая область для записи.</value>
@@ -795,6 +823,10 @@
   <data name="Update_Error_Timeout" xml:space="preserve">
     <value>сервер не ответил вовремя.</value>
   </data>
+  <data name="Update_FileCorrupted" xml:space="preserve">
+    <value>Загруженный файл повреждён: контрольная сумма не совпала.</value>
+    <comment>Covers both a wrong size and a wrong SHA-256; the numbers go to the log.</comment>
+  </data>
   <data name="Update_FinishRecordingFirst" xml:space="preserve">
     <value>Сначала завершите запись видео.</value>
   </data>
@@ -812,6 +844,14 @@
   </data>
   <data name="Update_LaunchFailed" xml:space="preserve">
     <value>Не удалось запустить установку.</value>
+  </data>
+  <data name="Update_NoChecksum" xml:space="preserve">
+    <value>У установщика нет контрольной суммы, проверить файл нельзя.</value>
+    <comment>Neither the GitHub digest nor a .sha256 file is available.</comment>
+  </data>
+  <data name="Update_NoInstaller" xml:space="preserve">
+    <value>В релизе нет установщика для вашей системы.</value>
+    <comment>No MSI for this architecture among the release assets.</comment>
   </data>
   <data name="Update_NoNotes" xml:space="preserve">
     <value>Описание изменений не указано.</value>

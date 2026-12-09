@@ -9,6 +9,8 @@ using Windows.Media.Capture;
 using Windows.Media.Capture.Frames;
 using Windows.Media.MediaProperties;
 
+using Kadr.App.Localization;
+
 namespace Kadr.App.Services;
 
 public sealed record CameraDeviceInfo(string Id, string Name);
@@ -49,7 +51,7 @@ public sealed class CameraCapture : IDisposable
     public async Task StartAsync(string deviceId, int preferredWidth, int preferredFps)
     {
         var devices = await ListAsync();
-        if (devices.Count == 0) throw new InvalidOperationException("Веб-камера не найдена");
+        if (devices.Count == 0) throw new LocalizedException(Strings.Video_CameraNotFound, "Веб-камера не найдена");
         var id = devices.Any(d => d.Id == deviceId) ? deviceId : devices[0].Id;
 
         _capture = new MediaCapture();
@@ -63,7 +65,7 @@ public sealed class CameraCapture : IDisposable
         _capture.Failed += (_, e) => Failed?.Invoke(e.Message);
 
         var source = _capture.FrameSources.Values.FirstOrDefault(s => s.Info.SourceKind == MediaFrameSourceKind.Color)
-                     ?? throw new InvalidOperationException("У камеры нет видеопотока");
+                     ?? throw new LocalizedException(Strings.Notify_CameraNoStream, "У камеры нет видеопотока");
 
         // Формат: ближайший по частоте кадров, ширина ≥ 640, ближайший к желаемой ширине.
         var formats = source.SupportedFormats
@@ -82,7 +84,8 @@ public sealed class CameraCapture : IDisposable
         _reader.AcquisitionMode = MediaFrameReaderAcquisitionMode.Realtime;
         _reader.FrameArrived += OnFrameArrived;
         var status = await _reader.StartAsync();
-        if (status != MediaFrameReaderStartStatus.Success) throw new InvalidOperationException("Не удалось запустить камеру: " + status);
+        if (status != MediaFrameReaderStartStatus.Success)
+            throw new LocalizedException(Strings.Notify_CameraStartFailed, "Не удалось запустить камеру: " + status);
         _logger.LogInformation("Камера запущена: {Name}, {W}x{H}", devices.First(d => d.Id == id).Name, source.CurrentFormat.VideoFormat.Width, source.CurrentFormat.VideoFormat.Height);
     }
 

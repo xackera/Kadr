@@ -264,14 +264,30 @@
   <data name="Notify_AutostartFailed" xml:space="preserve">
     <value>Could not change the autostart setting: {0}</value>
   </data>
+  <data name="Notify_AutostartRegistryFailed" xml:space="preserve">
+    <value>Could not change the autostart setting: Windows denied access to the registry.</value>
+    <comment>The autostart registry key could not be opened for writing.</comment>
+  </data>
   <data name="Notify_BlackShot" xml:space="preserve">
     <value>The shot is completely black: the content is protected from capture.</value>
   </data>
   <data name="Notify_CameraFailed" xml:space="preserve">
     <value>Could not connect to the camera: {0}</value>
   </data>
+  <data name="Notify_CameraNoStream" xml:space="preserve">
+    <value>The camera has no video stream.</value>
+    <comment>The device was found but exposes no colour video stream.</comment>
+  </data>
+  <data name="Notify_CameraStartFailed" xml:space="preserve">
+    <value>Could not start the camera.</value>
+    <comment>The frame reader refused to start; the status code goes to the log.</comment>
+  </data>
   <data name="Notify_CaptureUnsupported" xml:space="preserve">
     <value>Screen capture is not supported: Windows 10 2004 or newer is required.</value>
+  </data>
+  <data name="Notify_ClipboardBusy" xml:space="preserve">
+    <value>The clipboard is used by another program. Try again.</value>
+    <comment>Windows kept the clipboard locked for all retries.</comment>
   </data>
   <data name="Notify_DiskFullBeforeRecording" xml:space="preserve">
     <value>Drive {0} is out of space ({1} MB). The recording has not started.</value>
@@ -291,6 +307,10 @@
   <data name="Notify_MicrophoneDenied" xml:space="preserve">
     <value>Microphone access is blocked in the Windows settings. Click to open them.</value>
   </data>
+  <data name="Notify_MouseHookFailed" xml:space="preserve">
+    <value>Could not take over the mouse.</value>
+    <comment>The low-level mouse hook could not be installed during a scrolling capture.</comment>
+  </data>
   <data name="Notify_OcrCopied" xml:space="preserve">
     <value>The recognised text has been copied to the clipboard.</value>
   </data>
@@ -305,6 +325,10 @@
   </data>
   <data name="Notify_PrtScrDisabled" xml:space="preserve">
     <value>Snipping Tool no longer takes PrtScr. If the key still opens it, sign out of Windows and back in.</value>
+  </data>
+  <data name="Notify_PrtScrRegistryFailed" xml:space="preserve">
+    <value>Could not change the PrtScr setting: Windows denied access to the registry.</value>
+    <comment>The keyboard registry key could not be opened for writing.</comment>
   </data>
   <data name="Notify_RecordingGenericError" xml:space="preserve">
     <value>Video recording error.</value>
@@ -350,6 +374,10 @@
   </data>
   <data name="Notify_UpdateCheckFailed" xml:space="preserve">
     <value>Could not check for updates: {0}</value>
+  </data>
+  <data name="Notify_VideoModuleUnavailable" xml:space="preserve">
+    <value>The video module is not responding. Try starting the recording again.</value>
+    <comment>Kadr.Recorder.exe is missing, will not start or stopped answering. Details go to the log.</comment>
   </data>
   <data name="Notify_VideoRegionTooSmall" xml:space="preserve">
     <value>The region is too small to record.</value>
@@ -795,6 +823,10 @@
   <data name="Update_Error_Timeout" xml:space="preserve">
     <value>the server did not answer in time.</value>
   </data>
+  <data name="Update_FileCorrupted" xml:space="preserve">
+    <value>The downloaded file is damaged: the checksum does not match.</value>
+    <comment>Covers both a wrong size and a wrong SHA-256; the numbers go to the log.</comment>
+  </data>
   <data name="Update_FinishRecordingFirst" xml:space="preserve">
     <value>Finish the video recording first.</value>
   </data>
@@ -812,6 +844,14 @@
   </data>
   <data name="Update_LaunchFailed" xml:space="preserve">
     <value>Could not start the installation.</value>
+  </data>
+  <data name="Update_NoChecksum" xml:space="preserve">
+    <value>The installer has no checksum, so the file cannot be verified.</value>
+    <comment>Neither the GitHub digest nor a .sha256 file is available.</comment>
+  </data>
+  <data name="Update_NoInstaller" xml:space="preserve">
+    <value>The release has no installer for your system.</value>
+    <comment>No MSI for this architecture among the release assets.</comment>
   </data>
   <data name="Update_NoNotes" xml:space="preserve">
     <value>No release notes were provided.</value>

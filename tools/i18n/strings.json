@@ -1627,5 +1627,75 @@
     "ru": "Страница релиза",
     "uz": "Reliz sahifasi",
     "uz-Cyrl": "Релиз саҳифаси"
+  },
+  "Notify_VideoModuleUnavailable": {
+    "en": "The video module is not responding. Try starting the recording again.",
+    "ru": "Видеомодуль не отвечает. Попробуйте начать запись заново.",
+    "uz": "Video modul javob bermaydi. Yozişni qaytadan boşlang.",
+    "uz-Cyrl": "Видео модул жавоб бермайди. Ёзишни қайтадан бошланг.",
+    "_c": "Kadr.Recorder.exe is missing, will not start or stopped answering. Details go to the log."
+  },
+  "Notify_CameraNoStream": {
+    "en": "The camera has no video stream.",
+    "ru": "У камеры нет видеопотока.",
+    "uz": "Kamerada video oqimi yöq.",
+    "uz-Cyrl": "Камерада видео оқими йўқ.",
+    "_c": "The device was found but exposes no colour video stream."
+  },
+  "Notify_CameraStartFailed": {
+    "en": "Could not start the camera.",
+    "ru": "Не удалось запустить камеру.",
+    "uz": "Kamerani işga tuşirib bölmadi.",
+    "uz-Cyrl": "Камерани ишга тушириб бўлмади.",
+    "_c": "The frame reader refused to start; the status code goes to the log."
+  },
+  "Notify_ClipboardBusy": {
+    "en": "The clipboard is used by another program. Try again.",
+    "ru": "Буфер обмена занят другим приложением. Попробуйте ещё раз.",
+    "uz": "Almaşiş buferi boşqa dastur tomonidan band. Qaytadan sinab köring.",
+    "uz-Cyrl": "Алмашиш буфери бошқа дастур томонидан банд. Қайтадан синаб кўринг.",
+    "_c": "Windows kept the clipboard locked for all retries."
+  },
+  "Notify_MouseHookFailed": {
+    "en": "Could not take over the mouse.",
+    "ru": "Не удалось перехватить управление мышью.",
+    "uz": "Siçqonni boşqarib bölmadi.",
+    "uz-Cyrl": "Сичқонни бошқариб бўлмади.",
+    "_c": "The low-level mouse hook could not be installed during a scrolling capture."
+  },
+  "Update_NoInstaller": {
+    "en": "The release has no installer for your system.",
+    "ru": "В релизе нет установщика для вашей системы.",
+    "uz": "Relizda sizning tizimingiz uçun örnatuvçi fayl yöq.",
+    "uz-Cyrl": "Релизда сизнинг тизимингиз учун ўрнатувчи файл йўқ.",
+    "_c": "No MSI for this architecture among the release assets."
+  },
+  "Update_NoChecksum": {
+    "en": "The installer has no checksum, so the file cannot be verified.",
+    "ru": "У установщика нет контрольной суммы, проверить файл нельзя.",
+    "uz": "Örnatuvçi faylning nazorat summasi yöq, faylni tekşirib bölmaydi.",
+    "uz-Cyrl": "Ўрнатувчи файлнинг назорат суммаси йўқ, файлни текшириб бўлмайди.",
+    "_c": "Neither the GitHub digest nor a .sha256 file is available."
+  },
+  "Update_FileCorrupted": {
+    "en": "The downloaded file is damaged: the checksum does not match.",
+    "ru": "Загруженный файл повреждён: контрольная сумма не совпала.",
+    "uz": "Yuklangan fayl buzilgan: nazorat summasi töğri kelmadi.",
+    "uz-Cyrl": "Юкланган файл бузилган: назорат суммаси тўғри келмади.",
+    "_c": "Covers both a wrong size and a wrong SHA-256; the numbers go to the log."
+  },
+  "Notify_AutostartRegistryFailed": {
+    "en": "Could not change the autostart setting: Windows denied access to the registry.",
+    "ru": "Не удалось изменить автозапуск: Windows не дал доступ к реестру.",
+    "uz": "Avtomatik işga tuşişni özgartirib bölmadi: Windows registrga ruxsat bermadi.",
+    "uz-Cyrl": "Автоматик ишга тушишни ўзгартириб бўлмади: Windows регистрга рухсат бермади.",
+    "_c": "The autostart registry key could not be opened for writing."
+  },
+  "Notify_PrtScrRegistryFailed": {
+    "en": "Could not change the PrtScr setting: Windows denied access to the registry.",
+    "ru": "Не удалось изменить настройку PrtScr: Windows не дал доступ к реестру.",
+    "uz": "PrtScr sozlamasini özgartirib bölmadi: Windows registrga ruxsat bermadi.",
+    "uz-Cyrl": "PrtScr созламасини ўзгартириб бўлмади: Windows регистрга рухсат бермади.",
+    "_c": "The keyboard registry key could not be opened for writing."
   }
 }

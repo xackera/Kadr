@@ -58,7 +58,7 @@ public sealed class ScreenshotService
         catch (Exception ex)
         {
             _logger.LogError(ex, "Ошибка скриншота {Mode}", mode);
-            _notify.Error(Loc.Format(Strings.Notify_ScreenshotFailed, ex.Message));
+            _notify.Error(Loc.Describe(ex, Strings.Notify_ScreenshotFailed));
         }
         finally
         {

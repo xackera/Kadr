@@ -1,6 +1,8 @@
 using System.IO;
 using Microsoft.Win32;
 
+using Kadr.App.Localization;
+
 namespace Kadr.App.Services;
 
 /// <summary>Автозапуск через HKCU\Software\Microsoft\Windows\CurrentVersion\Run со значением "&lt;exe&gt;" -s.</summary>
@@ -21,7 +23,7 @@ public static class AutostartService
     public static void Apply(bool enabled)
     {
         using var key = Registry.CurrentUser.CreateSubKey(RunKey, writable: true)
-                        ?? throw new InvalidOperationException("Не удалось открыть ветку автозапуска");
+                        ?? throw new LocalizedException(Strings.Notify_AutostartRegistryFailed, "Не удалось открыть ветку автозапуска");
         if (enabled) key.SetValue(ValueName, $"\"{ExePath}\" -s");
         else key.DeleteValue(ValueName, throwOnMissingValue: false);
     }

@@ -264,14 +264,30 @@
   <data name="Notify_AutostartFailed" xml:space="preserve">
     <value>Avtoişga tuşiriş sozlamasini özgartirib bölmadi: {0}</value>
   </data>
+  <data name="Notify_AutostartRegistryFailed" xml:space="preserve">
+    <value>Avtomatik işga tuşişni özgartirib bölmadi: Windows registrga ruxsat bermadi.</value>
+    <comment>The autostart registry key could not be opened for writing.</comment>
+  </data>
   <data name="Notify_BlackShot" xml:space="preserve">
     <value>Tasvir butunlay qora: tarkib olişdan himoyalangan.</value>
   </data>
   <data name="Notify_CameraFailed" xml:space="preserve">
     <value>Kameraga ulanişda xatolik: {0}</value>
   </data>
+  <data name="Notify_CameraNoStream" xml:space="preserve">
+    <value>Kamerada video oqimi yöq.</value>
+    <comment>The device was found but exposes no colour video stream.</comment>
+  </data>
+  <data name="Notify_CameraStartFailed" xml:space="preserve">
+    <value>Kamerani işga tuşirib bölmadi.</value>
+    <comment>The frame reader refused to start; the status code goes to the log.</comment>
+  </data>
   <data name="Notify_CaptureUnsupported" xml:space="preserve">
     <value>Ekrandan oliş qöllab-quvvatlanmaydi: Windows 10 2004 yoki yangiroği kerak.</value>
+  </data>
+  <data name="Notify_ClipboardBusy" xml:space="preserve">
+    <value>Almaşiş buferi boşqa dastur tomonidan band. Qaytadan sinab köring.</value>
+    <comment>Windows kept the clipboard locked for all retries.</comment>
   </data>
   <data name="Notify_DiskFullBeforeRecording" xml:space="preserve">
     <value>{0} diskida joy tugadi ({1} MB). Yoziş boşlanmadi.</value>
@@ -291,6 +307,10 @@
   <data name="Notify_MicrophoneDenied" xml:space="preserve">
     <value>Mikrofonga kiriş Windows sozlamalarida taqiqlangan. Sozlamalarni oçiş uçun bosing.</value>
   </data>
+  <data name="Notify_MouseHookFailed" xml:space="preserve">
+    <value>Siçqonni boşqarib bölmadi.</value>
+    <comment>The low-level mouse hook could not be installed during a scrolling capture.</comment>
+  </data>
   <data name="Notify_OcrCopied" xml:space="preserve">
     <value>Tanib olingan matn almaşiş buferiga joylandi.</value>
   </data>
@@ -305,6 +325,10 @@
   </data>
   <data name="Notify_PrtScrDisabled" xml:space="preserve">
     <value>«Qayçi» endi PrtScr'ni olmaydi. Agar tugma hamon uni oçsa, Windows'dan çiqib qayta kiring.</value>
+  </data>
+  <data name="Notify_PrtScrRegistryFailed" xml:space="preserve">
+    <value>PrtScr sozlamasini özgartirib bölmadi: Windows registrga ruxsat bermadi.</value>
+    <comment>The keyboard registry key could not be opened for writing.</comment>
   </data>
   <data name="Notify_RecordingGenericError" xml:space="preserve">
     <value>Video yozişda xatolik.</value>
@@ -350,6 +374,10 @@
   </data>
   <data name="Notify_UpdateCheckFailed" xml:space="preserve">
     <value>Yangilanişlarni tekşirib bölmadi: {0}</value>
+  </data>
+  <data name="Notify_VideoModuleUnavailable" xml:space="preserve">
+    <value>Video modul javob bermaydi. Yozişni qaytadan boşlang.</value>
+    <comment>Kadr.Recorder.exe is missing, will not start or stopped answering. Details go to the log.</comment>
   </data>
   <data name="Notify_VideoRegionTooSmall" xml:space="preserve">
     <value>Yozib oliş uçun soha juda kiçik.</value>
@@ -795,6 +823,10 @@
   <data name="Update_Error_Timeout" xml:space="preserve">
     <value>server vaqtida javob bermadi.</value>
   </data>
+  <data name="Update_FileCorrupted" xml:space="preserve">
+    <value>Yuklangan fayl buzilgan: nazorat summasi töğri kelmadi.</value>
+    <comment>Covers both a wrong size and a wrong SHA-256; the numbers go to the log.</comment>
+  </data>
   <data name="Update_FinishRecordingFirst" xml:space="preserve">
     <value>Avval video yozişni tugating.</value>
   </data>
@@ -812,6 +844,14 @@
   </data>
   <data name="Update_LaunchFailed" xml:space="preserve">
     <value>Örnatişni boşlab bölmadi.</value>
+  </data>
+  <data name="Update_NoChecksum" xml:space="preserve">
+    <value>Örnatuvçi faylning nazorat summasi yöq, faylni tekşirib bölmaydi.</value>
+    <comment>Neither the GitHub digest nor a .sha256 file is available.</comment>
+  </data>
+  <data name="Update_NoInstaller" xml:space="preserve">
+    <value>Relizda sizning tizimingiz uçun örnatuvçi fayl yöq.</value>
+    <comment>No MSI for this architecture among the release assets.</comment>
   </data>
   <data name="Update_NoNotes" xml:space="preserve">
     <value>Özgarişlar tavsifi körsatilmagan.</value>

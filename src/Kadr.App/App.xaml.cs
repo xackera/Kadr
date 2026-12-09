@@ -97,7 +97,7 @@ public partial class App : Application
         catch (Exception ex)
         {
             _logger.LogCritical(ex, "Ошибка запуска");
-            MessageBox.Show(Loc.Format(Strings.App_StartFailed, ex.Message), "Kadr", MessageBoxButton.OK, MessageBoxImage.Error);
+            MessageBox.Show(Loc.Describe(ex, Strings.App_StartFailed), "Kadr", MessageBoxButton.OK, MessageBoxImage.Error);
             Shutdown(1);
         }
     }

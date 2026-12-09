@@ -1,5 +1,7 @@
 using Microsoft.Win32;
 
+using Kadr.App.Localization;
+
 namespace Kadr.App.Services;
 
 /// <summary>
@@ -26,7 +28,7 @@ public static class WindowsKeyboardSettings
     public static void DisablePrintScreenForSnipping()
     {
         using var key = Registry.CurrentUser.CreateSubKey(SubKey, writable: true)
-                        ?? throw new InvalidOperationException("Не удалось открыть параметры клавиатуры в реестре");
+                        ?? throw new LocalizedException(Strings.Notify_PrtScrRegistryFailed, "Не удалось открыть параметры клавиатуры в реестре");
         key.SetValue(ValueName, 0, RegistryValueKind.DWord);
     }
 }

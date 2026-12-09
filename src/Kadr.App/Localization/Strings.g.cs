@@ -206,14 +206,26 @@ internal static class Strings
     /// <summary>Could not change the autostart setting: {0}</summary>
     public const string Notify_AutostartFailed = "Notify_AutostartFailed";
 
+    /// <summary>Could not change the autostart setting: Windows denied access to the registry.</summary>
+    public const string Notify_AutostartRegistryFailed = "Notify_AutostartRegistryFailed";
+
     /// <summary>The shot is completely black: the content is protected from capture.</summary>
     public const string Notify_BlackShot = "Notify_BlackShot";
 
     /// <summary>Could not connect to the camera: {0}</summary>
     public const string Notify_CameraFailed = "Notify_CameraFailed";
 
+    /// <summary>The camera has no video stream.</summary>
+    public const string Notify_CameraNoStream = "Notify_CameraNoStream";
+
+    /// <summary>Could not start the camera.</summary>
+    public const string Notify_CameraStartFailed = "Notify_CameraStartFailed";
+
     /// <summary>Screen capture is not supported: Windows 10 2004 or newer is required.</summary>
     public const string Notify_CaptureUnsupported = "Notify_CaptureUnsupported";
+
+    /// <summary>The clipboard is used by another program. Try again.</summary>
+    public const string Notify_ClipboardBusy = "Notify_ClipboardBusy";
 
     /// <summary>Drive {0} is out of space ({1} MB). The recording has not started.</summary>
     public const string Notify_DiskFullBeforeRecording = "Notify_DiskFullBeforeRecording";
@@ -233,6 +245,9 @@ internal static class Strings
     /// <summary>Microphone access is blocked in the Windows settings. Click to open them.</summary>
     public const string Notify_MicrophoneDenied = "Notify_MicrophoneDenied";
 
+    /// <summary>Could not take over the mouse.</summary>
+    public const string Notify_MouseHookFailed = "Notify_MouseHookFailed";
+
     /// <summary>The recognised text has been copied to the clipboard.</summary>
     public const string Notify_OcrCopied = "Notify_OcrCopied";
 
@@ -247,6 +262,9 @@ internal static class Strings
 
     /// <summary>Snipping Tool no longer takes PrtScr. If the key still opens it, sign out of Windows and back in.</summary>
     public const string Notify_PrtScrDisabled = "Notify_PrtScrDisabled";
+
+    /// <summary>Could not change the PrtScr setting: Windows denied access to the registry.</summary>
+    public const string Notify_PrtScrRegistryFailed = "Notify_PrtScrRegistryFailed";
 
     /// <summary>Video recording error.</summary>
     public const string Notify_RecordingGenericError = "Notify_RecordingGenericError";
@@ -292,6 +310,9 @@ internal static class Strings
 
     /// <summary>Could not check for updates: {0}</summary>
     public const string Notify_UpdateCheckFailed = "Notify_UpdateCheckFailed";
+
+    /// <summary>The video module is not responding. Try starting the recording again.</summary>
+    public const string Notify_VideoModuleUnavailable = "Notify_VideoModuleUnavailable";
 
     /// <summary>The region is too small to record.</summary>
     public const string Notify_VideoRegionTooSmall = "Notify_VideoRegionTooSmall";
@@ -728,6 +749,9 @@ internal static class Strings
     /// <summary>the server did not answer in time.</summary>
     public const string Update_Error_Timeout = "Update_Error_Timeout";
 
+    /// <summary>The downloaded file is damaged: the checksum does not match.</summary>
+    public const string Update_FileCorrupted = "Update_FileCorrupted";
+
     /// <summary>Finish the video recording first.</summary>
     public const string Update_FinishRecordingFirst = "Update_FinishRecordingFirst";
 
@@ -745,6 +769,12 @@ internal static class Strings
 
     /// <summary>Could not start the installation.</summary>
     public const string Update_LaunchFailed = "Update_LaunchFailed";
+
+    /// <summary>The installer has no checksum, so the file cannot be verified.</summary>
+    public const string Update_NoChecksum = "Update_NoChecksum";
+
+    /// <summary>The release has no installer for your system.</summary>
+    public const string Update_NoInstaller = "Update_NoInstaller";
 
     /// <summary>No release notes were provided.</summary>
     public const string Update_NoNotes = "Update_NoNotes";

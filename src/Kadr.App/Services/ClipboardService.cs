@@ -6,6 +6,8 @@ using System.Runtime.InteropServices;
 using System.Windows;
 using System.Windows.Media.Imaging;
 
+using Kadr.App.Localization;
+
 namespace Kadr.App.Services;
 
 /// <summary>Буфер обмена: изображение (DIB), PNG и путь к файлу одновременно, с повторами при занятом буфере.</summary>
@@ -54,6 +56,6 @@ public static class ClipboardService
                 Thread.Sleep(delay);
             }
         }
-        throw new InvalidOperationException("Буфер обмена занят другим приложением", last);
+        throw new LocalizedException(Strings.Notify_ClipboardBusy, "Буфер обмена занят другим приложением", last);
     }
 }

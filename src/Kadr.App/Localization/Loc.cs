@@ -71,6 +71,13 @@ public sealed class Loc : INotifyPropertyChanged
     public static string Format(string key, params object?[] args) => string.Format(Culture, Instance[key], args);
 
     /// <summary>
+    /// Текст ошибки для пользователя: у своей ошибки берётся её перевод, у чужой — шаблон
+    /// <paramref name="fallbackKey"/> с текстом исключения.
+    /// </summary>
+    public static string Describe(Exception error, string fallbackKey)
+        => error is LocalizedException localized ? Str(localized.Key) : Format(fallbackKey, error.Message);
+
+    /// <summary>
     /// Применить язык из настроек. <paramref name="language"/> — "auto" или код из <see cref="AppLanguage.All"/>.
     /// Неизвестное значение равносильно "auto".
     /// </summary>

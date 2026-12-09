@@ -43,13 +43,14 @@ public sealed class VideoModuleClient : IDisposable
         Shutdown();
 
         var exe = Path.Combine(_paths.ExeDirectory, "Kadr.Recorder.exe");
-        if (!File.Exists(exe)) throw new FileNotFoundException("Не найден видеомодуль Kadr.Recorder.exe", exe);
+        if (!File.Exists(exe))
+            throw new LocalizedException(Strings.Notify_VideoModuleUnavailable, "Не найден видеомодуль Kadr.Recorder.exe: " + exe);
 
         _pipe = new NamedPipeServerStream(Ipc.VideoModulePipeName, PipeDirection.InOut, 1, PipeTransmissionMode.Byte, PipeOptions.Asynchronous);
         var connect = _pipe.WaitForConnectionAsync(ct);
 
         _process = Process.Start(new ProcessStartInfo(exe) { UseShellExecute = false, CreateNoWindow = true, WorkingDirectory = _paths.ExeDirectory })
-                   ?? throw new InvalidOperationException("Не удалось запустить видеомодуль");
+                   ?? throw new LocalizedException(Strings.Notify_VideoModuleUnavailable, "Не удалось запустить видеомодуль");
         _process.EnableRaisingEvents = true;
         _process.Exited += OnProcessExited;
         _logger.LogInformation("Видеомодуль запущен, pid {Pid}", _process.Id);
@@ -63,7 +64,7 @@ public sealed class VideoModuleClient : IDisposable
         catch (OperationCanceledException)
         {
             Shutdown();
-            throw new TimeoutException("Видеомодуль не подключился за 10 секунд");
+            throw new LocalizedException(Strings.Notify_VideoModuleUnavailable, "Видеомодуль не подключился за 10 секунд");
         }
 
         _writer = new StreamWriter(_pipe) { AutoFlush = true };
@@ -73,7 +74,8 @@ public sealed class VideoModuleClient : IDisposable
 
     public async Task<string[]> SendAsync(string command, string? argument = null, int timeoutMs = 5000)
     {
-        if (_writer is null || !IsConnected) throw new InvalidOperationException("Видеомодуль не подключён");
+        if (_writer is null || !IsConnected)
+            throw new LocalizedException(Strings.Notify_VideoModuleUnavailable, "Видеомодуль не подключён");
         var tcs = new TaskCompletionSource<string[]>(TaskCreationOptions.RunContinuationsAsynchronously);
         lock (_sync) _pending[command] = tcs;
         var line = argument is null ? command : $"{command}|{argument}";
@@ -87,7 +89,7 @@ public sealed class VideoModuleClient : IDisposable
         catch (OperationCanceledException)
         {
             lock (_sync) _pending.Remove(command);
-            throw new TimeoutException($"Видеомодуль не ответил на команду {command}");
+            throw new LocalizedException(Strings.Notify_VideoModuleUnavailable, $"Видеомодуль не ответил на команду {command}");
         }
     }
 

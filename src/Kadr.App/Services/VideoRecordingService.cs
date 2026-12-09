@@ -127,14 +127,14 @@ public sealed class VideoRecordingService
             {
                 await _module.SendCheckedAsync("start", options.ToJson(), 15000);
             }
-            catch (VideoModuleException ex) when (ex.Code == "MicrophoneAccessDenied")
+            catch (VideoModuleException ex)
             {
-                _notify.Error(Loc.Str(Strings.Notify_MicrophoneDenied), OpenMicrophoneSettings);
-                return;
-            }
-            catch (VideoModuleException ex) when (ex.Code == "CaptureUnsupported")
-            {
-                _notify.Error(Loc.Str(Strings.Notify_CaptureUnsupported));
+                // Код разбираем так же, как на финише записи: текст модуля остаётся в логе.
+                _logger.LogError(ex, "Видеомодуль не начал запись: {Code}", ex.Code);
+                if (ex.Code == nameof(RecorderErrorCode.MicrophoneAccessDenied))
+                    _notify.Error(Loc.Str(Strings.Notify_MicrophoneDenied), OpenMicrophoneSettings);
+                else
+                    _notify.Error(Loc.Str(ErrorKey(ex.Code)));
                 return;
             }
 
@@ -152,7 +152,7 @@ public sealed class VideoRecordingService
         catch (Exception ex)
         {
             _logger.LogError(ex, "Не удалось начать запись");
-            _notify.Error(Loc.Format(Strings.Notify_RecordingStartFailed, ex.Message));
+            _notify.Error(Loc.Describe(ex, Strings.Notify_RecordingStartFailed));
         }
         finally
         {
@@ -165,7 +165,7 @@ public sealed class VideoRecordingService
     {
         if (!_state.IsRecording) return;
         try { await _module.SendAsync("stop"); }
-        catch (Exception ex) { _logger.LogError(ex, "Стоп"); _notify.Error(Loc.Format(Strings.Notify_RecordingStopFailed, ex.Message)); Cleanup(); }
+        catch (Exception ex) { _logger.LogError(ex, "Стоп"); _notify.Error(Loc.Describe(ex, Strings.Notify_RecordingStopFailed)); Cleanup(); }
     }
 
     public async Task TogglePauseAsync()
@@ -295,7 +295,7 @@ public sealed class VideoRecordingService
         catch (Exception ex)
         {
             _logger.LogWarning(ex, "Окно камеры");
-            _notify.Error(Loc.Format(Strings.Notify_CameraFailed, ex.Message));
+            _notify.Error(Loc.Describe(ex, Strings.Notify_CameraFailed));
         }
     }
 
