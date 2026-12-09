@@ -299,10 +299,10 @@
     <value>Video koderi uddalay olmadi. Pastroq yoziş sifatini sinab köring.</value>
   </data>
   <data name="Notify_FolderUnavailableScreenshot" xml:space="preserve">
-    <value>{0} papkasi mavjud emas. Skrinşot İş stoliga saqlandi.</value>
+    <value>{0} papkasi mavjud emas. Skrinşot Iş stoliga saqlandi.</value>
   </data>
   <data name="Notify_FolderUnavailableVideo" xml:space="preserve">
-    <value>{0} papkasi mavjud emas. Video İş stoliga saqlanadi.</value>
+    <value>{0} papkasi mavjud emas. Video Iş stoliga saqlanadi.</value>
   </data>
   <data name="Notify_MicrophoneDenied" xml:space="preserve">
     <value>Mikrofonga kiriş Windows sozlamalarida taqiqlangan. Sozlamalarni oçiş uçun bosing.</value>
@@ -523,7 +523,7 @@
     <value>Kadr yangi versiyalar e'lon qilinadigan GitHub'ga murojaat qiladi; faqat IP manzil uzatiladi. Belgilanmagan bölsa, dastur tarmoqqa çiqmaydi — qölda tekşirişingiz mumkin.</value>
   </data>
   <data name="Settings_Hotkeys_DesktopScreenshot" xml:space="preserve">
-    <value>İş stoli skrinşoti</value>
+    <value>Iş stoli skrinşoti</value>
   </data>
   <data name="Settings_Hotkeys_DisablePrtScr" xml:space="preserve">
     <value>PrtScr tizim biriktirişini öçiriş</value>
@@ -541,7 +541,7 @@
     <value>Nusxalaş, saqlaş, çop etiş va bekor qiliş tugmalari «Skrinşotlar» varağida yaşirilgan bölsa, tugmalar orqali ham işlamaydi.</value>
   </data>
   <data name="Settings_Hotkeys_HiddenTooltip" xml:space="preserve">
-    <value>Muharrir panellari sozlamalarida yaşirilgan («Skrinşotlar» varağı)</value>
+    <value>Muharrir panellari sozlamalarida yaşirilgan («Skrinşotlar» varaği)</value>
   </data>
   <data name="Settings_Hotkeys_Hint" xml:space="preserve">
     <value>Kadr tugmalarni boşqa dasturlardan oldin ilib oladi, şuning uçun PrtScr kabi band birikmalar ham işlaydi. Jim rejimda siçqon tugmalari bilan çaqiriş öçirilgan.</value>

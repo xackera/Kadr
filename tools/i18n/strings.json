@@ -207,7 +207,7 @@
   "Settings_Hotkeys_DesktopScreenshot": {
     "en": "Screenshot of the whole desktop",
     "ru": "Скриншот рабочего стола",
-    "uz": "İş stoli skrinşoti",
+    "uz": "Iş stoli skrinşoti",
     "uz-Cyrl": "Иш столи скриншоти"
   },
   "Settings_Hotkeys_VideoToggle": {
@@ -267,7 +267,7 @@
   "Settings_Hotkeys_HiddenTooltip": {
     "en": "Hidden in the editor panel settings (the Screenshots tab)",
     "ru": "Скрыто в настройках панелей редактора (вкладка «Скриншоты»)",
-    "uz": "Muharrir panellari sozlamalarida yaşirilgan («Skrinşotlar» varağı)",
+    "uz": "Muharrir panellari sozlamalarida yaşirilgan («Skrinşotlar» varaği)",
     "uz-Cyrl": "Муҳаррир панеллари созламаларида яширилган («Скриншотлар» варағи)"
   },
   "Settings_Hotkeys_ResetEditorKeys": {
@@ -1282,7 +1282,7 @@
   "Notify_FolderUnavailableScreenshot": {
     "en": "The folder {0} is not available. The screenshot has been saved to the Desktop.",
     "ru": "Папка {0} недоступна. Скриншот сохранён на Рабочий стол.",
-    "uz": "{0} papkasi mavjud emas. Skrinşot İş stoliga saqlandi.",
+    "uz": "{0} papkasi mavjud emas. Skrinşot Iş stoliga saqlandi.",
     "uz-Cyrl": "{0} папкаси мавжуд эмас. Скриншот Иш столига сақланди."
   },
   "Window_ScreenshotTitle": {
@@ -1438,7 +1438,7 @@
   "Notify_FolderUnavailableVideo": {
     "en": "The folder {0} is not available. The video will be saved to the Desktop.",
     "ru": "Папка {0} недоступна. Видео будет сохранено на Рабочий стол.",
-    "uz": "{0} papkasi mavjud emas. Video İş stoliga saqlanadi.",
+    "uz": "{0} papkasi mavjud emas. Video Iş stoliga saqlanadi.",
     "uz-Cyrl": "{0} папкаси мавжуд эмас. Видео Иш столига сақланади."
   },
   "Notify_MicrophoneDenied": {
