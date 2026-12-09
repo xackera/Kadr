@@ -1,5 +1,7 @@
 ﻿# Kadr
 
+**Русский** · [English](README.en.md) · [Özbekça](README.uz.md) · [Ўзбекча](README.uz-Cyrl.md)
+
 Бесплатная программа для скриншотов и записи экрана под Windows 10 (сборка 19041 и новее) и Windows 11.
 
 Что нового в каждой версии — в [CHANGELOG.md](CHANGELOG.md).
