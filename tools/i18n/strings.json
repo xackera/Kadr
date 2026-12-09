@@ -55,8 +55,8 @@
   "Settings_General_SilentMode": {
     "en": "Silent mode",
     "ru": "Тихий режим работы программы",
-    "uz": "Jim rejim",
-    "uz-Cyrl": "Жим режим"
+    "uz": "Ovozsiz rejim",
+    "uz-Cyrl": "Овозсиз режим"
   },
   "Settings_General_SilentMode_Hint": {
     "en": "Turns off sound, notifications about successful actions, progress windows and the two-mouse-button shortcut.",
@@ -135,8 +135,8 @@
   "Settings_TrayAction_ScrollingCapture": {
     "en": "Scrolling screenshot",
     "ru": "Скриншот с прокруткой",
-    "uz": "Aylantirib skrinşot oliş",
-    "uz-Cyrl": "Айлантириб скриншот олиш"
+    "uz": "Davomiy skrinşot oliş",
+    "uz-Cyrl": "Давомий скриншот олиш"
   },
   "Settings_Common_Folder": {
     "en": "Folder",
@@ -237,8 +237,8 @@
   "Settings_Hotkeys_Hint": {
     "en": "Kadr intercepts keys before other programs, so busy shortcuts such as PrtScr work too. In silent mode the mouse-button shortcut is off.",
     "ru": "Kadr перехватывает клавиши раньше других программ, поэтому занятые сочетания вроде PrtScr тоже работают. В тихом режиме вызов кнопками мыши отключён.",
-    "uz": "Kadr tugmalarni boşqa dasturlardan oldin ilib oladi, şuning uçun PrtScr kabi band birikmalar ham işlaydi. Jim rejimda siçqon tugmalari bilan çaqiriş öçirilgan.",
-    "uz-Cyrl": "Kadr тугмаларни бошқа дастурлардан олдин илиб олади, шунинг учун PrtScr каби банд бирикмалар ҳам ишлайди. Жим режимда сичқон тугмалари билан чақириш ўчирилган."
+    "uz": "Kadr tugmalarni boşqa dasturlardan oldin ilib oladi, şuning uçun PrtScr kabi band birikmalar ham işlaydi. Ovozsiz rejimda siçqon tugmalari bilan çaqiriş öçirilgan.",
+    "uz-Cyrl": "Kadr тугмаларни бошқа дастурлардан олдин илиб олади, шунинг учун PrtScr каби банд бирикмалар ҳам ишлайди. Овозсиз режимда сичқон тугмалари билан чақириш ўчирилган."
   },
   "Settings_Hotkeys_PrtScrWarning": {
     "en": "In Windows the PrtScr key is assigned to Snipping Tool. Kadr takes it over, but you can switch the system shortcut off completely.",
@@ -629,8 +629,8 @@
   "Scroll_StartHint": {
     "en": "Start the scrolling screenshot (Enter)",
     "ru": "Начать захват скриншота с прокруткой (Enter)",
-    "uz": "Aylantirib skrinşot olişni boşlaş (Enter)",
-    "uz-Cyrl": "Айлантириб скриншот олишни бошлаш (Enter)"
+    "uz": "Davomiy skrinşot olişni boşlaş (Enter)",
+    "uz-Cyrl": "Давомий скриншот олишни бошлаш (Enter)"
   },
   "Scroll_Copy": {
     "en": "Copy to the clipboard (Ctrl+C)",
@@ -1210,8 +1210,8 @@
   "Tray_Menu_SilentMode": {
     "en": "Silent mode",
     "ru": "Тихий режим",
-    "uz": "Jim rejim",
-    "uz-Cyrl": "Жим режим"
+    "uz": "Ovozsiz rejim",
+    "uz-Cyrl": "Овозсиз режим"
   },
   "Tray_Menu_CheckUpdates": {
     "en": "Check for updates",
@@ -1342,8 +1342,8 @@
   "Notify_ScrollFailed": {
     "en": "Could not take the scrolling screenshot: {0}",
     "ru": "Не удалось сделать скриншот с прокруткой: {0}",
-    "uz": "Aylantirib skrinşot olib bölmadi: {0}",
-    "uz-Cyrl": "Айлантириб скриншот олиб бўлмади: {0}"
+    "uz": "Davomiy skrinşot olib bölmadi: {0}",
+    "uz-Cyrl": "Давомий скриншот олиб бўлмади: {0}"
   },
   "Notify_UpToDate": {
     "en": "You have the latest version of Kadr, {0}.",

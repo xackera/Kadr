@@ -358,7 +358,7 @@
     <value>Скриншот сақланди. Папкани очиш учун босинг.</value>
   </data>
   <data name="Notify_ScrollFailed" xml:space="preserve">
-    <value>Айлантириб скриншот олиб бўлмади: {0}</value>
+    <value>Давомий скриншот олиб бўлмади: {0}</value>
   </data>
   <data name="Notify_ScrollMaxHeight" xml:space="preserve">
     <value>Скриншотнинг энг катта баландлигига етилди. Олиш тугади.</value>
@@ -413,7 +413,7 @@
     <value>Олишни бошлаш</value>
   </data>
   <data name="Scroll_StartHint" xml:space="preserve">
-    <value>Айлантириб скриншот олишни бошлаш (Enter)</value>
+    <value>Давомий скриншот олишни бошлаш (Enter)</value>
   </data>
   <data name="Settings_About_FilesHeader" xml:space="preserve">
     <value>Дастур файллари</value>
@@ -508,7 +508,7 @@
     <comment>{0} — версия</comment>
   </data>
   <data name="Settings_General_SilentMode" xml:space="preserve">
-    <value>Жим режим</value>
+    <value>Овозсиз режим</value>
   </data>
   <data name="Settings_General_SilentMode_Hint" xml:space="preserve">
     <value>Товушни, муваффақиятли амаллар ҳақидаги билдиришномаларни, бажарилиш ойналарини ва икки сичқон тугмаси билан чақириш имконини ўчиради.</value>
@@ -544,7 +544,7 @@
     <value>Муҳаррир панеллари созламаларида яширилган («Скриншотлар» варағи)</value>
   </data>
   <data name="Settings_Hotkeys_Hint" xml:space="preserve">
-    <value>Kadr тугмаларни бошқа дастурлардан олдин илиб олади, шунинг учун PrtScr каби банд бирикмалар ҳам ишлайди. Жим режимда сичқон тугмалари билан чақириш ўчирилган.</value>
+    <value>Kadr тугмаларни бошқа дастурлардан олдин илиб олади, шунинг учун PrtScr каби банд бирикмалар ҳам ишлайди. Овозсиз режимда сичқон тугмалари билан чақириш ўчирилган.</value>
   </data>
   <data name="Settings_Hotkeys_MonitorScreenshot" xml:space="preserve">
     <value>Фаол монитор скриншоти</value>
@@ -692,7 +692,7 @@
     <value>Экран соҳаси скриншоти</value>
   </data>
   <data name="Settings_TrayAction_ScrollingCapture" xml:space="preserve">
-    <value>Айлантириб скриншот олиш</value>
+    <value>Давомий скриншот олиш</value>
   </data>
   <data name="Settings_TrayAction_ShowPanel" xml:space="preserve">
     <value>Танлаш панелини кўрсатиш</value>
@@ -776,7 +776,7 @@
     <value>Созламалар</value>
   </data>
   <data name="Tray_Menu_SilentMode" xml:space="preserve">
-    <value>Жим режим</value>
+    <value>Овозсиз режим</value>
   </data>
   <data name="Tray_Panel_Screenshot" xml:space="preserve">
     <value>Скриншот олиш</value>

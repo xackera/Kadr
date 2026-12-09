@@ -358,7 +358,7 @@
     <value>Skrinşot saqlandi. Papkani oçiş uçun bosing.</value>
   </data>
   <data name="Notify_ScrollFailed" xml:space="preserve">
-    <value>Aylantirib skrinşot olib bölmadi: {0}</value>
+    <value>Davomiy skrinşot olib bölmadi: {0}</value>
   </data>
   <data name="Notify_ScrollMaxHeight" xml:space="preserve">
     <value>Skrinşotning eng katta balandligiga yetildi. Oliş tugadi.</value>
@@ -413,7 +413,7 @@
     <value>Olişni boşlaş</value>
   </data>
   <data name="Scroll_StartHint" xml:space="preserve">
-    <value>Aylantirib skrinşot olişni boşlaş (Enter)</value>
+    <value>Davomiy skrinşot olişni boşlaş (Enter)</value>
   </data>
   <data name="Settings_About_FilesHeader" xml:space="preserve">
     <value>Dastur fayllari</value>
@@ -508,7 +508,7 @@
     <comment>{0} — версия</comment>
   </data>
   <data name="Settings_General_SilentMode" xml:space="preserve">
-    <value>Jim rejim</value>
+    <value>Ovozsiz rejim</value>
   </data>
   <data name="Settings_General_SilentMode_Hint" xml:space="preserve">
     <value>Tovuşni, muvaffaqiyatli amallar haqidagi bildirişnomalarni, bajariliş oynalarini va ikki siçqon tugmasi bilan çaqiriş imkonini öçiradi.</value>
@@ -544,7 +544,7 @@
     <value>Muharrir panellari sozlamalarida yaşirilgan («Skrinşotlar» varaği)</value>
   </data>
   <data name="Settings_Hotkeys_Hint" xml:space="preserve">
-    <value>Kadr tugmalarni boşqa dasturlardan oldin ilib oladi, şuning uçun PrtScr kabi band birikmalar ham işlaydi. Jim rejimda siçqon tugmalari bilan çaqiriş öçirilgan.</value>
+    <value>Kadr tugmalarni boşqa dasturlardan oldin ilib oladi, şuning uçun PrtScr kabi band birikmalar ham işlaydi. Ovozsiz rejimda siçqon tugmalari bilan çaqiriş öçirilgan.</value>
   </data>
   <data name="Settings_Hotkeys_MonitorScreenshot" xml:space="preserve">
     <value>Faol monitor skrinşoti</value>
@@ -692,7 +692,7 @@
     <value>Ekran sohasi skrinşoti</value>
   </data>
   <data name="Settings_TrayAction_ScrollingCapture" xml:space="preserve">
-    <value>Aylantirib skrinşot oliş</value>
+    <value>Davomiy skrinşot oliş</value>
   </data>
   <data name="Settings_TrayAction_ShowPanel" xml:space="preserve">
     <value>Tanlaş panelini körsatiş</value>
@@ -776,7 +776,7 @@
     <value>Sozlamalar</value>
   </data>
   <data name="Tray_Menu_SilentMode" xml:space="preserve">
-    <value>Jim rejim</value>
+    <value>Ovozsiz rejim</value>
   </data>
   <data name="Tray_Panel_Screenshot" xml:space="preserve">
     <value>Skrinşot oliş</value>
