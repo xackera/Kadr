@@ -372,15 +372,6 @@
   <data name="Overlay_Hint_Video" xml:space="preserve">
     <value>Select a region to record, or click for the whole screen</value>
   </data>
-  <data name="Progress_PausingRecording" xml:space="preserve">
-    <value>Pausing the recording</value>
-  </data>
-  <data name="Progress_Recording" xml:space="preserve">
-    <value>Recording video</value>
-  </data>
-  <data name="Progress_StoppingRecording" xml:space="preserve">
-    <value>Stopping the recording</value>
-  </data>
   <data name="Scroll_Copy" xml:space="preserve">
     <value>Copy to the clipboard (Ctrl+C)</value>
   </data>
@@ -739,7 +730,7 @@
     <value>The template is empty</value>
   </data>
   <data name="Template_InvalidChar" xml:space="preserve">
-    <value>The template contains an invalid character '{0}'</value>
+    <value>The template contains an invalid character “{0}”</value>
   </data>
   <data name="Tray_Menu_About" xml:space="preserve">
     <value>About</value>
@@ -841,7 +832,7 @@
     <value>The file has been verified. Starting the installation…</value>
   </data>
   <data name="Update_VersionDate" xml:space="preserve">
-    <value> of {0}</value>
+    <value>, released {0}</value>
   </data>
   <data name="Update_VersionLine" xml:space="preserve">
     <value>Installed {0}, available {1}{2}</value>
@@ -864,9 +855,6 @@
   </data>
   <data name="Video_ConfirmCancel" xml:space="preserve">
     <value>Are you sure you want to discard the recording?</value>
-  </data>
-  <data name="Video_ModuleCrashed" xml:space="preserve">
-    <value>The video module exited unexpectedly</value>
   </data>
   <data name="Video_ModuleExited" xml:space="preserve">
     <value>The video module has exited</value>

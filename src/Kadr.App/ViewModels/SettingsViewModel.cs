@@ -16,53 +16,45 @@ using Microsoft.Win32;
 
 namespace Kadr.App.ViewModels;
 
-/// <summary>Пункт выпадающего списка без типа значения: нужен, чтобы обновить подписи при смене языка.</summary>
-public abstract class Option : ObservableObject
+/// <summary>Подпись, собранная в модели настроек: перечитывается при смене языка.</summary>
+public interface IRefreshable
 {
-    /// <summary>Подпись, видимая в списке.</summary>
-    public abstract string Value { get; }
-
-    /// <summary>Перечитать подпись из ресурсов. Для подписей, заданных текстом, ничего не делает.</summary>
-    public abstract void Refresh();
+    void Refresh();
 }
 
 /// <summary>
-/// Пункт списка: значение <paramref name="Key"/> и подпись. Подпись либо задана текстом
+/// Пункт списка: значение <paramref name="key"/> и подпись. Подпись либо задана текстом
 /// (имя устройства, «PNG», число), либо берётся из ресурсов по ключу и меняется вместе с языком.
 /// </summary>
-public sealed class Option<T> : Option
+public sealed class Option<T> : ObservableObject, IRefreshable
 {
     private readonly string _text;
     private readonly string? _resourceKey;
 
-    public Option(T key, string text)
+    public Option(T key, string text, string? resourceKey = null)
     {
         Key = key;
         _text = text;
-    }
-
-    private Option(T key, string resourceKey, bool fromResources)
-    {
-        Key = key;
-        _text = "";
         _resourceKey = resourceKey;
     }
 
     /// <summary>Пункт с подписью из Strings.resx.</summary>
-    public static Option<T> Res(T key, string resourceKey) => new(key, resourceKey, true);
+    public static Option<T> Res(T key, string resourceKey) => new(key, "", resourceKey);
 
     public T Key { get; }
 
-    public override string Value => _resourceKey is null ? _text : Loc.Str(_resourceKey);
+    /// <summary>Подпись, видимая в списке.</summary>
+    public string Value => _resourceKey is null ? _text : Loc.Str(_resourceKey);
 
-    public override void Refresh()
+    /// <summary>Перечитать подпись из ресурсов. Для подписей, заданных текстом, ничего не делает.</summary>
+    public void Refresh()
     {
         if (_resourceKey is not null) OnPropertyChanged(nameof(Value));
     }
 }
 
 /// <summary>Строка справочника встроенных клавиш: и подпись, и сочетание берутся из ресурсов.</summary>
-public sealed class FixedKeyRow : ObservableObject
+public sealed class FixedKeyRow : ObservableObject, IRefreshable
 {
     private readonly string _titleKey;
     private readonly string _keysKey;
@@ -86,7 +78,7 @@ public sealed class FixedKeyRow : ObservableObject
 }
 
 /// <summary>Строка списка клавиш редактора: подпись команды и её сочетание; изменения проверяет модель настроек.</summary>
-public sealed class EditorKeyRow : ObservableObject
+public sealed class EditorKeyRow : ObservableObject, IRefreshable
 {
     private readonly SettingsViewModel _owner;
 
@@ -112,7 +104,7 @@ public sealed class EditorKeyRow : ObservableObject
 }
 
 /// <summary>Галочка «показывать» для элемента панели редактора.</summary>
-public sealed class PanelItemRow : ObservableObject
+public sealed class PanelItemRow : ObservableObject, IRefreshable
 {
     private readonly SettingsViewModel _owner;
 
@@ -143,6 +135,9 @@ public sealed partial class SettingsViewModel : ObservableObject
 
     private readonly UpdateService _updates;
 
+    /// <summary>Все подписи, собранные в модели: пункты списков и строки таблиц.</summary>
+    private readonly IReadOnlyList<IRefreshable> _localized;
+
     public SettingsViewModel(SettingsStore store, AppPaths paths, NotificationService notify, UpdateService updates, ILogger<SettingsViewModel> logger)
     {
         _updates = updates;
@@ -153,6 +148,14 @@ public sealed partial class SettingsViewModel : ObservableObject
         EditorKeyRows = EditorKeys.All.Select(c => new EditorKeyRow(this, c)).ToList();
         ToolbarPanelItems = EditorPanel.ToolbarItems.Select(i => new PanelItemRow(this, i)).ToList();
         ActionPanelItems = EditorPanel.ActionItems.Select(i => new PanelItemRow(this, i)).ToList();
+
+        // Все подписи, собранные в модели, в одном списке: новый список попадёт сюда, а не забудется в RefreshLanguage.
+        _localized = new IEnumerable<IRefreshable>[]
+        {
+            Languages, TrayActions, ActiveMonitorSources, FileTypes, JpegQualities, EditorDefaults, VideoQualities,
+            MicrophoneDevices, SystemAudioDevices, CameraDevices,
+            EditorKeyRows, ToolbarPanelItems, ActionPanelItems, FixedEditorKeys,
+        }.SelectMany(items => items).ToList();
     }
 
     private AppSettings S => _store.Current;
@@ -244,28 +247,14 @@ public sealed partial class SettingsViewModel : ObservableObject
         }
     }
 
-    /// <summary>Перечитать подписи, собранные в модели: списки и строки, склеенные в коде.</summary>
+    /// <summary>
+    /// Перечитать подписи, собранные в модели: пункты списков по отдельности, остальное — одним
+    /// уведомлением обо всех свойствах, как при открытии окна.
+    /// </summary>
     private void RefreshLanguage()
     {
-        foreach (var option in Languages) option.Refresh();
-        foreach (var option in TrayActions) option.Refresh();
-        foreach (var option in ActiveMonitorSources) option.Refresh();
-        foreach (var option in EditorDefaults) option.Refresh();
-        foreach (var option in VideoQualities) option.Refresh();
-        foreach (var option in MicrophoneDevices) option.Refresh();
-        foreach (var option in SystemAudioDevices) option.Refresh();
-        foreach (var option in CameraDevices) option.Refresh();
-        foreach (var row in EditorKeyRows) row.Refresh();
-        foreach (var row in ToolbarPanelItems) row.Refresh();
-        foreach (var row in ActionPanelItems) row.Refresh();
-        foreach (var row in FixedEditorKeys) row.Refresh();
-        OnPropertyChanged(nameof(LastUpdateCheckText));
-        OnPropertyChanged(nameof(TemplatePreview));
-        OnPropertyChanged(nameof(ShutterSoundDisplay));
-        OnPropertyChanged(nameof(RecordStartSoundDisplay));
-        OnPropertyChanged(nameof(RecordStopSoundDisplay));
-        OnPropertyChanged(nameof(ScreenshotFileNameTemplate));
-        OnPropertyChanged(nameof(VideoFileNameTemplate));
+        foreach (var item in _localized) item.Refresh();
+        RefreshAll();
     }
     public TrayClickAction TrayLeftClickAction { get => S.TrayLeftClickAction; set => Set(value, (s, v) => s.TrayLeftClickAction = v); }
 
@@ -336,12 +325,10 @@ public sealed partial class SettingsViewModel : ObservableObject
                 OnPropertyChanged(name);
                 return;
             }
-            var all = new[] { S.HotkeyRegionScreenshot, S.HotkeyActiveWindowScreenshot, S.HotkeyActiveMonitorScreenshot,
-                              S.HotkeyDesktopScreenshot, S.HotkeyVideoRecording, S.HotkeyVideoPause };
-            var probe = S.Clone(); apply(probe, Hotkey.Empty);
-            var others = new[] { probe.HotkeyRegionScreenshot, probe.HotkeyActiveWindowScreenshot, probe.HotkeyActiveMonitorScreenshot,
-                                 probe.HotkeyDesktopScreenshot, probe.HotkeyVideoRecording, probe.HotkeyVideoPause };
-            if (others.Contains(value))
+            // Сравниваем с остальными хоткеями: в копии настроек изменяемый сбрасываем, иначе он совпадёт сам с собой.
+            var probe = S.Clone();
+            apply(probe, Hotkey.Empty);
+            if (GlobalHotkeys(probe).Contains(value))
             {
                 _notify.Warning(Loc.Format(Strings.Hotkey_TakenByOther, value));
                 OnPropertyChanged(name);
@@ -360,10 +347,10 @@ public sealed partial class SettingsViewModel : ObservableObject
 
     internal Hotkey GetEditorKey(EditorCommand command) => EditorKeys.Get(S, command);
 
-    private IEnumerable<Hotkey> GlobalHotkeys() => new[]
+    private static IEnumerable<Hotkey> GlobalHotkeys(AppSettings s) => new[]
     {
-        S.HotkeyRegionScreenshot, S.HotkeyActiveWindowScreenshot, S.HotkeyActiveMonitorScreenshot,
-        S.HotkeyDesktopScreenshot, S.HotkeyVideoRecording, S.HotkeyVideoPause,
+        s.HotkeyRegionScreenshot, s.HotkeyActiveWindowScreenshot, s.HotkeyActiveMonitorScreenshot,
+        s.HotkeyDesktopScreenshot, s.HotkeyVideoRecording, s.HotkeyVideoPause,
     };
 
     private EditorCommand? EditorCommandFor(Hotkey key, EditorCommand? except = null)
@@ -380,7 +367,7 @@ public sealed partial class SettingsViewModel : ObservableObject
             string? problem = null;
             if (EditorKeys.IsReserved(value)) problem = Loc.Str(Strings.Hotkey_Problem_Reserved);
             else if (!EditorKeys.IsAssignable(value)) problem = Loc.Str(Strings.Hotkey_Problem_NotAssignable);
-            else if (GlobalHotkeys().Contains(value)) problem = Loc.Str(Strings.Hotkey_Problem_GlobalHotkey);
+            else if (GlobalHotkeys(S).Contains(value)) problem = Loc.Str(Strings.Hotkey_Problem_GlobalHotkey);
             else if (EditorCommandFor(value, row.Command) is { } other) problem = Loc.Format(Strings.Hotkey_Problem_Assigned, EditorCommandInfo.Title(other));
             if (problem is not null)
             {
@@ -501,24 +488,24 @@ public sealed partial class SettingsViewModel : ObservableObject
            : File.Exists(path) ? Path.GetFileName(path)
            : Path.GetFileName(path) + Loc.Str(Strings.Settings_Sound_NotFound);
 
-    private string GetSoundPath(string kind) => kind switch
+    /// <summary>Чем различаются три звука: чтение пути, запись пути, проигрывание.</summary>
+    private sealed record SoundSlot(Func<AppSettings, string> Get, Action<AppSettings, string> Set, Action<string?> Play);
+
+    // Ключ — CommandParameter кнопок в разметке. Незнакомый ключ, как и раньше, означает звук затвора.
+    private static readonly Dictionary<string, SoundSlot> Sounds = new(StringComparer.Ordinal)
     {
-        "start" => S.SoundRecordStartPath,
-        "stop" => S.SoundRecordStopPath,
-        _ => S.SoundShutterPath,
+        ["shutter"] = new(s => s.SoundShutterPath, (s, v) => s.SoundShutterPath = v, SoundService.PlayShutter),
+        ["start"] = new(s => s.SoundRecordStartPath, (s, v) => s.SoundRecordStartPath = v, SoundService.PlayRecordStart),
+        ["stop"] = new(s => s.SoundRecordStopPath, (s, v) => s.SoundRecordStopPath = v, SoundService.PlayRecordStop),
     };
+
+    private static SoundSlot Slot(string kind) => Sounds.TryGetValue(kind, out var slot) ? slot : Sounds["shutter"];
+
+    private string GetSoundPath(string kind) => Slot(kind).Get(S);
 
     private void SetSoundPath(string kind, string value)
     {
-        _store.Update(s =>
-        {
-            switch (kind)
-            {
-                case "start": s.SoundRecordStartPath = value; break;
-                case "stop": s.SoundRecordStopPath = value; break;
-                default: s.SoundShutterPath = value; break;
-            }
-        });
+        _store.Update(s => Slot(kind).Set(s, value));
         OnPropertyChanged(nameof(ShutterSoundDisplay));
         OnPropertyChanged(nameof(RecordStartSoundDisplay));
         OnPropertyChanged(nameof(RecordStopSoundDisplay));
@@ -542,16 +529,7 @@ public sealed partial class SettingsViewModel : ObservableObject
     private void ClearSound(string kind) => SetSoundPath(kind, "");
 
     [RelayCommand]
-    private void TestSound(string kind)
-    {
-        var path = GetSoundPath(kind);
-        switch (kind)
-        {
-            case "start": SoundService.PlayRecordStart(path); break;
-            case "stop": SoundService.PlayRecordStop(path); break;
-            default: SoundService.PlayShutter(path); break;
-        }
-    }
+    private void TestSound(string kind) => Slot(kind).Play(GetSoundPath(kind));
     public bool OpenFileAfterSave { get => S.OpenFileAfterSave; set => Set(value, (s, v) => s.OpenFileAfterSave = v); }
     public bool ShowEditor { get => S.ShowEditor; set => Set(value, (s, v) => s.ShowEditor = v); }
     public EditorDefaultElement EditorDefaultElement { get => S.EditorDefaultElement; set => Set(value, (s, v) => s.EditorDefaultElement = v); }

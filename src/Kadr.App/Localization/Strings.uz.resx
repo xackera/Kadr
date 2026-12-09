@@ -274,7 +274,7 @@
     <value>Ekrandan oliş qöllab-quvvatlanmaydi: Windows 10 2004 yoki yangiroği kerak.</value>
   </data>
   <data name="Notify_DiskFullBeforeRecording" xml:space="preserve">
-    <value>{0} diskida joy tugadi ({1} MB). Yoziş başlanmadi.</value>
+    <value>{0} diskida joy tugadi ({1} MB). Yoziş boşlanmadi.</value>
   </data>
   <data name="Notify_DiskRunningOut" xml:space="preserve">
     <value>{0} diskida joy tugab bormoqda ({1} MB). Yozişni tugatişni maslahat beramiz.</value>
@@ -310,7 +310,7 @@
     <value>Video yozişda xatolik.</value>
   </data>
   <data name="Notify_RecordingStartFailed" xml:space="preserve">
-    <value>Video yozişni başlab bölmadi: {0}</value>
+    <value>Video yozişni boşlab bölmadi: {0}</value>
   </data>
   <data name="Notify_RecordingStopFailed" xml:space="preserve">
     <value>Yozişni töxtatib bölmadi: {0}</value>
@@ -372,15 +372,6 @@
   <data name="Overlay_Hint_Video" xml:space="preserve">
     <value>Yozib oliş uçun sohani tanlang yoki butun ekran uçun bosing</value>
   </data>
-  <data name="Progress_PausingRecording" xml:space="preserve">
-    <value>Yoziş pauza qilinmoqda</value>
-  </data>
-  <data name="Progress_Recording" xml:space="preserve">
-    <value>Video yozilmoqda</value>
-  </data>
-  <data name="Progress_StoppingRecording" xml:space="preserve">
-    <value>Yoziş töxtatilmoqda</value>
-  </data>
   <data name="Scroll_Copy" xml:space="preserve">
     <value>Almaşiş buferiga nusxalaş (Ctrl+C)</value>
   </data>
@@ -391,16 +382,16 @@
     <value>Sahifa oxiri. Paneldan amalni tanlang.</value>
   </data>
   <data name="Scroll_Start" xml:space="preserve">
-    <value>Olişni başlaş</value>
+    <value>Olişni boşlaş</value>
   </data>
   <data name="Scroll_StartHint" xml:space="preserve">
-    <value>Aylantirib skrinşot olişni başlaş (Enter)</value>
+    <value>Aylantirib skrinşot olişni boşlaş (Enter)</value>
   </data>
   <data name="Settings_About_FilesHeader" xml:space="preserve">
     <value>Dastur fayllari</value>
   </data>
   <data name="Settings_About_License" xml:space="preserve">
-    <value>© Mike Alimov. Kadr PolyForm Noncommercial 1.0.0 litsenziyasi böyiça tarqatiladi: faqat notijorat foydalaniş uçun, hyeç qanday kafolatsiz. Boşqalarning kutubxonalari: CommunityToolkit.Mvvm, H.NotifyIcon, Microsoft.Extensions, NAudio, Vortice.Windows (MIT), NLog (BSD-3-Clause). Kodeklar, OCR va ekrandan oliş Windows tomonidan beriladi.</value>
+    <value>© Mike Alimov. Kadr PolyForm Noncommercial 1.0.0 litsenziyasi böyiça tarqatiladi: faqat notijorat foydalaniş uçun, heç qanday kafolatsiz. Boşqalarning kutubxonalari: CommunityToolkit.Mvvm, H.NotifyIcon, Microsoft.Extensions, NAudio, Vortice.Windows (MIT), NLog (BSD-3-Clause). Kodeklar, OCR va ekrandan oliş Windows tomonidan beriladi.</value>
   </data>
   <data name="Settings_About_LicenseHeader" xml:space="preserve">
     <value>Litsenziya</value>
@@ -412,7 +403,7 @@
     <value>Jurnal papkasini oçiş</value>
   </data>
   <data name="Settings_About_Requirements" xml:space="preserve">
-    <value>Windows 10 (19041-qurilma va yangiroq) va Windows 11, .NET 8.</value>
+    <value>Windows 10 (19041-yiğma va yangiroq) va Windows 11, .NET 8.</value>
   </data>
   <data name="Settings_About_Tagline" xml:space="preserve">
     <value>Skrinşotlar va ekran yozuvi. Bepul, şaxsiy foydalaniş uçun.</value>
@@ -537,7 +528,7 @@
     <value>Video uçun Ctrl + Shift + siçqonning ikkala tugmasi birga</value>
   </data>
   <data name="Settings_Hotkeys_PrtScrWarning" xml:space="preserve">
-    <value>Windows'da PrtScr tugmasi «Qaypçi» dasturiga biriktirilgan. Kadr uni özi oladi, ammo tizim biriktirişini butunlay öçirsa ham böladi.</value>
+    <value>Windows'da PrtScr tugmasi «Qayçi» dasturiga biriktirilgan. Kadr uni özi oladi, ammo tizim biriktirişini butunlay öçirsa ham böladi.</value>
   </data>
   <data name="Settings_Hotkeys_RegionScreenshot" xml:space="preserve">
     <value>Ekran sohasi skrinşoti</value>
@@ -567,7 +558,7 @@
     <value>Amallar paneli</value>
   </data>
   <data name="Settings_Shots_ActiveMonitorSource" xml:space="preserve">
-    <value>Faol monitor skrinşoti olinadigan monitor</value>
+    <value>Faol monitor skrinşoti uçun</value>
   </data>
   <data name="Settings_Shots_AlwaysEditor" xml:space="preserve">
     <value>Muharrir har doim oçilsin</value>
@@ -724,10 +715,10 @@
     <value>Yoziş vaqtida boşqaruv paneli körsatilsin</value>
   </data>
   <data name="Settings_Video_StartImmediately" xml:space="preserve">
-    <value>Soha tanlangan zahoti yoziş başlansin</value>
+    <value>Soha tanlangan zahoti yoziş boşlansin</value>
   </data>
   <data name="Settings_Video_StartSound" xml:space="preserve">
-    <value>Yoziş başlaniş tovuşi</value>
+    <value>Yoziş boşlaniş tovuşi</value>
   </data>
   <data name="Settings_Video_StopSound" xml:space="preserve">
     <value>Yoziş tugaş tovuşi</value>
@@ -736,7 +727,7 @@
     <value>Tizim tovuşi</value>
   </data>
   <data name="Template_Empty" xml:space="preserve">
-    <value>Şablon boş</value>
+    <value>Şablon böş</value>
   </data>
   <data name="Template_InvalidChar" xml:space="preserve">
     <value>Şablonda nomaqbul belgi bor: «{0}»</value>
@@ -820,7 +811,7 @@
     <value>Kadr {0} versiyasiga yangilandi.</value>
   </data>
   <data name="Update_LaunchFailed" xml:space="preserve">
-    <value>Örnatişni başlab bölmadi.</value>
+    <value>Örnatişni boşlab bölmadi.</value>
   </data>
   <data name="Update_NoNotes" xml:space="preserve">
     <value>Özgarişlar tavsifi körsatilmagan.</value>
@@ -838,7 +829,7 @@
     <value>Kadr yangilanişi</value>
   </data>
   <data name="Update_Verified" xml:space="preserve">
-    <value>Fayl tekşirildi. Örnatiş başlanmoqda…</value>
+    <value>Fayl tekşirildi. Örnatiş boşlanmoqda…</value>
   </data>
   <data name="Update_VersionDate" xml:space="preserve">
     <value> ({0})</value>
@@ -865,9 +856,6 @@
   <data name="Video_ConfirmCancel" xml:space="preserve">
     <value>Yozuvni bekor qilmoqçimisiz?</value>
   </data>
-  <data name="Video_ModuleCrashed" xml:space="preserve">
-    <value>Video modul kutilmaganda işini tugatdi</value>
-  </data>
   <data name="Video_ModuleExited" xml:space="preserve">
     <value>Video modul işini tugatdi</value>
   </data>
@@ -881,10 +869,10 @@
     <value>Yozişni davom ettiriş</value>
   </data>
   <data name="Video_Start" xml:space="preserve">
-    <value>Başlaş</value>
+    <value>Boşlaş</value>
   </data>
   <data name="Video_StartHint" xml:space="preserve">
-    <value>Yozişni başlaş (Enter)</value>
+    <value>Yozişni boşlaş (Enter)</value>
   </data>
   <data name="Video_Stop" xml:space="preserve">
     <value>Yozişni tugatiş</value>

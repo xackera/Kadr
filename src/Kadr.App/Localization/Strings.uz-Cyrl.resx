@@ -372,15 +372,6 @@
   <data name="Overlay_Hint_Video" xml:space="preserve">
     <value>Ёзиб олиш учун соҳани танланг ёки бутун экран учун босинг</value>
   </data>
-  <data name="Progress_PausingRecording" xml:space="preserve">
-    <value>Ёзиш пауза қилинмоқда</value>
-  </data>
-  <data name="Progress_Recording" xml:space="preserve">
-    <value>Видео ёзилмоқда</value>
-  </data>
-  <data name="Progress_StoppingRecording" xml:space="preserve">
-    <value>Ёзиш тўхтатилмоқда</value>
-  </data>
   <data name="Scroll_Copy" xml:space="preserve">
     <value>Алмашиш буферига нусхалаш (Ctrl+C)</value>
   </data>
@@ -412,7 +403,7 @@
     <value>Журнал папкасини очиш</value>
   </data>
   <data name="Settings_About_Requirements" xml:space="preserve">
-    <value>Windows 10 (19041-қурилма ва янгироқ) ва Windows 11, .NET 8.</value>
+    <value>Windows 10 (19041-йиғма ва янгироқ) ва Windows 11, .NET 8.</value>
   </data>
   <data name="Settings_About_Tagline" xml:space="preserve">
     <value>Скриншотлар ва экран ёзуви. Бепул, шахсий фойдаланиш учун.</value>
@@ -567,7 +558,7 @@
     <value>Амаллар панели</value>
   </data>
   <data name="Settings_Shots_ActiveMonitorSource" xml:space="preserve">
-    <value>Фаол монитор скриншоти олинадиган монитор</value>
+    <value>Фаол монитор скриншоти учун</value>
   </data>
   <data name="Settings_Shots_AlwaysEditor" xml:space="preserve">
     <value>Муҳаррир ҳар доим очилсин</value>
@@ -864,9 +855,6 @@
   </data>
   <data name="Video_ConfirmCancel" xml:space="preserve">
     <value>Ёзувни бекор қилмоқчимисиз?</value>
-  </data>
-  <data name="Video_ModuleCrashed" xml:space="preserve">
-    <value>Видео модул кутилмаганда ишини тугатди</value>
   </data>
   <data name="Video_ModuleExited" xml:space="preserve">
     <value>Видео модул ишини тугатди</value>

@@ -243,7 +243,7 @@
   "Settings_Hotkeys_PrtScrWarning": {
     "en": "In Windows the PrtScr key is assigned to Snipping Tool. Kadr takes it over, but you can switch the system shortcut off completely.",
     "ru": "В Windows клавиша PrtScr назначена на «Ножницы». Kadr забирает её себе, но можно отключить системный перехват совсем.",
-    "uz": "Windows'da PrtScr tugmasi «Qaypçi» dasturiga biriktirilgan. Kadr uni özi oladi, ammo tizim biriktirişini butunlay öçirsa ham böladi.",
+    "uz": "Windows'da PrtScr tugmasi «Qayçi» dasturiga biriktirilgan. Kadr uni özi oladi, ammo tizim biriktirişini butunlay öçirsa ham böladi.",
     "uz-Cyrl": "Windows'да PrtScr тугмаси «Қайчи» дастурига бириктирилган. Kadr уни ўзи олади, аммо тизим бириктиришини бутунлай ўчирса ҳам бўлади."
   },
   "Settings_Hotkeys_DisablePrtScr": {
@@ -394,8 +394,8 @@
   "Settings_Shots_ActiveMonitorSource": {
     "en": "Active monitor screenshot takes",
     "ru": "Скриншот активного монитора снимает",
-    "uz": "Faol monitor skrinşoti olinadigan monitor",
-    "uz-Cyrl": "Фаол монитор скриншоти олинадиган монитор"
+    "uz": "Faol monitor skrinşoti uçun",
+    "uz-Cyrl": "Фаол монитор скриншоти учун"
   },
   "Settings_Shots_RememberRegion": {
     "en": "Remember the selected region",
@@ -484,7 +484,7 @@
   "Settings_Video_StartSound": {
     "en": "Recording start sound",
     "ru": "Звук начала записи",
-    "uz": "Yoziş başlaniş tovuşi",
+    "uz": "Yoziş boşlaniş tovuşi",
     "uz-Cyrl": "Ёзиш бошланиш товуши"
   },
   "Settings_Video_StopSound": {
@@ -496,7 +496,7 @@
   "Settings_Video_StartImmediately": {
     "en": "Start recording right after the region is selected",
     "ru": "Начинать запись сразу после выделения области",
-    "uz": "Soha tanlangan zahoti yoziş başlansin",
+    "uz": "Soha tanlangan zahoti yoziş boşlansin",
     "uz-Cyrl": "Соҳа танланган заҳоти ёзиш бошлансин"
   },
   "Settings_Video_CameraHint": {
@@ -532,8 +532,8 @@
   "Settings_About_Requirements": {
     "en": "Windows 10 (build 19041 and newer) and Windows 11, .NET 8.",
     "ru": "Windows 10 (сборка 19041 и новее) и Windows 11, .NET 8.",
-    "uz": "Windows 10 (19041-qurilma va yangiroq) va Windows 11, .NET 8.",
-    "uz-Cyrl": "Windows 10 (19041-қурилма ва янгироқ) ва Windows 11, .NET 8."
+    "uz": "Windows 10 (19041-yiğma va yangiroq) va Windows 11, .NET 8.",
+    "uz-Cyrl": "Windows 10 (19041-йиғма ва янгироқ) ва Windows 11, .NET 8."
   },
   "Settings_About_LicenseHeader": {
     "en": "Licence",
@@ -544,7 +544,7 @@
   "Settings_About_License": {
     "en": "© Mike Alimov. Kadr is distributed under the PolyForm Noncommercial 1.0.0 licence: noncommercial use only, without any warranty. Third-party libraries: CommunityToolkit.Mvvm, H.NotifyIcon, Microsoft.Extensions, NAudio, Vortice.Windows (MIT), NLog (BSD-3-Clause). Codecs, OCR and screen capture are provided by Windows.",
     "ru": "© Mike Alimov. Kadr распространяется по лицензии PolyForm Noncommercial 1.0.0: только для некоммерческого использования, без гарантий. Сторонние библиотеки: CommunityToolkit.Mvvm, H.NotifyIcon, Microsoft.Extensions, NAudio, Vortice.Windows (MIT), NLog (BSD-3-Clause). Кодеки, OCR и захват экрана предоставляет Windows.",
-    "uz": "© Mike Alimov. Kadr PolyForm Noncommercial 1.0.0 litsenziyasi böyiça tarqatiladi: faqat notijorat foydalaniş uçun, hyeç qanday kafolatsiz. Boşqalarning kutubxonalari: CommunityToolkit.Mvvm, H.NotifyIcon, Microsoft.Extensions, NAudio, Vortice.Windows (MIT), NLog (BSD-3-Clause). Kodeklar, OCR va ekrandan oliş Windows tomonidan beriladi.",
+    "uz": "© Mike Alimov. Kadr PolyForm Noncommercial 1.0.0 litsenziyasi böyiça tarqatiladi: faqat notijorat foydalaniş uçun, heç qanday kafolatsiz. Boşqalarning kutubxonalari: CommunityToolkit.Mvvm, H.NotifyIcon, Microsoft.Extensions, NAudio, Vortice.Windows (MIT), NLog (BSD-3-Clause). Kodeklar, OCR va ekrandan oliş Windows tomonidan beriladi.",
     "uz-Cyrl": "© Mike Alimov. Kadr PolyForm Noncommercial 1.0.0 лицензияси бўйича тарқатилади: фақат нотижорат фойдаланиш учун, ҳеч қандай кафолатсиз. Бошқаларнинг кутубхоналари: CommunityToolkit.Mvvm, H.NotifyIcon, Microsoft.Extensions, NAudio, Vortice.Windows (MIT), NLog (BSD-3-Clause). Кодеклар, OCR ва экрандан олиш Windows томонидан берилади."
   },
   "Hotkey_Clear": {
@@ -623,13 +623,13 @@
   "Scroll_Start": {
     "en": "Start capture",
     "ru": "Начать захват",
-    "uz": "Olişni başlaş",
+    "uz": "Olişni boşlaş",
     "uz-Cyrl": "Олишни бошлаш"
   },
   "Scroll_StartHint": {
     "en": "Start the scrolling screenshot (Enter)",
     "ru": "Начать захват скриншота с прокруткой (Enter)",
-    "uz": "Aylantirib skrinşot olişni başlaş (Enter)",
+    "uz": "Aylantirib skrinşot olişni boşlaş (Enter)",
     "uz-Cyrl": "Айлантириб скриншот олишни бошлаш (Enter)"
   },
   "Scroll_Copy": {
@@ -695,13 +695,13 @@
   "Video_Start": {
     "en": "Start",
     "ru": "Старт",
-    "uz": "Başlaş",
+    "uz": "Boşlaş",
     "uz-Cyrl": "Бошлаш"
   },
   "Video_StartHint": {
     "en": "Start recording (Enter)",
     "ru": "Начать запись (Enter)",
-    "uz": "Yozişni başlaş (Enter)",
+    "uz": "Yozişni boşlaş (Enter)",
     "uz-Cyrl": "Ёзишни бошлаш (Enter)"
   },
   "Video_CancelPre": {
@@ -910,7 +910,7 @@
   },
   "Editor_Hint_ThicknessWithKeys": {
     "en": "Line thickness (mouse wheel{0})",
-    "ru": "Толщина линии (колесико мыши{0})",
+    "ru": "Толщина линии (колесо мыши{0})",
     "uz": "Çiziq qalinligi (siçqon ğildiragi{0})",
     "uz-Cyrl": "Чизиқ қалинлиги (сичқон ғилдираги{0})",
     "_c": "{0} — перечисление клавиш или пусто"
@@ -1178,11 +1178,11 @@
   "Template_Empty": {
     "en": "The template is empty",
     "ru": "Пустой шаблон",
-    "uz": "Şablon boş",
+    "uz": "Şablon böş",
     "uz-Cyrl": "Шаблон бўш"
   },
   "Template_InvalidChar": {
-    "en": "The template contains an invalid character '{0}'",
+    "en": "The template contains an invalid character “{0}”",
     "ru": "Шаблон содержит недопустимый символ «{0}»",
     "uz": "Şablonda nomaqbul belgi bor: «{0}»",
     "uz-Cyrl": "Шаблонда номақбул белги бор: «{0}»"
@@ -1242,24 +1242,6 @@
     "ru": "Установить версию {0}",
     "uz": "{0} versiyasini örnatiş",
     "uz-Cyrl": "{0} версиясини ўрнатиш"
-  },
-  "Progress_Recording": {
-    "en": "Recording video",
-    "ru": "Запись видео",
-    "uz": "Video yozilmoqda",
-    "uz-Cyrl": "Видео ёзилмоқда"
-  },
-  "Progress_StoppingRecording": {
-    "en": "Stopping the recording",
-    "ru": "Остановка записи",
-    "uz": "Yoziş töxtatilmoqda",
-    "uz-Cyrl": "Ёзиш тўхтатилмоқда"
-  },
-  "Progress_PausingRecording": {
-    "en": "Pausing the recording",
-    "ru": "Пауза записи",
-    "uz": "Yoziş pauza qilinmoqda",
-    "uz-Cyrl": "Ёзиш пауза қилинмоқда"
   },
   "Notify_ScreenshotCopied": {
     "en": "The screenshot has been copied to the clipboard.",
@@ -1441,12 +1423,6 @@
     "uz": "Video modul işini tugatdi",
     "uz-Cyrl": "Видео модул ишини тугатди"
   },
-  "Video_ModuleCrashed": {
-    "en": "The video module exited unexpectedly",
-    "ru": "Видеомодуль неожиданно завершился",
-    "uz": "Video modul kutilmaganda işini tugatdi",
-    "uz-Cyrl": "Видео модул кутилмаганда ишини тугатди"
-  },
   "Notify_VideoRegionTooSmall": {
     "en": "The region is too small to record.",
     "ru": "Слишком маленькая область для записи.",
@@ -1456,7 +1432,7 @@
   "Notify_DiskFullBeforeRecording": {
     "en": "Drive {0} is out of space ({1} MB). The recording has not started.",
     "ru": "На диске {0} закончилось место ({1} МБ). Запись не начата.",
-    "uz": "{0} diskida joy tugadi ({1} MB). Yoziş başlanmadi.",
+    "uz": "{0} diskida joy tugadi ({1} MB). Yoziş boşlanmadi.",
     "uz-Cyrl": "{0} дискида жой тугади ({1} MB). Ёзиш бошланмади."
   },
   "Notify_FolderUnavailableVideo": {
@@ -1492,7 +1468,7 @@
   "Notify_RecordingStartFailed": {
     "en": "Could not start recording: {0}",
     "ru": "Не удалось начать запись видео: {0}",
-    "uz": "Video yozişni başlab bölmadi: {0}",
+    "uz": "Video yozişni boşlab bölmadi: {0}",
     "uz-Cyrl": "Видео ёзишни бошлаб бўлмади: {0}"
   },
   "Video_ConfirmCancel": {
@@ -1551,7 +1527,7 @@
     "_c": "{2} — « от дд.мм.гггг» или пусто"
   },
   "Update_VersionDate": {
-    "en": " of {0}",
+    "en": ", released {0}",
     "ru": " от {0}",
     "uz": " ({0})",
     "uz-Cyrl": " ({0})"
@@ -1583,13 +1559,13 @@
   "Update_Verified": {
     "en": "The file has been verified. Starting the installation…",
     "ru": "Файл проверен. Запуск установки…",
-    "uz": "Fayl tekşirildi. Örnatiş başlanmoqda…",
+    "uz": "Fayl tekşirildi. Örnatiş boşlanmoqda…",
     "uz-Cyrl": "Файл текширилди. Ўрнатиш бошланмоқда…"
   },
   "Update_LaunchFailed": {
     "en": "Could not start the installation.",
     "ru": "Не удалось запустить установку.",
-    "uz": "Örnatişni başlab bölmadi.",
+    "uz": "Örnatişni boşlab bölmadi.",
     "uz-Cyrl": "Ўрнатишни бошлаб бўлмади."
   },
   "Update_DownloadCancelled": {

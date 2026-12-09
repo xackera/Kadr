@@ -314,15 +314,6 @@ internal static class Strings
     /// <summary>Select a region to record, or click for the whole screen</summary>
     public const string Overlay_Hint_Video = "Overlay_Hint_Video";
 
-    /// <summary>Pausing the recording</summary>
-    public const string Progress_PausingRecording = "Progress_PausingRecording";
-
-    /// <summary>Recording video</summary>
-    public const string Progress_Recording = "Progress_Recording";
-
-    /// <summary>Stopping the recording</summary>
-    public const string Progress_StoppingRecording = "Progress_StoppingRecording";
-
     /// <summary>Copy to the clipboard (Ctrl+C)</summary>
     public const string Scroll_Copy = "Scroll_Copy";
 
@@ -671,7 +662,7 @@ internal static class Strings
     /// <summary>The template is empty</summary>
     public const string Template_Empty = "Template_Empty";
 
-    /// <summary>The template contains an invalid character '{0}'</summary>
+    /// <summary>The template contains an invalid character “{0}”</summary>
     public const string Template_InvalidChar = "Template_InvalidChar";
 
     /// <summary>About</summary>
@@ -773,7 +764,7 @@ internal static class Strings
     /// <summary>The file has been verified. Starting the installation…</summary>
     public const string Update_Verified = "Update_Verified";
 
-    /// <summary> of {0}</summary>
+    /// <summary>, released {0}</summary>
     public const string Update_VersionDate = "Update_VersionDate";
 
     /// <summary>Installed {0}, available {1}{2}</summary>
@@ -796,9 +787,6 @@ internal static class Strings
 
     /// <summary>Are you sure you want to discard the recording?</summary>
     public const string Video_ConfirmCancel = "Video_ConfirmCancel";
-
-    /// <summary>The video module exited unexpectedly</summary>
-    public const string Video_ModuleCrashed = "Video_ModuleCrashed";
 
     /// <summary>The video module has exited</summary>
     public const string Video_ModuleExited = "Video_ModuleExited";

@@ -104,11 +104,8 @@ public sealed class Loc : INotifyPropertyChanged
     }
 
     /// <summary>Культура для кода языка; для "auto" — по культуре Windows.</summary>
-    public static CultureInfo CultureFor(string code) =>
+    private static CultureInfo CultureFor(string code) =>
         code == AppLanguage.Auto ? FromSystem(CultureInfo.InstalledUICulture) : new CultureInfo(code);
-
-    /// <summary>Язык из списка в настройках: псевдоязык туда не попадает.</summary>
-    public static bool IsListed(string code) => code == AppLanguage.Auto || AppLanguage.All.Contains(code);
 
     /// <summary>
     /// Выбор языка по культуре Windows. Узбекская система получает новую латиницу молча;

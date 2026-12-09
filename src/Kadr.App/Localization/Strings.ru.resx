@@ -139,7 +139,7 @@
     <comment>Продолжение подсказки о толщине линии</comment>
   </data>
   <data name="Editor_Hint_ThicknessWithKeys" xml:space="preserve">
-    <value>Толщина линии (колесико мыши{0})</value>
+    <value>Толщина линии (колесо мыши{0})</value>
     <comment>{0} — перечисление клавиш или пусто</comment>
   </data>
   <data name="Editor_Keys_Arrows" xml:space="preserve">
@@ -371,15 +371,6 @@
   </data>
   <data name="Overlay_Hint_Video" xml:space="preserve">
     <value>Выделите область для записи или щёлкните для всего экрана</value>
-  </data>
-  <data name="Progress_PausingRecording" xml:space="preserve">
-    <value>Пауза записи</value>
-  </data>
-  <data name="Progress_Recording" xml:space="preserve">
-    <value>Запись видео</value>
-  </data>
-  <data name="Progress_StoppingRecording" xml:space="preserve">
-    <value>Остановка записи</value>
   </data>
   <data name="Scroll_Copy" xml:space="preserve">
     <value>Копировать в буфер обмена (Ctrl+C)</value>
@@ -864,9 +855,6 @@
   </data>
   <data name="Video_ConfirmCancel" xml:space="preserve">
     <value>Вы уверены, что хотите отменить запись?</value>
-  </data>
-  <data name="Video_ModuleCrashed" xml:space="preserve">
-    <value>Видеомодуль неожиданно завершился</value>
   </data>
   <data name="Video_ModuleExited" xml:space="preserve">
     <value>Видеомодуль завершился</value>
