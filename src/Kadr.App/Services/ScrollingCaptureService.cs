@@ -81,7 +81,7 @@ public sealed class ScrollingCaptureService
             engine.Start();
             window.SetCapturing();
 
-            try { suppressor = new MouseInputSuppressor(monitor); }
+            try { suppressor = new MouseInputSuppressor(region); }
             catch (Exception ex) { _logger.LogWarning(ex, "Хук мыши не установлен"); }
 
             // Превью не чаще 10 раз в секунду.

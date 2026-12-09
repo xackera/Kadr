@@ -1,14 +1,15 @@
 using System.Diagnostics;
 using System.Runtime.InteropServices;
-using Kadr.Capture;
 
 using Kadr.App.Localization;
 
 namespace Kadr.App.Scrolling;
 
 /// <summary>
-/// Низкоуровневый хук мыши на время захвата с прокруткой: настоящие клики и колесо на мониторе захвата
-/// блокируются (кроме окон нашего процесса), наши инжектированные события колеса блокируются при зажатых модификаторах.
+/// Низкоуровневый хук мыши на время захвата с прокруткой: настоящие клики и колесо внутри области
+/// захвата блокируются (кроме окон нашего процесса), наши инжектированные события колеса блокируются
+/// при зажатых модификаторах. Вне области ввод проходит: иначе панель задач и трей на время захвата
+/// становятся мертвы, и прервать захват мышью некуда.
 /// Устанавливать на потоке с циклом сообщений (UI-поток).
 /// </summary>
 public sealed class MouseInputSuppressor : IDisposable
@@ -33,13 +34,13 @@ public sealed class MouseInputSuppressor : IDisposable
     [DllImport("kernel32.dll")] private static extern nint GetModuleHandle(string? name);
 
     private readonly HookProc _proc;
-    private readonly MonitorInfo _monitor;
+    private readonly System.Drawing.Rectangle _region;
     private readonly uint _ownPid = (uint)Environment.ProcessId;
     private nint _hook;
 
-    public MouseInputSuppressor(MonitorInfo monitor)
+    public MouseInputSuppressor(System.Drawing.Rectangle region)
     {
-        _monitor = monitor;
+        _region = region;
         _proc = Hook;
         _hook = SetWindowsHookEx(WH_MOUSE_LL, _proc, GetModuleHandle(null), 0);
         if (_hook == 0)
@@ -61,7 +62,7 @@ public sealed class MouseInputSuppressor : IDisposable
                     if (info.ExtraInfo == InjectedMarker && (msg == WM_MOUSEWHEEL || msg == WM_MOUSEHWHEEL) && ModifierDown())
                         return 1; // наше колесо с модификатором дало бы масштабирование страницы
                 }
-                else if (_monitor.Bounds.Contains(info.X, info.Y))
+                else if (_region.Contains(info.X, info.Y))
                 {
                     var hwnd = WindowFromPoint(new System.Drawing.Point(info.X, info.Y));
                     GetWindowThreadProcessId(hwnd, out var pid);

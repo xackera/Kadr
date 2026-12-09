@@ -1,6 +1,9 @@
 using System.IO;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Controls.Primitives;
+using System.Windows.Threading;
+using System.Windows.Interop;
 using H.NotifyIcon;
 using H.NotifyIcon.Core;
 using Kadr.Common.Settings;
@@ -21,6 +24,9 @@ public sealed class TrayService : IDisposable
 
     private TaskbarIcon? _icon;
     private MenuItem? _miScreenshot, _miVideo, _miScroll, _miSilent, _miUpdate;
+    private ContextMenu? _menu;
+    private Window? _anchor;
+    private DispatcherTimer? _menuGuard;
     private bool _lastRecording;
     private bool _lastLight;
 
@@ -39,16 +45,20 @@ public sealed class TrayService : IDisposable
 
     public void Initialize()
     {
+        _menu = BuildMenu();
         _icon = new TaskbarIcon
         {
             ToolTipText = "Kadr",
             NoLeftClickDelay = true,
             MenuActivation = PopupActivationMode.RightClick,
-            ContextMenu = BuildMenu(),
+            ContextMenu = _menu,
         };
         UpdateIcon(force: true);
         _icon.TrayLeftMouseUp += (_, _) => OnLeftClick();
+        // Меню открываем сами, библиотеке не отдаём: почему — в ShowMenu.
+        _icon.PreviewTrayContextMenuOpen += (_, e) => { e.Handled = true; ShowMenu(); };
         _icon.ForceCreate();
+        InputRelease.Requested += CloseMenu;
 
         _state.Changed += () => Application.Current?.Dispatcher.BeginInvoke(() => UpdateIcon(false));
         _store.Changed += (_, _) => Application.Current?.Dispatcher.BeginInvoke(RefreshMenu);
@@ -116,6 +126,73 @@ public sealed class TrayService : IDisposable
         }
     }
 
+    /// <summary>
+    /// Открыть меню трея. Библиотека делает это иначе: сначала открывает меню, и только потом
+    /// переводит фокус на окно всплывашки, а если оно ещё не создано — на скрытое окно сообщений.
+    /// Такой перевод Windows часто отклоняет, и меню остаётся открытым, но без активации: щелчки
+    /// мимо его не закрывают, а мышь оно держит, и система выглядит зависшей. Поэтому сначала
+    /// выводим на передний план настоящее окно-владелец и только затем открываем меню.
+    /// </summary>
+    private void ShowMenu()
+    {
+        if (_menu is null) return;
+        var anchor = Anchor();
+        NativeMethods.ForceForeground(new WindowInteropHelper(anchor).Handle);
+
+        // Смещения задаются в единицах, независимых от DPI, а курсор известен в пикселях.
+        var cursor = NativeMethods.CursorPosition();
+        var scale = PresentationSource.FromVisual(anchor)?.CompositionTarget?.TransformToDevice.M11 ?? 1.0;
+        _menu.PlacementTarget = anchor;
+        _menu.Placement = PlacementMode.AbsolutePoint;
+        _menu.HorizontalOffset = cursor.X / scale;
+        _menu.VerticalOffset = cursor.Y / scale;
+        _menu.StaysOpen = false;
+        _menu.IsOpen = true;
+        _menu.Focus();
+        _menuGuard?.Start();
+        _logger.LogInformation("Меню трея открыто");
+    }
+
+    /// <summary>
+    /// Скрытое окно-владелец меню: держится за экраном и помечено служебным, поэтому не видно
+    /// ни на экране, ни в Alt+Tab, но Windows считает его настоящим и отдаёт ему фокус.
+    /// </summary>
+    private Window Anchor()
+    {
+        if (_anchor is not null) return _anchor;
+        _anchor = new Window
+        {
+            Width = 1, Height = 1, Left = -32000, Top = -32000,
+            WindowStyle = WindowStyle.None, ShowInTaskbar = false, ResizeMode = ResizeMode.NoResize,
+            AllowsTransparency = true, Background = null, Opacity = 0, Title = "Kadr",
+        };
+        _anchor.Show();
+        NativeMethods.AddExStyle(new WindowInteropHelper(_anchor).Handle, NativeMethods.WS_EX_TOOLWINDOW);
+
+        // Страховка: меню, оставшееся открытым без фокуса, держит мышь и выглядит зависанием.
+        _menuGuard = new DispatcherTimer { Interval = TimeSpan.FromSeconds(10) };
+        _menuGuard.Tick += (_, _) =>
+        {
+            if (_menu is null || !_menu.IsOpen) { _menuGuard!.Stop(); return; }
+            GetWindowThreadProcessId(NativeMethods.GetForegroundWindow(), out var pid);
+            if (pid == Environment.ProcessId) return;
+            _logger.LogWarning("Меню трея осталось открытым без фокуса, закрываем");
+            _menu.IsOpen = false;
+            _menuGuard!.Stop();
+        };
+        return _anchor;
+    }
+
+    [System.Runtime.InteropServices.DllImport("user32.dll")]
+    private static extern uint GetWindowThreadProcessId(nint hwnd, out int pid);
+
+    /// <summary>Закрыть меню: открытое меню держит мышь, а во время захвата это выглядит зависанием.</summary>
+    private void CloseMenu()
+    {
+        _menuGuard?.Stop();
+        if (_menu?.IsOpen == true) _menu.IsOpen = false;
+    }
+
     private void OnLeftClick()
     {
         try
@@ -176,7 +253,11 @@ public sealed class TrayService : IDisposable
     public void Dispose()
     {
         SystemEvents.UserPreferenceChanged -= OnUserPreferenceChanged;
+        InputRelease.Requested -= CloseMenu;
+        _menuGuard?.Stop();
         _icon?.Dispose();
         _icon = null;
+        try { _anchor?.Close(); } catch { }
+        _anchor = null;
     }
 }

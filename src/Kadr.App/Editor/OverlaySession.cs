@@ -95,6 +95,8 @@ public sealed class OverlaySession
 
     private void Open()
     {
+        // Меню и панели держат захват мыши на весь процесс: до показа оверлея их надо закрыть.
+        InputRelease.Now();
         var monitors = Monitors.All();
         var cursor = NativeMethods.CursorPosition();
         foreach (var m in monitors)

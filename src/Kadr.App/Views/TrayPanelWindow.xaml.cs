@@ -16,6 +16,10 @@ public partial class TrayPanelWindow : Window
         _commands = commands;
         InitializeComponent();
         Deactivated += (_, _) => CloseOnce();
+        // Панель держит захват мыши: перед захватом экрана её надо закрыть, иначе клики в процессе
+        // уходят ей, а не окнам захвата.
+        InputRelease.Requested += CloseOnce;
+        Closed += (_, _) => InputRelease.Requested -= CloseOnce;
         PreviewKeyDown += (_, e) => { if (e.Key == Key.Escape) CloseOnce(); };
         Closed += (_, _) => { if (_current == this) _current = null; };
     }
@@ -36,7 +40,7 @@ public partial class TrayPanelWindow : Window
         top = Math.Max(wa.Top / scale, top);
         w.Left = left;
         w.Top = top;
-        w.Activate();
+        NativeMethods.ForceForeground(new System.Windows.Interop.WindowInteropHelper(w).Handle);
     }
 
     private void Screenshot_Click(object sender, RoutedEventArgs e) { CloseOnce(); _commands.ScreenshotRegion(); }
