@@ -6,6 +6,24 @@ Windows 10 (19041-yiğma va yangiroq) va Windows 11 uçun bepul skrinşot va ekr
 
 Har bir versiyada nima özgargani — [CHANGELOG.md](CHANGELOG.md) faylida.
 
+## Bu qanday körinadi
+
+**Soha skrinşoti va ekran ustidagi muharrir** — `PrtScr`, sohani tanlaş, öq, marker, `Enter`.
+
+![Soha skrinşoti va muharrir](assets/demo/editor.gif)
+
+**Davomiy skrinşot** — oynani tanlaysiz, Kadr özi aylantiradi va kadrlarni bitta uzun rasmga ulaydi.
+
+![Davomiy skrinşot](assets/demo/scrolling.gif)
+
+**Video yoziş** — sohani tanlaş, söng taymerli boşqaruv paneli, pauza va tugatiş.
+
+![Video yoziş](assets/demo/video.gif)
+
+**Tört interfeys tili** — qayta işga tuşirmasdan, darhol almaşadi.
+
+![Tilni almaştiriş](assets/demo/language.gif)
+
 ## Imkoniyatlar
 
 - **Skrinşotlar**: soha (`PrtScr`), faol oyna (`Alt+PrtScr`), faol monitor (`Shift+PrtScr`), hamma monitorlar

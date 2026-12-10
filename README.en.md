@@ -6,6 +6,24 @@ A free screenshot and screen recording program for Windows 10 (build 19041 and n
 
 What changed in each version: [CHANGELOG.md](CHANGELOG.md).
 
+## What it looks like
+
+**Region screenshot and the editor over the screen** — `PrtScr`, pick the area, arrow, marker, `Enter`.
+
+![Region screenshot and the editor](assets/demo/editor.gif)
+
+**Scrolling screenshot** — pick the window and Kadr scrolls and stitches the frames into one long image itself.
+
+![Scrolling screenshot](assets/demo/scrolling.gif)
+
+**Video recording** — pick the area, then the control panel with the timer, pause and stop.
+
+![Video recording](assets/demo/video.gif)
+
+**Four interface languages** — switched at once, without a restart.
+
+![Switching the language](assets/demo/language.gif)
+
 ## Features
 
 - **Screenshots**: a region (`PrtScr`), the active window (`Alt+PrtScr`), the active monitor (`Shift+PrtScr`),
