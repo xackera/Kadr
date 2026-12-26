@@ -12,9 +12,12 @@ public partial class SettingsWindow : Window
     public SettingsWindow(SettingsViewModel viewModel)
     {
         InitializeComponent();
+        SoftwareRendering.Use(this);
         DataContext = viewModel;
         Closed += (_, _) => { if (_instance == this) _instance = null; };
     }
+
+    private void ComboBox_Loaded(object sender, RoutedEventArgs e) => SoftwareRendering.Use((System.Windows.Controls.ComboBox)sender);
 
     public static void ShowOrActivate(IServiceProvider services, SettingsTab tab = SettingsTab.General)
     {

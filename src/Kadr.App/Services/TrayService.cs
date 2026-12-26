@@ -77,6 +77,7 @@ public sealed class TrayService : IDisposable
     private ContextMenu BuildMenu()
     {
         var menu = new ContextMenu();
+        SoftwareRendering.Use(menu);
         _miScreenshot = Item(Strings.Tray_Panel_Screenshot, () => Commands.ScreenshotRegion());
         _miVideo = Item(Strings.Tray_Panel_Video, () => Commands.ToggleVideo());
         _miScroll = Item(Strings.Settings_TrayAction_ScrollingCapture, () => Commands.ScrollingCapture());

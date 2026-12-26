@@ -15,6 +15,7 @@ public partial class TrayPanelWindow : Window
     {
         _commands = commands;
         InitializeComponent();
+        SoftwareRendering.Use(this);
         Deactivated += (_, _) => CloseOnce();
         // Панель держит захват мыши: перед захватом экрана её надо закрыть, иначе клики в процессе
         // уходят ей, а не окнам захвата.

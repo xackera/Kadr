@@ -11,6 +11,13 @@
         Background="White" WindowStartupLocation="CenterScreen" ShowInTaskbar="True"
         Icon="pack://application:,,,/Assets/kadr-app.ico">
 
+    <Window.Resources>
+        <!-- Выпадающий список — отдельное окно, рисование процессором включается и ему. -->
+        <Style TargetType="ComboBox" BasedOn="{StaticResource {x:Type ComboBox}}">
+            <EventSetter Event="Loaded" Handler="ComboBox_Loaded" />
+        </Style>
+    </Window.Resources>
+
     <TabControl x:Name="Tabs" Style="{StaticResource NavTabControl}">
 
         <!-- ================= Общие ================= -->
