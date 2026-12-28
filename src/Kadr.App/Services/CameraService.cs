@@ -50,21 +50,25 @@ public sealed class CameraCapture : IDisposable
     /// <summary>Запуск камеры. deviceId: NoCamera → ничего; DefaultCamera → первая доступная; иначе конкретное устройство.</summary>
     public async Task StartAsync(string deviceId, int preferredWidth, int preferredFps)
     {
+        // Окно камеры могли закрыть, пока шёл любой из await ниже: Dispose уже отработал, и то, что создано
+        // после него, выключить будет некому. Запуск и Dispose идут в потоке интерфейса, проверки хватает.
         var devices = await ListAsync();
+        if (_disposed) return;
         if (devices.Count == 0) throw new LocalizedException(Strings.Video_CameraNotFound, "Веб-камера не найдена");
         var id = devices.Any(d => d.Id == deviceId) ? deviceId : devices[0].Id;
 
-        _capture = new MediaCapture();
-        await _capture.InitializeAsync(new MediaCaptureInitializationSettings
+        var capture = _capture = new MediaCapture();
+        await capture.InitializeAsync(new MediaCaptureInitializationSettings
         {
             VideoDeviceId = id,
             StreamingCaptureMode = StreamingCaptureMode.Video,
             MemoryPreference = MediaCaptureMemoryPreference.Cpu,
             SharingMode = MediaCaptureSharingMode.SharedReadOnly,
         });
-        _capture.Failed += (_, e) => Failed?.Invoke(e.Message);
+        if (_disposed) { capture.Dispose(); return; }
+        capture.Failed += (_, e) => Failed?.Invoke(e.Message);
 
-        var source = _capture.FrameSources.Values.FirstOrDefault(s => s.Info.SourceKind == MediaFrameSourceKind.Color)
+        var source = capture.FrameSources.Values.FirstOrDefault(s => s.Info.SourceKind == MediaFrameSourceKind.Color)
                      ?? throw new LocalizedException(Strings.Notify_CameraNoStream, "У камеры нет видеопотока");
 
         // Формат: ближайший по частоте кадров, ширина ≥ 640, ближайший к желаемой ширине.
@@ -78,12 +82,16 @@ public sealed class CameraCapture : IDisposable
         {
             try { await source.SetFormatAsync(formats[0]); }
             catch (Exception ex) { _logger.LogDebug(ex, "Не удалось выбрать формат камеры"); }
+            if (_disposed) return;
         }
 
-        _reader = await _capture.CreateFrameReaderAsync(source, MediaEncodingSubtypes.Bgra8);
+        var reader = await capture.CreateFrameReaderAsync(source, MediaEncodingSubtypes.Bgra8);
+        if (_disposed) { reader.Dispose(); return; }
+        _reader = reader;
         _reader.AcquisitionMode = MediaFrameReaderAcquisitionMode.Realtime;
         _reader.FrameArrived += OnFrameArrived;
-        var status = await _reader.StartAsync();
+        var status = await reader.StartAsync();
+        if (_disposed) return;
         if (status != MediaFrameReaderStartStatus.Success)
             throw new LocalizedException(Strings.Notify_CameraStartFailed, "Не удалось запустить камеру: " + status);
         _logger.LogInformation("Камера запущена: {Name}, {W}x{H}", devices.First(d => d.Id == id).Name, source.CurrentFormat.VideoFormat.Width, source.CurrentFormat.VideoFormat.Height);

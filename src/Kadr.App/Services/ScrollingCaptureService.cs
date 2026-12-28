@@ -199,22 +199,7 @@ public sealed class ScrollingCaptureService
     /// <summary>Уменьшенная копия накопленного изображения (ближайший сосед) для панели превью.</summary>
     private static BitmapSource BuildPreview(ScrollingImage image)
     {
-        int k = Math.Max(1, (int)Math.Ceiling(image.Width / 180.0));
-        int h = Math.Max(1, image.Height);
-        var rows = image.CopyRows(0, h);
-        int pw = Math.Max(1, image.Width / k), ph = Math.Max(1, h / k);
-        var data = new byte[pw * ph * 4];
-        int stride = image.Stride;
-        for (int y = 0; y < ph; y++)
-        {
-            int srcRow = Math.Min(h - 1, y * k) * stride;
-            for (int x = 0; x < pw; x++)
-            {
-                int src = srcRow + Math.Min(image.Width - 1, x * k) * 4;
-                int dst = (y * pw + x) * 4;
-                data[dst] = rows[src]; data[dst + 1] = rows[src + 1]; data[dst + 2] = rows[src + 2]; data[dst + 3] = 255;
-            }
-        }
+        var (data, pw, ph) = image.Downsample(180);
         var bmp = BitmapSource.Create(pw, ph, 96, 96, PixelFormats.Bgra32, null, data, pw * 4);
         bmp.Freeze();
         return bmp;

@@ -52,16 +52,29 @@ public sealed class ScrollingImage
         Array.Resize(ref _buffer, (int)Math.Min(size, (long)MaxHeight * Stride));
     }
 
-    /// <summary>Копия строк [from, to) для превью.</summary>
-    public byte[] CopyRows(int from, int to)
+    /// <summary>
+    /// Уменьшенная копия (ближайший сосед) шириной не больше maxWidth, непрозрачная, строки по Width * 4 байт.
+    /// Читает прямо из буфера: полная копия длинной склейки весит сотни мегабайт, а превью строится 10 раз в секунду.
+    /// </summary>
+    public (byte[] Data, int Width, int Height) Downsample(int maxWidth)
     {
         lock (_sync)
         {
-            to = Math.Min(to, Height);
-            if (to <= from) return Array.Empty<byte>();
-            var result = new byte[(to - from) * Stride];
-            Buffer.BlockCopy(_buffer, from * Stride, result, 0, result.Length);
-            return result;
+            int k = Math.Max(1, (Width + maxWidth - 1) / maxWidth);
+            int w = Math.Max(1, Width / k), h = Math.Max(1, Height / k);
+            var data = new byte[w * h * 4];
+            if (Height == 0) return (data, w, h);
+            for (int y = 0; y < h; y++)
+            {
+                int row = Math.Min(Height - 1, y * k) * Stride;
+                for (int x = 0; x < w; x++)
+                {
+                    int src = row + Math.Min(Width - 1, x * k) * 4;
+                    int dst = (y * w + x) * 4;
+                    data[dst] = _buffer[src]; data[dst + 1] = _buffer[src + 1]; data[dst + 2] = _buffer[src + 2]; data[dst + 3] = 255;
+                }
+            }
+            return (data, w, h);
         }
     }
 

@@ -32,11 +32,13 @@ public sealed class OperationState
         }
         Changed?.Invoke();
         // Снимки мониторов и рендер редактора занимают десятки мегабайт: освободить, не дожидаясь GC.
+        // Именно Aggressive: Forced удаляет данные, но место оставляет процессу, и после длинной прокрутки
+        // Kadr продолжал занимать сотни мегабайт.
         _ = Task.Delay(1500).ContinueWith(_ =>
         {
-            GC.Collect(2, GCCollectionMode.Forced, blocking: true, compacting: true);
+            GC.Collect(2, GCCollectionMode.Aggressive, blocking: true, compacting: true);
             GC.WaitForPendingFinalizers();
-            GC.Collect(2, GCCollectionMode.Forced, blocking: true, compacting: true);
+            GC.Collect(2, GCCollectionMode.Aggressive, blocking: true, compacting: true);
         });
     }
 
