@@ -50,18 +50,18 @@ What changed in each version: [CHANGELOG.md](CHANGELOG.md).
 
 ## System requirements
 
-**Screenshots and the editor**
+**For the whole program**
 
 - Windows 10 version 2004 (build 19041) or newer, or Windows 11, 64-bit.
-- 100 MB of memory, any processor, no administrator rights needed.
-- For text recognition: a Windows language pack for the language you need (no internet required).
+- About 100 MB of memory, any processor. Administrator rights are not needed for everyday use.
+- For text recognition — a Windows language pack for the language you need. No internet required.
 
-**Video recording**
+**For video recording**
 
-- The same, plus a graphics card with Direct3D 11 support (any modern one, integrated included).
-- For 1080p 60 fps and 4K: a hardware H.264 encoder (Intel Quick Sync, NVIDIA NVENC, AMD VCE/VCN). Without one
-  these modes load the processor heavily; 720p and 1080p 30 fps work on the software encoder too.
-- A microphone and a webcam.
+- Up to 1080p 30 fps — any modern computer will do, integrated graphics are enough.
+- 1080p 60 fps and 4K — a graphics card with a hardware H.264 encoder is recommended (Intel Quick Sync,
+  NVIDIA NVENC, AMD VCE/VCN). Without one, recording loads the processor heavily.
+- A microphone and a webcam — if you want them.
 
 ## Project layout
 

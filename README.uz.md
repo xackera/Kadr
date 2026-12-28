@@ -51,19 +51,18 @@ Har bir versiyada nima özgargani — [CHANGELOG.md](CHANGELOG.md) faylida.
 
 ## Tizim talablari
 
-**Skrinşotlar va muharrir**
+**Butun dastur uçun**
 
 - Windows 10 2004-versiyasi (19041-yiğma) va yangiroq yoki Windows 11, 64 bit.
-- 100 MB xotira, har qanday protsessor, administrator huquqlari kerak emas.
-- Matnni tanib oliş uçun: kerakli til bilan Windows til paketi (internet kerak emas).
+- Taxminan 100 MB xotira, har qanday protsessor. Kundalik iş uçun administrator huquqlari kerak emas.
+- Matnni tanib oliş uçun — kerakli til bilan Windows til paketi. Internet kerak emas.
 
-**Video yoziş**
+**Video yoziş uçun**
 
-- Yuqoridagilar va Direct3D 11 ni qöllab-quvvatlaydigan videokarta (har qanday zamonaviy, iç
-  videokartalar ham).
-- 1080p 60 k/s va 4K uçun: apparat H.264 koderi (Intel Quick Sync, NVIDIA NVENC, AMD VCE/VCN); u bölmasa bu
-  rejimlar protsessorni qattiq band qiladi, 720p va 1080p 30 k/s dasturiy koderda ham işlaydi.
-- Mikrofon va veb-kamera.
+- 1080p 30 k/s gaça — har qanday zamonaviy kompyuter böladi, iç videokarta ham yetarli.
+- 1080p 60 k/s va 4K — apparat H.264 koderi bor videokarta tavsiya etiladi (Intel Quick Sync, NVIDIA NVENC,
+  AMD VCE/VCN). U bölmasa yoziş protsessorni qattiq band qiladi.
+- Mikrofon va veb-kamera — xohişga köra.
 
 ## Loyihaning tuzilişi
 
